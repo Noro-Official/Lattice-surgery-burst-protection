@@ -24,8 +24,11 @@ ebd5fcb96c82651acb398addf3188047e730a7b9517b06baa05b3c9226212028  S18_FREEZE.jso
 0d860351af68af0045e7bcc69dcaf60f6d0836f28527db3978967f7b936920ac  S9_ADDENDUM3.json
 34339869051bff022761858d9b1ed086cca3ecb11b399245fafe3999e5ae1f13  S9_FREEZE.json
 304ab5df1dd835d5e654481916c300176db0445a2042e2ce0846a9abc1868266  S22_FREEZE.json
+88c21ded5e11568f54c460672008b44c75fbbe760622a28a185fc05ff7f05e7a  S23_FREEZE.json
 ```
 
 Update 2026-12-05 (Shanghai): added S21_FREEZE.json before any S21 production shot.
 
 Update 2026-12-05 13:00 (Shanghai): added S22_FREEZE.json before any S22 production shot.
+
+Update 2026-12-05 21:45 (Shanghai): added S23_FREEZE.json before any S23 production shot.
