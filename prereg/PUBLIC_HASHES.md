@@ -30,6 +30,8 @@ b7b6f27fd475345a9d484241774e3f3dc05f2b8d732e5e18a5be6c7cd51734a3  f1_severity_re
 227d2f1d50c67df12e97df9a61c10e131b65a3ab6b9726013220b5b2b76c5ff4  f1_stratified_analysis.py
 d2bbd8edb12693e5920b47d7c29ebbe5aa3013986cc044c81f63f0852430aa15  B1_S20_BANK_BRIDGE_FREEZE.json
 2f40e2408c14e1ac4605848f3c4492f1fde403bb75a17dc48ef940bdffd74124  b1_s20_bank_bridge.py
+1cd9fcd339a9275ff9d8c41ccdbee035b434bc3e014fb0cb6e69129a57621537  BQ1_BAQIS_SCENARIO_FREEZE.json
+c72c3b1e449192f37dc1837bf48d3390b009b508cfc257376dca48884229dea0  bq1_baqis_scenario.py
 ```
 
 Update 2026-12-05 (Shanghai): added S21_FREEZE.json before any S21 production shot.
@@ -41,3 +43,5 @@ Update 2026-12-05 21:45 (Shanghai): added S23_FREEZE.json before any S23 product
 Update 2026-12-07 15:50 (Shanghai): added F1_SEVERITY_REPLICATION_FREEZE.json, its driver and its stratified-analysis script before any F1 prediction, strata or outcome run.
 
 Update 2026-12-07 20:15 (Shanghai): added B1_S20_BANK_BRIDGE_FREEZE.json and its driver before any B1 prediction or outcome run. B1 follows the F1 non-replication and tests whether the S20 d=9 result reflects its original event bank or the pipeline.
+
+Update 2026-12-07 21:20 (Shanghai): added BQ1_BAQIS_SCENARIO_FREEZE.json and its driver before any BQ1 prediction or outcome run. BQ1 evaluates the hold rule at the burst recovery times reported in arXiv:2402.04245.
