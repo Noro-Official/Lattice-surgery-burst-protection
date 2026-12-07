@@ -25,6 +25,9 @@ ebd5fcb96c82651acb398addf3188047e730a7b9517b06baa05b3c9226212028  S18_FREEZE.jso
 34339869051bff022761858d9b1ed086cca3ecb11b399245fafe3999e5ae1f13  S9_FREEZE.json
 304ab5df1dd835d5e654481916c300176db0445a2042e2ce0846a9abc1868266  S22_FREEZE.json
 88c21ded5e11568f54c460672008b44c75fbbe760622a28a185fc05ff7f05e7a  S23_FREEZE.json
+7b0091a0f032ddf78f2bb9a532ccc4876539ccd6a5f13af483b38a89f43362a3  F1_SEVERITY_REPLICATION_FREEZE.json
+b7b6f27fd475345a9d484241774e3f3dc05f2b8d732e5e18a5be6c7cd51734a3  f1_severity_replication.py
+227d2f1d50c67df12e97df9a61c10e131b65a3ab6b9726013220b5b2b76c5ff4  f1_stratified_analysis.py
 ```
 
 Update 2026-12-05 (Shanghai): added S21_FREEZE.json before any S21 production shot.
@@ -32,3 +35,5 @@ Update 2026-12-05 (Shanghai): added S21_FREEZE.json before any S21 production sh
 Update 2026-12-05 13:00 (Shanghai): added S22_FREEZE.json before any S22 production shot.
 
 Update 2026-12-05 21:45 (Shanghai): added S23_FREEZE.json before any S23 production shot.
+
+Update 2026-12-07 15:50 (Shanghai): added F1_SEVERITY_REPLICATION_FREEZE.json, its driver and its stratified-analysis script before any F1 prediction, strata or outcome run.
