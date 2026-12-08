@@ -37,6 +37,10 @@ a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee  r2_pipeline_cl
 590ab720c229e0661ae9efcd8e24d97223887839f257b8a3787c188d829eb77f  BQ1P_BAQIS_PLATEAU_FREEZE.json
 72c8641270c981a8a88a5c147b1d33a97d401dbffe93c08df57681784c6f0006  D13P_PLATEAU_BG1E3_FREEZE.json
 f6f50aa1c75fc4b69721ca89066a82df005f65408e0a03575129c2ed07a6dc07  p2_plateau_studies.py
+16d0eae2fc8c98a48595f16e71ce3618a3754237fe8a7cf2a535d5c38c00bdd8  DSC_D11_FREEZE.json
+c6eb8656fa34eac8e962342d24258393b24367d03e5a702c483fdfaa6f99e47e  DSC_D15_FREEZE.json
+a5b961a953f715693d10d5aa8935fa3bbf5da3c0c247988ab5efe2976755b793  DSC_TREND_FREEZE.json
+5cb59b983f6be37dd0e94233edea86c2256d7cae058b12b88ca548bbec881989  p3_distance_scaling.py
 ```
 
 Update 2026-12-05 (Shanghai): added S21_FREEZE.json before any S21 production shot.
@@ -54,3 +58,5 @@ Update 2026-12-07 21:20 (Shanghai): added BQ1_BAQIS_SCENARIO_FREEZE.json and its
 Update 2026-12-08 06:45 (Shanghai): added R2_PIPELINE_CLOSURE_FREEZE.json and its driver before any R2 prediction or outcome run. R2 follows B1, which found the re-implemented runner does not reproduce S20; it tests the two contract differences identified in the code (burst amplitude read and background rate).
 
 Update 2026-12-08 15:40 (Shanghai): added BQ1P_BAQIS_PLATEAU_FREEZE.json, D13P_PLATEAU_BG1E3_FREEZE.json and their shared driver before any BQ1P or D13P prediction or outcome run. Both use the plateau burst amplitude that R2 showed reproduces S20, at background 1e-3.
+
+Update 2026-12-08 20:00 (Shanghai): added DSC_D11_FREEZE.json, DSC_D15_FREEZE.json, DSC_TREND_FREEZE.json and their driver before any DSC prediction or outcome run. DSC adds d=11 and d=15 to the plateau-burst cell measured at d=9 (R2) and d=13 (D13P) and tests whether the hold benefit grows with code distance; the d=9 and d=13 outcomes were known when it was designed.
