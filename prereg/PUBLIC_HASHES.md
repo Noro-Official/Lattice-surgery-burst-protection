@@ -34,6 +34,9 @@ d2bbd8edb12693e5920b47d7c29ebbe5aa3013986cc044c81f63f0852430aa15  B1_S20_BANK_BR
 c72c3b1e449192f37dc1837bf48d3390b009b508cfc257376dca48884229dea0  bq1_baqis_scenario.py
 02df7624ffc5ff2fa8db1bb473f6b7019a5b123c790ef0f9c23eff09d29a690b  R2_PIPELINE_CLOSURE_FREEZE.json
 a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee  r2_pipeline_closure.py
+590ab720c229e0661ae9efcd8e24d97223887839f257b8a3787c188d829eb77f  BQ1P_BAQIS_PLATEAU_FREEZE.json
+72c8641270c981a8a88a5c147b1d33a97d401dbffe93c08df57681784c6f0006  D13P_PLATEAU_BG1E3_FREEZE.json
+f6f50aa1c75fc4b69721ca89066a82df005f65408e0a03575129c2ed07a6dc07  p2_plateau_studies.py
 ```
 
 Update 2026-12-05 (Shanghai): added S21_FREEZE.json before any S21 production shot.
@@ -49,3 +52,5 @@ Update 2026-12-07 20:15 (Shanghai): added B1_S20_BANK_BRIDGE_FREEZE.json and its
 Update 2026-12-07 21:20 (Shanghai): added BQ1_BAQIS_SCENARIO_FREEZE.json and its driver before any BQ1 prediction or outcome run. BQ1 evaluates the hold rule at the burst recovery times reported in arXiv:2402.04245.
 
 Update 2026-12-08 06:45 (Shanghai): added R2_PIPELINE_CLOSURE_FREEZE.json and its driver before any R2 prediction or outcome run. R2 follows B1, which found the re-implemented runner does not reproduce S20; it tests the two contract differences identified in the code (burst amplitude read and background rate).
+
+Update 2026-12-08 15:40 (Shanghai): added BQ1P_BAQIS_PLATEAU_FREEZE.json, D13P_PLATEAU_BG1E3_FREEZE.json and their shared driver before any BQ1P or D13P prediction or outcome run. Both use the plateau burst amplitude that R2 showed reproduces S20, at background 1e-3.
