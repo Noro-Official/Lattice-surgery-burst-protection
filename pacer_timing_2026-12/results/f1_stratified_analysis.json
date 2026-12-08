@@ -1,0 +1,209 @@
+{
+  "study_id": "PACER-F1-SEVERITY-STRATIFIED-REPLICATION-01",
+  "cells": {
+    "tau20_q020": {
+      "all": {
+        "events": 256,
+        "base_risk": 0.00060390625,
+        "hold_risk": 0.00148359375,
+        "risk_difference_hold_minus_base": 0.0008796875,
+        "risk_difference_95": [
+          0.0007703125,
+          0.000990625
+        ],
+        "ratio_hold_over_base": 2.4566623544631305,
+        "ratio_95": [
+          2.2439002844092046,
+          2.704980975578693
+        ],
+        "decision": "harm"
+      },
+      "low": {
+        "events": 85,
+        "base_risk": 0.0005341176470588235,
+        "hold_risk": 0.0014188235294117647,
+        "risk_difference_hold_minus_base": 0.0008847058823529412,
+        "risk_difference_95": [
+          0.0006988235294117648,
+          0.0010894117647058824
+        ],
+        "ratio_hold_over_base": 2.656387665198238,
+        "ratio_95": [
+          2.292371251629726,
+          3.1000114155251133
+        ],
+        "decision": "harm"
+      },
+      "middle": {
+        "events": 85,
+        "base_risk": 0.0004211764705882353,
+        "hold_risk": 0.0012494117647058824,
+        "risk_difference_hold_minus_base": 0.0008282352941176471,
+        "risk_difference_95": [
+          0.0006752941176470589,
+          0.0009929411764705881
+        ],
+        "ratio_hold_over_base": 2.9664804469273744,
+        "ratio_95": [
+          2.5053721438172043,
+          3.559216277143908
+        ],
+        "decision": "harm"
+      },
+      "high": {
+        "events": 86,
+        "base_risk": 0.0008534883720930233,
+        "hold_risk": 0.0017790697674418604,
+        "risk_difference_hold_minus_base": 0.0009255813953488372,
+        "risk_difference_95": [
+          0.0007186046511627906,
+          0.0011395348837209302
+        ],
+        "ratio_hold_over_base": 2.084468664850136,
+        "ratio_95": [
+          1.8222209391839876,
+          2.4052306149732616
+        ],
+        "decision": "harm"
+      }
+    },
+    "tau30_q020": {
+      "all": {
+        "events": 256,
+        "base_risk": 0.00068828125,
+        "hold_risk": 0.0015859375,
+        "risk_difference_hold_minus_base": 0.00089765625,
+        "risk_difference_95": [
+          0.0007828125,
+          0.001015625
+        ],
+        "ratio_hold_over_base": 2.304199772985244,
+        "ratio_95": [
+          2.098336430353005,
+          2.543951170744065
+        ],
+        "decision": "harm"
+      },
+      "low": {
+        "events": 85,
+        "base_risk": 0.0005152941176470588,
+        "hold_risk": 0.0015105882352941177,
+        "risk_difference_hold_minus_base": 0.0009952941176470588,
+        "risk_difference_95": [
+          0.0008023529411764706,
+          0.001211764705882353
+        ],
+        "ratio_hold_over_base": 2.9315068493150687,
+        "ratio_95": [
+          2.514923525934683,
+          3.4257425742574257
+        ],
+        "decision": "harm"
+      },
+      "middle": {
+        "events": 85,
+        "base_risk": 0.00045176470588235296,
+        "hold_risk": 0.0012447058823529412,
+        "risk_difference_hold_minus_base": 0.0007929411764705883,
+        "risk_difference_95": [
+          0.0006188235294117648,
+          0.0009788235294117646
+        ],
+        "ratio_hold_over_base": 2.7552083333333335,
+        "ratio_95": [
+          2.3783754406580493,
+          3.183333333333333
+        ],
+        "decision": "harm"
+      },
+      "high": {
+        "events": 86,
+        "base_risk": 0.0010930232558139534,
+        "hold_risk": 0.001997674418604651,
+        "risk_difference_hold_minus_base": 0.0009046511627906977,
+        "risk_difference_95": [
+          0.0006906976744186046,
+          0.0011255813953488373
+        ],
+        "ratio_hold_over_base": 1.827659574468085,
+        "ratio_95": [
+          1.6140297389816003,
+          2.0902616950382686
+        ],
+        "decision": "harm"
+      }
+    },
+    "tau50_q020": {
+      "all": {
+        "events": 256,
+        "base_risk": 0.000765625,
+        "hold_risk": 0.00174609375,
+        "risk_difference_hold_minus_base": 0.00098046875,
+        "risk_difference_95": [
+          0.00085234375,
+          0.00111328125
+        ],
+        "ratio_hold_over_base": 2.2806122448979593,
+        "ratio_95": [
+          2.081417582138134,
+          2.5059919313913905
+        ],
+        "decision": "harm"
+      },
+      "low": {
+        "events": 85,
+        "base_risk": 0.0005858823529411764,
+        "hold_risk": 0.0015764705882352942,
+        "risk_difference_hold_minus_base": 0.0009905882352941177,
+        "risk_difference_95": [
+          0.0007858823529411765,
+          0.0012141176470588234
+        ],
+        "ratio_hold_over_base": 2.6907630522088355,
+        "ratio_95": [
+          2.316204807021623,
+          3.126062424969987
+        ],
+        "decision": "harm"
+      },
+      "middle": {
+        "events": 85,
+        "base_risk": 0.0005035294117647058,
+        "hold_risk": 0.0014,
+        "risk_difference_hold_minus_base": 0.0008964705882352941,
+        "risk_difference_95": [
+          0.0007364705882352942,
+          0.0010658823529411765
+        ],
+        "ratio_hold_over_base": 2.7803738317757007,
+        "ratio_95": [
+          2.4382966008307196,
+          3.1818293775190316
+        ],
+        "decision": "harm"
+      },
+      "high": {
+        "events": 86,
+        "base_risk": 0.001202325581395349,
+        "hold_risk": 0.002255813953488372,
+        "risk_difference_hold_minus_base": 0.0010534883720930233,
+        "risk_difference_95": [
+          0.0007813953488372093,
+          0.001344186046511628
+        ],
+        "ratio_hold_over_base": 1.8762088974854931,
+        "ratio_95": [
+          1.6395856597962635,
+          2.1557246171298923
+        ],
+        "decision": "harm"
+      }
+    }
+  },
+  "primary": {
+    "cell": "tau30_q020",
+    "H1_low_tercile_harm": true,
+    "H2_high_tercile_benefit": false,
+    "consequence": "If H2 fails at tau30, remove the S20 low-dephasing hold benefit from the manuscript claims. If H1 and H2 both pass, state the hold as severity-conditional and require a severity gate. tau20/tau50 and all-event ratios are secondary and reported in full."
+  }
+}

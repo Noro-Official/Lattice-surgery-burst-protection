@@ -2,7 +2,7 @@
 
 Eric Kim. Independent research; not affiliated with any lab.
 
-This folder holds the frozen settings, run drivers and outputs for six simulation studies of one question: when a
+This folder holds the frozen settings, run drivers and outputs for seven simulation studies of one question: when a
 burst of correlated errors hits during a lattice-surgery CNOT, should the ZZ merge be held open for 50 extra rounds?
 Each freeze file and driver was hashed and its SHA-256 published on this repository's `prereg-hashes` branch
 (`prereg/PUBLIC_HASHES.md`) before any outcome was sampled. `SHA256SUMS.txt` here lets you check the files against
@@ -20,12 +20,20 @@ ZZ merge starts.
 | R2 (closure) | same, p=3e-4 (the original S20 contract) | 0.19 [0.08, 0.42], reproduces S20's 0.276 |
 | D13P | d=13, tau 30, q_phi 0.02, fresh events, plateau burst, p=1e-3 | **0.25 [0.12, 0.57]** |
 | D13P | d=13, q_phi 0.05 | 0.86 [0.54, 1.33], unresolved |
+| DSC | d=11, tau 30, q_phi 0.02, fresh events, plateau burst, p=1e-3 | **0.19 [0.11, 0.41]** |
+| DSC | d=15, same cell, fresh events, 20,000 shots per event/basis/action | **0.012 [0.005, 0.054]** (1,010 base vs 12 hold failures) |
+| DSC trend | log-ratio slope over d = 9, 11, 13, 15 (frozen rule: GROWS only if interval < 0) | **GROWS**: -0.52 [-0.67, -0.27] per unit distance |
 | BQ1P | d=9, recovery 21 / 36 rounds (from arXiv:2402.04245), q_phi 0 to 0.02, p=1e-3 | 0.15 to 0.49, all six cells below 1 |
 | BQ1 | as BQ1P with a burst about 3x weaker (onset-round amplitude) | 0.73 to 1.98, no benefit |
 | B1 / F1 | d=9 with the weaker burst | harm (1.57; 2.30 on 256 fresh events) |
 
 Main reading: holding the merge helps when the burst reaches the phonon model's plateau strength, at both background
 levels tested, and stops helping for bursts about three times weaker or with burst dephasing of about 0.05 per round.
+
+Distance scaling (DSC): in the headline cell the benefit grows with code distance under the frozen trend test. Two
+caveats: each distance uses its own event bank, so distance and bank are confounded (the d=15 bank has a higher
+base failure rate than d=13's), and the d=9 and d=13 outcomes were known when the trend test was designed; only the
+d=11 and d=15 runs were sampled after it was frozen.
 
 ## An amendment, stated plainly
 
