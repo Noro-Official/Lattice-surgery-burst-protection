@@ -1,0 +1,63 @@
+{
+  "study_id": "PACER-DSC-TREND-01",
+  "trend_freeze_sha256": "a5b961a953f715693d10d5aa8935fa3bbf5da3c0c247988ab5efe2976755b793",
+  "per_distance": [
+    {
+      "distance": 9,
+      "source": "results/r2_plateau_bg1e3.json",
+      "base_failures": 8422,
+      "hold_failures": 3460,
+      "ratio": 0.4108287817620518,
+      "ratio_95pct": [
+        0.23721950785771811,
+        0.7045723270984745
+      ],
+      "replicates_dropped_zero_count": 0
+    },
+    {
+      "distance": 11,
+      "source": "results/d11s.json",
+      "base_failures": 1383,
+      "hold_failures": 258,
+      "ratio": 0.18655097613882862,
+      "ratio_95pct": [
+        0.10920153450394975,
+        0.4112739073338271
+      ],
+      "replicates_dropped_zero_count": 0
+    },
+    {
+      "distance": 13,
+      "source": "results/d13p.json",
+      "base_failures": 98,
+      "hold_failures": 24,
+      "ratio": 0.24489795918367346,
+      "ratio_95pct": [
+        0.12345478595478594,
+        0.5762874837027365
+      ],
+      "replicates_dropped_zero_count": 0
+    },
+    {
+      "distance": 15,
+      "source": "results/d15s.json",
+      "base_failures": 1010,
+      "hold_failures": 12,
+      "ratio": 0.011881188118811881,
+      "ratio_95pct": [
+        0.00535764196673135,
+        0.053892949395326926
+      ],
+      "replicates_dropped_zero_count": 0
+    }
+  ],
+  "log_ratio_slope_per_unit_distance": -0.5178761779855545,
+  "log_ratio_slope_95pct": [
+    -0.6684703044074433,
+    -0.27311517463732554
+  ],
+  "ratio_change_per_two_distance_steps": 0.3549592247470417,
+  "replicates_used": 20000,
+  "label": "GROWS",
+  "decision_rule": "GROWS if the 95% bootstrap interval of the log-ratio slope lies wholly below 0 (benefit increases with distance); SHRINKS if wholly above 0; otherwise UNRESOLVED. The paper and outreach may say the benefit grows with distance only under GROWS. Per-distance labels follow each study freeze."
+}

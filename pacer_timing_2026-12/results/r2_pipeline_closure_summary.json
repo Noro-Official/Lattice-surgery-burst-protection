@@ -1,0 +1,51 @@
+{
+  "study_id": "PACER-R2-PIPELINE-CLOSURE-01",
+  "freeze_sha256": "02df7624ffc5ff2fa8db1bb473f6b7019a5b123c790ef0f9c23eff09d29a690b",
+  "cell": "tau30_q020",
+  "arms": {
+    "onset_bg1e3 (B1)": {
+      "base_failure_rate": 0.0011578125,
+      "hold_over_base": 1.5654520917678811,
+      "ratio_95pct": [
+        1.1698042966132831,
+        2.068691246998151
+      ],
+      "Z_ratio": 0.45930232558139533,
+      "X_ratio": 1.8998242530755711
+    },
+    "plateau_bg1e3": {
+      "base_failure_rate": 0.013159375,
+      "hold_over_base": 0.4108287817620518,
+      "ratio_95pct": [
+        0.23727860272468757,
+        0.7008235610293015
+      ],
+      "Z_ratio": 0.16295616249713105,
+      "X_ratio": 0.6765067650676507
+    },
+    "onset_bg3e4": {
+      "base_failure_rate": 0.00036875,
+      "hold_over_base": 0.7203389830508474,
+      "ratio_95pct": [
+        0.389654052843708,
+        1.4916938405797078
+      ],
+      "Z_ratio": 0.0684931506849315,
+      "X_ratio": 1.0122699386503067
+    },
+    "plateau_bg3e4": {
+      "base_failure_rate": 0.0089859375,
+      "hold_over_base": 0.19422709094070598,
+      "ratio_95pct": [
+        0.08474123213471565,
+        0.4244513517982512
+      ],
+      "Z_ratio": 0.07694637988488337,
+      "X_ratio": 0.3522448979591837
+    }
+  },
+  "closure_rule": "Closure arm plateau_bg3e4 REPRODUCES S20 if its paired 95% hold/base interval includes S20's 0.276 AND its base failure rate is within a factor 1.5 of S20's 0.00748 (23,940 failures / 3.2M shots). Otherwise NOT REPRODUCED: a further unidentified difference exists, and no S20-S22 number may be cited until it is found.",
+  "closure_arm_interval_includes_s20": true,
+  "closure_arm_base_rate_within_1p5x_of_s20": true,
+  "closure": "reproduced"
+}
