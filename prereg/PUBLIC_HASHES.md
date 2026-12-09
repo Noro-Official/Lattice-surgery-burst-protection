@@ -46,6 +46,11 @@ e11707033ce8ad03b2b213d4cfe34e5443f1e853a2271ed024ba9bdd90abab48  P4_MB_FREEZE.j
 026c16d7b5c2d66d9d3113e8d2c9431052f01b91c0d3226bcc7f9a276c602292  P4_QC_FREEZE.json
 6f33036ba5b90e0bc801f153b5e72b3f205c5f39c5b1a5136156a5c78c2bcfaf  P4_TI9_FREEZE.json
 b2611726afe0fad0a8222c316fc9917b41a414bc31781b0309521328cb6f4a40  p4_flagship_studies.py
+440c60e3f97fd33ca423124787f5f2027f6ec19456cd086a1c359554b0479d3c  P4_AMP_FREEZE.json (amendment v2)
+84d5ade4f186b4346e7fe0e1b2c393a069dbfbb0955847cf35ad476817910f68  P4_MB_FREEZE.json (amendment v2)
+a8f81edaacd2f4ae40f06ca03112ce707ef0d6664b90874655d62fbecb7f07e6  P4_QC_FREEZE.json (amendment v2)
+2c1d59b59ebf19b1bbec52de8468abde36fac87c02094240e632578cbd0c82cd  P4_TI9_FREEZE.json (amendment v2)
+aa05b5c54a10aa116b552cfaadcf98a7a7c58414d7ca7ff9a20bb05a40c4f714  p4_flagship_studies.py (amendment v2)
 ```
 
 Update 2026-12-05 (Shanghai): added S21_FREEZE.json before any S21 production shot.
@@ -67,3 +72,7 @@ Update 2026-12-08 15:40 (Shanghai): added BQ1P_BAQIS_PLATEAU_FREEZE.json, D13P_P
 Update 2026-12-08 20:00 (Shanghai): added DSC_D11_FREEZE.json, DSC_D15_FREEZE.json, DSC_TREND_FREEZE.json and their driver before any DSC prediction or outcome run. DSC adds d=11 and d=15 to the plateau-burst cell measured at d=9 (R2) and d=13 (D13P) and tests whether the hold benefit grows with code distance; the d=9 and d=13 outcomes were known when it was designed.
 
 Update 2026-12-09 13:30 (Shanghai): added P4_QC_FREEZE.json, P4_TI9_FREEZE.json, P4_AMP_FREEZE.json, P4_MB_FREEZE.json and their shared driver before any calibration, selection or outcome run. P4 tests the hold's quiet cost, a syndrome detection-count trigger, the hold against an impact-informed decoder, a burst-amplitude sweep, and the distance trend on dose-matched banks, all at background 1e-3.
+
+Correction: the previous update line says 13:30 Shanghai; the hash commit (386c84f) was made at 12:34 Shanghai (04:34 UTC). The commit time is the authoritative record.
+
+Update 2026-12-09 14:00 (Shanghai): P4 amendment v2, before any calibration, selection or study outcome. The smoke check (separate seeds, not a study statistic) failed in quiet_channels, which v1 built from an all-ones dose outside the readout adapter table. v2 builds the burst-free channels from one real template impact with every value set to zero. No design, seed, shot count, threshold rule or decision rule changed. The four freezes now record the superseded hashes; the v1 hashes above remain for the record.
