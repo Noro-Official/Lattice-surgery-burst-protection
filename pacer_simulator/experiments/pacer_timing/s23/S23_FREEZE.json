@@ -1,0 +1,18 @@
+{
+ "test": "S23: does a two-term model (saturating benefit, linear cost) predict the ZZ-merge hold's failure curve against hold length, and the best hold length, under two-timescale bursts at d = 9?",
+ "written": "2026-12-05 ~13:45Z (21:45 Shanghai), before any S23 production shot.",
+ "model": {
+  "Z": "F_Z(L; q) = B_Z + A_Z exp(-L / tau_Z), independent of dephasing strength q (dephasing produces Z errors, which cannot flip the Z observables).",
+  "X": "F_X(L; q) = B_X + A_X exp(-L / tau_X) + D_q + c_q L. The first three terms are the q = 0 curve; D_q is the extra X failures dephasing causes on the normal schedule; c_q is the extra X failures per held round.",
+  "calibration": "Fit (B_Z, A_Z, tau_Z) and (B_X, A_X, tau_X) by least squares on summed failures of the q = 0 cell at all hold lengths. For each q > 0, set D_q = X_q(0) - X_fit(0) and c_q = (X_q(50) - X_fit(50) - D_q) / 50, using only L = 0 and L = 50 of that cell.",
+  "prediction": "Total failures F_Z + F_X at L = 10, 20, 35 and 80 for q = 0.035 and 0.05 (eight predictions), and the predicted best L in {0, 10, 20, 35, 50, 80} at q = 0.05."
+ },
+ "setup": "s20_run.py (sha below, unchanged); PROFILE TWO, TAU 30, TAUPHI 1000, PHISCALE 1, PSTART -2; d = 9; hold L = 0 (base), 10, 20, 35, 50, 80 extra ZZ-merge rounds (MZ = 9 + L); q = PHIQ in {0, 0.035, 0.05}; Z and X; banks 14,001,401 and 15,001,501 (64 impacts, never used); 25,000 shots per impact per basis; D0C decoder; failures summed over impacts and bases.",
+ "primary": "Supported if all eight observed/predicted totals lie within a factor 1.5 and the observed best L at q = 0.05 equals the predicted best L or a neighbouring grid value. Falsified if three or more of the eight lie outside a factor 2, or the observed best L is two or more grid steps from the prediction. Otherwise inconclusive.",
+ "secondary": [
+  "Z independence: F_Z at q > 0 / F_Z at q = 0 for each L, prediction within 0.8 to 1.25.",
+  "Linearity of the X cost: X_q(L) - X_0(L) against L at q = 0.05, linear fit R^2 reported.",
+  "Impact-level bootstrap (20,000 draws, seed 1) of each observed/predicted ratio, with calibration refitted in each draw."
+ ],
+ "script_sha256": "6c4ea4aca7afdd7269de30a46366b698ca3e9b0a086a8f57e9db2885287fcbba"
+}

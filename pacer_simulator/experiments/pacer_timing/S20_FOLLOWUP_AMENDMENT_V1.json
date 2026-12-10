@@ -1,0 +1,19 @@
+{
+  "study_id": "PACER-S20-FRESH-CROSSOVER-FOLLOWUP-01",
+  "amendment_id": "POST-SAMPLING-FINALIZATION-V1",
+  "amendment_date": "2026-12-07",
+  "amendment_type": "post-sampling summary repair; no sampling-contract changes",
+  "original_freeze_sha256": "4e1d4191656c26ac5930a907007cba5d8f48078c390b69cf4163de13946b98ac",
+  "original_sampler": "s20_crossover_followup.py",
+  "original_sampler_sha256": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+  "prediction_sha256": "e62699bcb7573cb3584c745d75d9553a516a195742df77693d5fac4aba002213",
+  "completed_checkpoint_sha256": "1f0ac142aa51bd1535dc460c77b206ba02bfc376617091c8b7f456e478b7e5f3",
+  "completed_event_records": 64,
+  "original_failure": "After checkpointing event 64/64, the original runner raised KeyError('decoder') while assembling the final result because the decoder label was nested at circuit.decoder in the frozen JSON and had not been flattened to freeze.decoder.",
+  "repair": "summarize_s20_crossover_followup.py verifies the unchanged freeze, prediction, source hashes, regenerated event bank, checkpoint identity, event ordering, shot counts, trajectory seeds and failure-bin totals. It computes the already-frozen paired event bootstrap and writes the outcome result from the checkpoint.",
+  "summary_script_sha256": "764a99458aea71777d5388d75893a803293c0bc4bcd5a9d0f8800ed052f08e05",
+  "outcome_result_sha256": "b8151ba88d70a4b6868094a404a3a5a29d82be38fd60aeaa81bb07c3469d9299",
+  "new_logical_sampling": false,
+  "freeze_or_prediction_changed": false,
+  "selection_caveat": "q_phi=0.075 was chosen after inspecting the existing S20 grid and the Q-proxy miss at q_phi=0.05. The outcome bank is fresh, but this is not blind condition selection or independent preregistration of the condition."
+}

@@ -55,3 +55,12 @@ model. This amendment is dated 2026-12-08 and was written after the R2 outcomes.
 - `results/*.json`: per-event failure counts for every basis, action and cell, with trajectory seeds.
 
 Limits: simulator results only; not hardware validation. q_phi and the burst model are declared parameters.
+
+
+## P4 stress tests (added 10 December 2026)
+
+Freezes `P4_QC`, `P4_TI9`, `P4_AMP`, `P4_MB`, driver `p4_flagship_studies.py` (v2, sha256 aa05b5c5...) and
+`run_p4.bat`. Hashes were published on `prereg-hashes` before any outcome (commits 386c84f, amendment v2 5e17aad).
+Results are in `results/p4_*.json`; `P4_RESULTS_SHA256SUMS.txt` lists their hashes, and `P4_RESULTS_SUMMARY.md` and
+`P4_EXECUTION_NOTE.md` describe the run. The dose-matched distance study (MB) is the basis of Fig. 2a of the paper;
+`../pacer_simulator/reproduce_impact.py` re-runs any of its impacts.
