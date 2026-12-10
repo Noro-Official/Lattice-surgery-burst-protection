@@ -1,0 +1,20 @@
+{
+  "amendment_id": "PACER-THEORY-FINITE-DISTANCE-CROSSOVER-01-AMENDMENT-1",
+  "amended_date": "2026-12-06",
+  "status": "frozen_runtime_amendment_before_primary_rerun",
+  "original_freeze": {
+    "path": "FINITE_DISTANCE_CROSSOVER_FREEZE.json",
+    "sha256": "C2A52DAE65FF9482E9186EABC3E97029F22BB985B36329174E4C90C4B0202056"
+  },
+  "change": "Drop only the secondary selected-chain Bayes-risk-floor calculation from the per-event sweep. Retain the primary no-fit finite-circuit D0 boundary-chain intensity Q for every originally frozen distance, tau, q_phi, basis, action, and event bank.",
+  "unchanged_contract": [
+    "All six original distance/tau/q_phi conditions.",
+    "Both original event banks at each distance, 64 events total per distance.",
+    "Both logical input bases and base/hold50 actions.",
+    "Original physical channels, event onset, circuit schedules, Waveguide pin, PACER December archive, and no-fit sign criterion.",
+    "Paired event bootstrap and comparison with the already frozen S20 outcomes."
+  ],
+  "reason": "The original script constructs an event-specific detector error model and solves a selected-chain floor for each event/action/basis. At approximately 31.7 minutes of CPU time, the run had completed the first condition and reached only event 4 of 64 in the second condition. Completing this secondary sweep was not computationally practical. The primary Q calculation does not require this repeated DEM construction.",
+  "partial_run_audit": "The interrupted process is excluded from reported results. A profiler snapshot exposed one in-progress Q vector while inspecting runtime; that row and the partial run will not be used, and no logical outcomes were sampled. The primary calculation will be rerun from its frozen inputs after this amendment.",
+  "result_path": "results/finite_distance_crossover_primary.json"
+}

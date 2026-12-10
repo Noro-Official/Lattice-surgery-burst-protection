@@ -1,0 +1,16 @@
+{
+  "study_id": "PACER-S20-Q-GRID-FRESH-BANK-01",
+  "amendment_id": "PRE-OUTCOME-SHOT-COUNT-ALIAS-V1",
+  "amendment_date": "2026-12-07",
+  "amendment_type": "pre-outcome configuration adapter; no numerical setting changed",
+  "original_freeze_sha256": "b26356604d47bf99c9b44d2a1eae0cc2cb294c6a43db650bbd82807ce7d2a38a",
+  "original_grid_runner": "s20_grid_validation.py",
+  "original_grid_runner_sha256": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+  "prediction_sha256": "ec460f666dea9488823e6222da2f4a59dd39164d0cfc7277c39d2abcff6c0e87",
+  "first_outcome_invocation": "Stopped before the first logical trajectory and before checkpoint creation with KeyError('shots_per_event_basis_action'); the freeze stores the identical value as shots_per_event_basis_action_cell.",
+  "pre_amendment_outcome_checkpoint_exists": false,
+  "pre_amendment_logical_trajectories_sampled": 0,
+  "repair": "s20_grid_outcomes_amended.py inserts an in-memory alias from the frozen shots_per_event_basis_action_cell field to the legacy runner key expected by the unchanged, hash-pinned outcome function. It does not edit the freeze, prediction, source settings, sample count, seeds, or analysis.",
+  "outcome_adapter_sha256": "73f1554053550625025ade2d6a94cdcac3e908e65747154f4a7509b9a16bd8a3",
+  "selection_caveat": "The q_phi/tau grid was chosen after prior S20 and q_phi=0.075 results were inspected. The new logical outcomes use a fresh event bank, but grid selection is not blind."
+}

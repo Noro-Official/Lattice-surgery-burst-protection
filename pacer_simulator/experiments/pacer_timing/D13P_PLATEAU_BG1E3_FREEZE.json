@@ -1,0 +1,121 @@
+{
+    "study_id": "PACER-D13P-PLATEAU-BG1E3-01",
+    "status": "frozen_before_prediction_and_outcome_sampling",
+    "frozen_date": "2026-12-08",
+    "purpose": "Test whether the d=13 always-hold benefit found by S20 (d13 q_phi 0.02: 0.0066) and S21/S22 at background 3e-4 holds at the field-standard background 1e-3, with the plateau burst that R2 showed reproduces S20.",
+    "selection_history": "Designed 2026-12-08 after R2 (d=9 plateau at 1e-3: 0.41 [0.24, 0.70]). Fresh banks never used before.",
+    "grid_rationale": "tau=30 crossed with q_phi 0 and 0.02, the two S20 cells being bridged.",
+    "source_archive_sha256": "9a78a3dc77d342d77dd4abf9877730082fc1c944d3559c875e3c47e010c9c114",
+    "waveguide_commit": "9848047eda0ca0ae0d68038f6f0a87bd367ebd30",
+    "source_hashes": {
+        "grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+        "upstream_runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+        "upstream_freeze": "4e1d4191656c26ac5930a907007cba5d8f48078c390b69cf4163de13946b98ac",
+        "upstream_source_hashes": {
+            "runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+            "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+            "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+            "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+            "waveguide_cnot": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+            "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+            "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+            "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+            "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+            "waveguide_readout_model": "420987caacfa8e036a8751d121ea9498348f4d28517eca79f3ece6eaa2cd96b9"
+        },
+        "study_driver": "f6f50aa1c75fc4b69721ca89066a82df005f65408e0a03575129c2ed07a6dc07",
+        "plateau_channels_module": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee"
+    },
+    "circuit": {
+        "distance": 13,
+        "operation": "S20 lattice-surgery CNOT at d=13",
+        "base_schedule": {
+            "pre": 14,
+            "zz": 13,
+            "gap": 0,
+            "xx": 13,
+            "post": 13
+        },
+        "hold_schedule": {
+            "pre": 14,
+            "zz": 63,
+            "gap": 0,
+            "xx": 13,
+            "post": 13
+        },
+        "background_probability": 0.001,
+        "allocation": "all data strong and all ancillas weak under the frozen P1 channel model",
+        "onset_round": 12,
+        "decoder": "D0C background-correlated matching, rebuilt from each schedule's background circuit; no event identity or dose is supplied to the decoder"
+    },
+    "burst_model": {
+        "t1_tau_rounds_grid": [
+            30
+        ],
+        "q_phi_grid": [
+            0.02,
+            0.05
+        ],
+        "relaxation": "plateau excess (row 10 for onset 0), decayed exp(-elapsed/30) from round 12",
+        "phase": "independent per-round Z probability q_phi*sqrt(x0/max(x0))*exp(-elapsed_rounds/1000), composed with the P1 Z channel",
+        "note": "q_phi is a declared simulator parameter, not inferred from a measured frequency shift"
+    },
+    "grid": {
+        "tau_rounds": [
+            30
+        ],
+        "q_phi": [
+            0.02,
+            0.05
+        ]
+    },
+    "event_banks": [
+        {
+            "events": 32,
+            "seed": 2026120861
+        },
+        {
+            "events": 32,
+            "seed": 2026120862
+        }
+    ],
+    "expected_events": 64,
+    "pre_run_note": "Same pinned grid runner as F1 and B1; only the freeze, banks and grid differ. Fresh banks, not used by any earlier study.",
+    "event_generation": "p1core.sample_events(distance=13, onset_window=(0,0)); onset fixed separately at round 12",
+    "logical_sampling": {
+        "shots_per_event_basis_action_cell": 2500,
+        "bases": [
+            "Z",
+            "X"
+        ],
+        "actions": [
+            "base",
+            "hold50"
+        ],
+        "trajectory_seed_base": 2026120863,
+        "randomness": "Same per-event/per-basis trajectory seed across base/hold and both cells.",
+        "primary_event": "any-output D0C logical failure, i.e. at least one of the two output observables is wrong",
+        "total_logical_trajectories": 1280000,
+        "shots_per_event_basis_action": 2500
+    },
+    "prediction": {
+        "primary_metric": "per-cell sum Q_any over both bases and all 64 events; predict hold benefit iff Q_hold/Q_base < 1",
+        "estimator": "finite-circuit D0 boundary-chain intensity from the frozen no-fit Q proxy; no fitting to logical outcomes",
+        "prediction_file": "results/d13p_prediction.json",
+        "sampling_gate": "Both Q predictions are written and hash-bound before --mode outcomes is permitted."
+    },
+    "analysis": {
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 2026120864,
+        "resampling_unit": "paired event identity; the same event resamples are used across actions, bases, and grid cells",
+        "direction_rule": "For each cell, label direction resolved only if its paired 95% D0C ratio interval is wholly on the Q-predicted side of 1; label a contradiction only if wholly on the other side; otherwise unresolved.",
+        "magnitude_rule": "Report the paired event-bootstrap interval of observed aggregate hold/base divided by Q aggregate hold/base. Also flag whether the point ratio-of-ratios lies within [0.5,2]. The factor-two flag is descriptive and does not establish calibration.",
+        "primary_summary": "Per-cell aggregate and Z/X hold/base ratios with paired 95% event-bootstrap intervals; no cell dropped or pooled after outcomes.",
+        "decision_rule": "Primary cell tau30_q020. SUPPORTED at p=1e-3 if the paired 95% interval lies wholly below 1/3 (S20's primary threshold); BENEFIT if wholly below 1 but not below 1/3; HARM if wholly above 1; otherwise UNRESOLVED. q_phi 0.05 is secondary and reported with the same labels. The paper may state a d=13 hold benefit at p=1e-3 only for a SUPPORTED or BENEFIT label."
+    },
+    "limits": [
+        "Simulator study; not hardware validation.",
+        "Always-hold policy; the severity-gated rule of S22 is not tested here.",
+        "Plateau-amplitude P1 burst model, S20 dephasing tail."
+    ]
+}
