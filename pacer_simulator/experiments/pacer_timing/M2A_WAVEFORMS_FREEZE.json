@@ -1,8 +1,24 @@
 {
   "study_id": "PACER-M2A-WAVEFORMS-W1-W3-01",
-  "status": "frozen_pre_outcome_source_channel_preflight_pending",
+  "status": "frozen_pre_outcome_amendment_1_event_bank_artifact",
   "frozen_date": "2026-12-13",
   "purpose": "Compare the existing plateau-amplitude and onset-amplitude burst conventions with a finite-rise exponential waveform, while separating native-amplitude behavior from W3 peak-matched and integrated-channel-mass-matched behavior.",
+  "amendments": [
+    {
+      "version": 1,
+      "date": "2026-12-13",
+      "reason": "Hosted preflight passed, but outcome shards failed the exact event-bank metadata check before any logical trajectory sampling. The shard log did not identify which field differed.",
+      "change": "Preflight now stores the exact x0, impact-position, energy, onset, and ordered site-ID arrays in a compressed NPZ artifact. Every outcome worker loads those hash-bound arrays instead of regenerating them on a different hosted runner instance, verifies the site-ID set, and reorders x0 only when the local P1 site ordering differs.",
+      "unchanged": [
+        "Scientific design and waveform definitions",
+        "Event generation model, seeds, and sample counts",
+        "Logical circuit schedules, decoder, and trajectory seeds",
+        "W4 exclusion and outcome decision rules"
+      ],
+      "outcomes_sampled_before_amendment": false,
+      "diagnostic_run_id": 49096666369
+    }
+  ],
   "scope": {
     "included": [
       "W1",
@@ -38,7 +54,7 @@
     "pacer_cnot_workload_sha256": "0f813f7046e45dd95de51f695b051e07994779b98857a38667b2ee74e3bbe298",
     "w4_methodology_freeze_sha256": "523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c",
     "analysis_driver_sha256": "328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86",
-    "runner_sha256": "05c4bac19a156e8a07eda5fe12d20a98eaec4923e6979f8a4626886036d7860d"
+    "runner_sha256": "a48edf5836486cf7867ef23b8185e0ecf64b17dce5709581fe5445fbf020f9a3"
   },
   "operation": {
     "name": "ancilla-mediated three-patch lattice-surgery CNOT",
@@ -124,7 +140,9 @@
   },
   "events": {
     "fresh_impacts_per_distance": 128,
-    "generator": "P1 p1core.sample_events(distance, 128, seed, (0,0)); fresh event positions and energies regenerated from this deterministic seed and reused across every waveform, schedule and basis.",
+    "generator": "P1 p1core.sample_events(distance, 128, seed, (0,0)); preflight generates each fresh event bank once and stores its exact x0, impact-position, energy and onset arrays in a hash-bound compressed NPZ artifact. Every waveform, schedule, basis and outcome worker uses those exact arrays; outcome workers do not regenerate the bank.",
+    "preflight_artifact": "results/m2a_waveforms_event_banks.npz; contains exact x0, impact-position, energy, P1 onset-provenance, and ordered site-ID arrays. The preflight JSON records its SHA-256 and per-distance event-bank fingerprints.",
+    "p1_onset_provenance": "The stored P1 onset array comes from generation window (0,0) and is provenance only. It does not place the circuit burst; the frozen burst onset remains d-1 via onset_round(distance, schedule).",
     "onset_window_at_generation": [
       0,
       0
@@ -183,7 +201,7 @@
     "sample_event_indices_per_distance": "all 128 event indices",
     "required_checks": [
       "Dependency source hashes equal the pinned M1 source hashes.",
-      "Event banks regenerate deterministically with 128 events at each distance; P1 and CNOT site IDs are exactly equal in sequence, and the x0 fingerprint is canonicalized by site ID to avoid process-order dependence.",
+      "Preflight event banks contain 128 events at each distance and are saved as exact arrays; the compressed artifact round-trips with matching per-distance x0, ordered site-ID, site-set, impact-position, energy and onset fingerprints. Each outcome shard verifies the artifact SHA-256 and its loaded bank fingerprints, then confirms the same site-ID set before sampling.",
       "All channel arrays are finite, nonnegative and within the simulator's unit probability range for every event, schedule, waveform, and distance.",
       "Rows before onset are zero for burst channels; q_phi is the only added channel in the W3 onset row.",
       "The infinite-support W3 peak and integral envelope normalizers reproduce their formulas within 1e-10; all-event realized finite-window P1 channel-mass ratios excluding q_phi are reported, with no claim that truncated horizons equal one.",

@@ -46,7 +46,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: m2a-waveforms-preflight
-          path: pacer_simulator/experiments/pacer_timing/results/m2a_waveforms_preflight.json
+          path: |
+            pacer_simulator/experiments/pacer_timing/results/m2a_waveforms_preflight.json
+            pacer_simulator/experiments/pacer_timing/results/m2a_waveforms_event_banks.npz
           if-no-files-found: error
           retention-days: 7
 

@@ -1,4 +1,5 @@
-Launch trigger for PACER-M2A-WAVEFORMS-W1-W3-01.
-Public prereg-hashes commit: a1277babad852b2d32b5672cf1fd7cfbd599ad18.
-The workflow first reruns the frozen source/channel/noiseless-circuit preflight; outcome shards run only if it passes and the public hash lock verifies.
+Restart trigger for preregistered PACER-M2A-WAVEFORMS-W1-W3-01 amendment 1.
+Public prereg-hashes commit: 6ed0405bdb06ba07a0bb75e818cb58de0573362c (2026-12-13 18:59:25 Shanghai).
+The first hosted attempt (run 49096666369) passed preflight but all outcome shards stopped at event-bank identity validation before trajectory sampling. Amendment 1 makes every shard consume the exact event arrays produced by preflight.
+The workflow reruns the frozen source/channel/noiseless-circuit preflight and uploads the hash-bound event-bank artifact before enabling outcome shards. It uses the existing 72-shard matrix, capped at 20 concurrent standard runners.
 W4 outcomes remain excluded.

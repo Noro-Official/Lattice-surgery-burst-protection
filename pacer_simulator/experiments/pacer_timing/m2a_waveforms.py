@@ -50,6 +50,7 @@ PUBLIC_PREREG_LOCK_PATH = HERE / "M2A_PUBLIC_PREREG_LOCK.json"
 ANALYSIS_PATH = HERE / "m2a_waveforms_analysis.py"
 RESULTS = HERE / "results"
 CACHE = HERE / "cache" / "m2a_waveforms"
+EVENT_BANKS_PATH = RESULTS / "m2a_waveforms_event_banks.npz"
 WAVEFORMS = (
     "W1_native",
     "W2_native",
@@ -85,6 +86,51 @@ def canonical_x0_sha256(x0: np.ndarray, site_ids: np.ndarray) -> str:
 def canonical_site_set_sha256(site_ids: np.ndarray) -> str:
     ids = np.sort(np.asarray(site_ids, dtype=np.int64), kind="stable")
     return hashlib.sha256(np.ascontiguousarray(ids).tobytes()).hexdigest()
+
+
+def event_bank_metadata(bank: dict, distance: int, seed: int) -> dict:
+    """Fingerprint the complete frozen event bank used by preflight and every outcome shard."""
+    d = int(distance)
+    xs = np.asarray(bank["x0"], dtype=np.float64)
+    xy = np.asarray(bank["xy"], dtype=np.float64)
+    energy = np.asarray(bank["energy_keV"], dtype=np.float64)
+    onset = np.asarray(bank["onset"], dtype=np.int64)
+    site_ids = np.asarray(bank.get("site_ids", m1.p.cw.geometry(d)["layout"].site_ids), dtype=np.int64)
+    return {
+        "events": len(xs), "seed": int(seed), "x0_shape": list(xs.shape),
+        "x0_canonical_site_id_order_sha256": canonical_x0_sha256(xs, site_ids),
+        "site_id_order_sha256": hashlib.sha256(np.ascontiguousarray(site_ids).tobytes()).hexdigest(),
+        "site_id_set_sha256": canonical_site_set_sha256(site_ids),
+        "peak_dose_min": float(xs.max(axis=1).min()), "peak_dose_max": float(xs.max(axis=1).max()),
+        "event_xy_sha256": hashlib.sha256(np.ascontiguousarray(xy).tobytes()).hexdigest(),
+        "energy_keV_sha256": hashlib.sha256(np.ascontiguousarray(energy).tobytes()).hexdigest(),
+        "onset_sha256": hashlib.sha256(np.ascontiguousarray(onset).tobytes()).hexdigest(),
+        "footprint_scale": float(bank.get("footprint_scale", 1.0)),
+    }
+
+
+def save_event_bank_artifact(arrays: dict[str, np.ndarray]) -> str:
+    """Write preflight's exact source arrays for outcome workers and bind them by byte hash."""
+    EVENT_BANKS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = EVENT_BANKS_PATH.with_name(EVENT_BANKS_PATH.name + ".tmp")
+    with tmp.open("wb") as f:
+        np.savez_compressed(f, **arrays)
+    tmp.replace(EVENT_BANKS_PATH)
+    return sha256(EVENT_BANKS_PATH)
+
+
+def load_event_bank_artifact(pre: dict, distance: int) -> dict:
+    """Load, rather than regenerate, the preflight's event arrays on every worker instance."""
+    if not EVENT_BANKS_PATH.is_file():
+        raise RuntimeError("the hash-bound preflight event-bank artifact is missing")
+    expected_sha = pre.get("event_bank_artifact", {}).get("sha256")
+    actual_sha = sha256(EVENT_BANKS_PATH)
+    if not expected_sha or actual_sha != expected_sha:
+        raise RuntimeError(f"preflight event-bank artifact hash mismatch: expected={expected_sha}, actual={actual_sha}")
+    d = int(distance)
+    with np.load(EVENT_BANKS_PATH, allow_pickle=False) as stored:
+        return {name: np.array(stored[f"d{d}_{name}"], copy=True)
+                for name in ("x0", "xy", "energy_keV", "onset", "site_ids")}
 
 
 def atomic_json(path: Path, value: dict) -> None:
@@ -241,6 +287,7 @@ def preflight(freeze: dict) -> dict:
     circuit_rows = validate_circuits(freeze)
     channel_rows = []
     bank_meta = {}
+    bank_arrays = {}
     for d0 in freeze["operation"]["distances"]:
         d = int(d0)
         seed = int(freeze["events"]["seeds_by_distance"][str(d)])
@@ -248,13 +295,12 @@ def preflight(freeze: dict) -> dict:
         xs = np.asarray(bank["x0"], dtype=float)
         if xs.shape[0] != 128 or not np.isfinite(xs).all() or (xs < 0).any():
             raise RuntimeError(f"invalid P1 event bank at d={d}: shape={xs.shape}")
-        bank_meta[str(d)] = {"events": len(xs), "seed": seed,
-                             "x0_shape": list(xs.shape),
-                             "x0_canonical_site_id_order_sha256": canonical_x0_sha256(xs, m1.p.cw.geometry(d)["layout"].site_ids),
-                             "site_id_set_sha256": canonical_site_set_sha256(m1.p.cw.geometry(d)["layout"].site_ids),
-                             "peak_dose_min": float(xs.max(axis=1).min()), "peak_dose_max": float(xs.max(axis=1).max()),
-                             "event_xy_sha256": hashlib.sha256(np.ascontiguousarray(bank["xy"]).tobytes()).hexdigest(),
-                             "energy_keV_sha256": hashlib.sha256(np.ascontiguousarray(bank["energy_keV"]).tobytes()).hexdigest()}
+        bank_meta[str(d)] = event_bank_metadata(bank, d, seed)
+        bank_arrays[f"d{d}_x0"] = np.asarray(bank["x0"]).copy()
+        bank_arrays[f"d{d}_xy"] = np.asarray(bank["xy"]).copy()
+        bank_arrays[f"d{d}_energy_keV"] = np.asarray(bank["energy_keV"]).copy()
+        bank_arrays[f"d{d}_onset"] = np.asarray(bank["onset"]).copy()
+        bank_arrays[f"d{d}_site_ids"] = np.asarray(m1.p.cw.geometry(d)["layout"].site_ids, dtype=np.int64).copy()
         for schedule_name, sch in schedules(d).items():
             onset = onset_round(d, sch)
             P = minimal_model(d, schedule_name, "Z")
@@ -312,6 +358,16 @@ def preflight(freeze: dict) -> dict:
                                  "all_event_channels_finite_in_unit_interval": True})
             if abs(ALPHA_PEAK * F3_PEAK - 1.0) > 1e-10 or abs(ALPHA_INTEGRAL * F3_SUM / BASE_MASS - 1.0) > 1e-10:
                 raise RuntimeError("W3 infinite-support envelope normalizer failed")
+    event_bank_sha = save_event_bank_artifact(bank_arrays)
+    # Round-trip the compressed bytes before the artifact is offered to outcome workers.
+    for d0 in freeze["operation"]["distances"]:
+        d = int(d0)
+        roundtrip = load_event_bank_artifact({"event_bank_artifact": {"sha256": event_bank_sha}}, d)
+        reconstructed = event_bank_metadata(roundtrip, d, int(freeze["events"]["seeds_by_distance"][str(d)]))
+        if reconstructed != bank_meta[str(d)]:
+            mismatch = {k: {"preflight": bank_meta[str(d)][k], "roundtrip": reconstructed.get(k)}
+                        for k in bank_meta[str(d)] if reconstructed.get(k) != bank_meta[str(d)][k]}
+            raise RuntimeError(f"preflight event-bank artifact round-trip mismatch at d={d}: {mismatch}")
     result = {
         "study_id": freeze["study_id"], "freeze_sha256": sha256(FREEZE_PATH),
         "w4_methodology_freeze_sha256": sha256(W4_FREEZE_PATH),
@@ -320,6 +376,8 @@ def preflight(freeze: dict) -> dict:
         "dependencies": dependencies(),
         "normalizers": {"alpha_peak": ALPHA_PEAK, "alpha_integral_infinite_envelope_reference": ALPHA_INTEGRAL,
                         "sum_W1_infinite_envelope_reference": BASE_MASS, "sum_W3_infinite_envelope_reference": F3_SUM},
+        "event_bank_artifact": {"filename": EVENT_BANKS_PATH.name, "sha256": event_bank_sha,
+                                "format": "compressed NPZ; exact preflight P1 x0, xy, energy_keV, and onset arrays"},
         "event_banks": bank_meta, "circuit_checks": circuit_rows, "channel_checks": channel_rows,
         "M1_paths_touched": [], "M2A_cache_root": str(CACHE),
     }
@@ -338,6 +396,8 @@ def preflight_for_outcomes() -> tuple[dict, Path]:
         raise RuntimeError("preflight is bound to different M2A/W4 freezes or source dependencies")
     if pre.get("status") != "passed_source_channel_and_noiseless_circuit_preflight_no_logical_outcomes":
         raise RuntimeError("M2A preflight has not passed")
+    if not EVENT_BANKS_PATH.is_file() or pre.get("event_bank_artifact", {}).get("sha256") != sha256(EVENT_BANKS_PATH):
+        raise RuntimeError("M2A preflight event-bank artifact is missing or does not match its recorded hash")
     return pre, path
 
 
@@ -397,21 +457,22 @@ def outcome_shard(distance: int, schedule_name: str, basis: str, start: int, sto
     pre, preflight_path = preflight_for_outcomes()
     lock = verify_public_preregistration(freeze)
     seed = int(freeze["events"]["seeds_by_distance"][str(d)])
-    bank = m1.p.sample_events(d, int(freeze["events"]["fresh_impacts_per_distance"]), seed, (0, 0))
+    bank = load_event_bank_artifact(pre, d)
     xs = np.asarray(bank["x0"], dtype=float)
     bank_meta = pre["event_banks"][str(d)]
     p1_site_ids = np.asarray(m1.p.cw.geometry(d)["layout"].site_ids, dtype=np.int64)
-    actual_bank = {
-        "events": len(xs), "seed": seed,
-        "x0_shape": list(xs.shape),
-        "x0_canonical_site_id_order_sha256": canonical_x0_sha256(xs, p1_site_ids),
-        "site_id_set_sha256": canonical_site_set_sha256(p1_site_ids),
-        "peak_dose_min": float(xs.max(axis=1).min()), "peak_dose_max": float(xs.max(axis=1).max()),
-        "event_xy_sha256": hashlib.sha256(np.ascontiguousarray(bank["xy"]).tobytes()).hexdigest(),
-        "energy_keV_sha256": hashlib.sha256(np.ascontiguousarray(bank["energy_keV"]).tobytes()).hexdigest(),
-    }
+    actual_bank = event_bank_metadata(bank, d, seed)
     if actual_bank != bank_meta:
-        raise RuntimeError(f"regenerated M2A event bank differs from the hash-bound preflight at d={d}")
+        mismatch = {k: {"preflight": bank_meta.get(k), "loaded_artifact": actual_bank.get(k)}
+                    for k in set(bank_meta) | set(actual_bank) if bank_meta.get(k) != actual_bank.get(k)}
+        raise RuntimeError(f"loaded M2A event bank differs from the hash-bound preflight at d={d}: {mismatch}")
+    frozen_site_ids = np.asarray(bank["site_ids"], dtype=np.int64)
+    if not np.array_equal(np.sort(frozen_site_ids), np.sort(p1_site_ids)):
+        raise RuntimeError(f"preflight P1 site-ID set differs from this worker at d={d}")
+    if not np.array_equal(frozen_site_ids, p1_site_ids):
+        frozen_positions = {int(site_id): i for i, site_id in enumerate(frozen_site_ids)}
+        xs = xs[:, np.asarray([frozen_positions[int(site_id)] for site_id in p1_site_ids], dtype=int)]
+        bank["x0"] = xs
     if not (0 <= start < stop <= len(xs)):
         raise ValueError(f"invalid event range [{start},{stop}) for d={d}, events={len(xs)}")
     event_bank_sha = canonical_x0_sha256(xs, p1_site_ids)
