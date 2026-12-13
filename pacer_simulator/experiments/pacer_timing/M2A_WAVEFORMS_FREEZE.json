@@ -1,6 +1,6 @@
 {
   "study_id": "PACER-M2A-WAVEFORMS-W1-W3-01",
-  "status": "frozen_pre_outcome_amendment_1_event_bank_artifact",
+  "status": "frozen_pre_outcome_amendment_2_layout_attribute_fix",
   "frozen_date": "2026-12-13",
   "purpose": "Compare the existing plateau-amplitude and onset-amplitude burst conventions with a finite-rise exponential waveform, while separating native-amplitude behavior from W3 peak-matched and integrated-channel-mass-matched behavior.",
   "amendments": [
@@ -17,6 +17,21 @@
       ],
       "outcomes_sampled_before_amendment": false,
       "diagnostic_run_id": 49096666369
+    },
+    {
+      "version": 2,
+      "date": "2026-12-13",
+      "reason": "GitHub Actions run 49101593858 passed the no-outcome preflight, but every outcome shard stopped before the first trajectory call because the waveform loop indexed CnotLayout as a dictionary. The layout is a dataclass and its data_ids are exposed as an attribute. No logical trajectories or outcome rows were sampled; the failed shards produced no checkpoint artifacts.",
+      "change": "Correct the remaining layout lookup to read P[\"layout\"].data_ids, matching the already-correct lookups in the preflight and shared channel path. The new campaign preflight will re-emit and hash the event-bank artifact against the amended source; the event generator and scientific inputs are unchanged.",
+      "unchanged": [
+        "Scientific design and waveform definitions",
+        "Event generation model, seeds, and sample counts",
+        "Logical circuit schedules, decoder, and trajectory seeds",
+        "W4 exclusion and outcome decision rules"
+      ],
+      "outcomes_sampled_before_amendment": false,
+      "failed_run_id": 49101593858,
+      "failure_stage": "outcome shard channel setup, before run_trajectories; no shard checkpoint artifact"
     }
   ],
   "scope": {
@@ -54,7 +69,7 @@
     "pacer_cnot_workload_sha256": "0f813f7046e45dd95de51f695b051e07994779b98857a38667b2ee74e3bbe298",
     "w4_methodology_freeze_sha256": "523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c",
     "analysis_driver_sha256": "328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86",
-    "runner_sha256": "a48edf5836486cf7867ef23b8185e0ecf64b17dce5709581fe5445fbf020f9a3"
+    "runner_sha256": "40b6a8a51d32d3c96c84bb8709cd70a36ff25b65f02e4928e8ddf2f33715c6be"
   },
   "operation": {
     "name": "ancilla-mediated three-patch lattice-surgery CNOT",

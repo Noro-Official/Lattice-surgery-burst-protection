@@ -506,7 +506,7 @@ def outcome_shard(distance: int, schedule_name: str, basis: str, start: int, sto
         raise RuntimeError(f"P1/CNOT site order mismatch at d={d}, {schedule_name}, {basis}")
     onset = onset_round(d, schedules(d)[schedule_name])
     weak = np.zeros(len(P["layout"].site_ids), dtype=bool)
-    weak[len(P["layout"]["data_ids"]):] = True
+    weak[len(P["layout"].data_ids):] = True
     shots = int(freeze["logical_sampling"]["shots_per_impact_basis_schedule_waveform"])
     for offset in range(completed, stop - start):
         i = start + offset
