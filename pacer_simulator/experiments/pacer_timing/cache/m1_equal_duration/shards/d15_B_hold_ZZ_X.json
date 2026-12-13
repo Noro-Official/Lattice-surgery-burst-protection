@@ -1,0 +1,1152 @@
+{
+  "identity": {
+    "master_checkpoint_identity": {
+      "study_id": "PACER-M1-EQUAL-DURATION-01",
+      "freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+      "selection_sha256": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+      "validation_sha256": "c4f2d3183b808ac15901051ef2df1949f3a41876643d55d41198b845c24c8cea",
+      "selected_event_bank_sha256": "5b407412f823523dc02533c7dc5dda91e569a07b086092624f38c32fe5ea2a10",
+      "distance": 15,
+      "shots_per_event_basis_action": 10000,
+      "source_hashes": {
+        "study_driver": "35b61baf346df8e0d64b52d8e5c6ac6c266e24e1134569a0be60c826d46be877",
+        "r2_driver": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee",
+        "s20_grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+        "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+        "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+        "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+        "waveguide_cnot_surgery": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+        "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+        "waveguide_lattice_surgery": "ef91d5f1529c67c08e0cd5bdd5b2d52250fe6cd96b23e30e91990a656a8b81ab",
+        "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+        "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+        "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+        "waveguide_qec": "a044e971b1c8ccf28c377c1c2adb7e2a79ee312b7304dfccd962657484671075",
+        "waveguide_noise_model": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
+      }
+    },
+    "arm": "B_hold_ZZ",
+    "basis": "X",
+    "execution_shard_protocol": "pacer-m1-parallel-shard-v1"
+  },
+  "rows": [
+    {
+      "event_index": 0,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 54620641
+    },
+    {
+      "event_index": 1,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 997385720
+    },
+    {
+      "event_index": 2,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 330478760
+    },
+    {
+      "event_index": 3,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 23645570
+    },
+    {
+      "event_index": 4,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 524905562
+    },
+    {
+      "event_index": 5,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 140502044
+    },
+    {
+      "event_index": 6,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 250830580
+    },
+    {
+      "event_index": 7,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 634356217
+    },
+    {
+      "event_index": 8,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 648408342
+    },
+    {
+      "event_index": 9,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 381264638
+    },
+    {
+      "event_index": 10,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 2,
+      "failure_bitmask_counts": [
+        9998,
+        2,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 106302947
+    },
+    {
+      "event_index": 11,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 691460041
+    },
+    {
+      "event_index": 12,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 282697353
+    },
+    {
+      "event_index": 13,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 75244204
+    },
+    {
+      "event_index": 14,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 739375427
+    },
+    {
+      "event_index": 15,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 596395106
+    },
+    {
+      "event_index": 16,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 351290522
+    },
+    {
+      "event_index": 17,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 444654440
+    },
+    {
+      "event_index": 18,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 998068109
+    },
+    {
+      "event_index": 19,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 1,
+      "failure_bitmask_counts": [
+        9999,
+        1,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 886006590
+    },
+    {
+      "event_index": 20,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 319174836
+    },
+    {
+      "event_index": 21,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 981365527
+    },
+    {
+      "event_index": 22,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 1,
+      "failure_bitmask_counts": [
+        9999,
+        0,
+        0,
+        1
+      ],
+      "shots": 10000,
+      "trajectory_seed": 990757827
+    },
+    {
+      "event_index": 23,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 812721950
+    },
+    {
+      "event_index": 24,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 625429104
+    },
+    {
+      "event_index": 25,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 982516533
+    },
+    {
+      "event_index": 26,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 313010972
+    },
+    {
+      "event_index": 27,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 892284363
+    },
+    {
+      "event_index": 28,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 350859252
+    },
+    {
+      "event_index": 29,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 602616662
+    },
+    {
+      "event_index": 30,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 955778201
+    },
+    {
+      "event_index": 31,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 381403192
+    },
+    {
+      "event_index": 32,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 73274086
+    },
+    {
+      "event_index": 33,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 354095921
+    },
+    {
+      "event_index": 34,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 1,
+      "failure_bitmask_counts": [
+        9999,
+        1,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 725704368
+    },
+    {
+      "event_index": 35,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 888678465
+    },
+    {
+      "event_index": 36,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 1,
+      "failure_bitmask_counts": [
+        9999,
+        1,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 291821570
+    },
+    {
+      "event_index": 37,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 532308180
+    },
+    {
+      "event_index": 38,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 124894645
+    },
+    {
+      "event_index": 39,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 149937342
+    },
+    {
+      "event_index": 40,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 627810312
+    },
+    {
+      "event_index": 41,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 330919311
+    },
+    {
+      "event_index": 42,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 1025150857
+    },
+    {
+      "event_index": 43,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 989058874
+    },
+    {
+      "event_index": 44,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 1004550708
+    },
+    {
+      "event_index": 45,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 803338963
+    },
+    {
+      "event_index": 46,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 166769843
+    },
+    {
+      "event_index": 47,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 232061864
+    },
+    {
+      "event_index": 48,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 800306984
+    },
+    {
+      "event_index": 49,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 269966908
+    },
+    {
+      "event_index": 50,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 900287063
+    },
+    {
+      "event_index": 51,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 275564763
+    },
+    {
+      "event_index": 52,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 459050122
+    },
+    {
+      "event_index": 53,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 177814667
+    },
+    {
+      "event_index": 54,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 448457299
+    },
+    {
+      "event_index": 55,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 858081455
+    },
+    {
+      "event_index": 56,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 485619862
+    },
+    {
+      "event_index": 57,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 60361886
+    },
+    {
+      "event_index": 58,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 970606935
+    },
+    {
+      "event_index": 59,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 547439536
+    },
+    {
+      "event_index": 60,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 577795980
+    },
+    {
+      "event_index": 61,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 793531732
+    },
+    {
+      "event_index": 62,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 305424982
+    },
+    {
+      "event_index": 63,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 842616856
+    },
+    {
+      "event_index": 64,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 166628415
+    },
+    {
+      "event_index": 65,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 1046105212
+    },
+    {
+      "event_index": 66,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 682772092
+    },
+    {
+      "event_index": 67,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 120209531
+    },
+    {
+      "event_index": 68,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 1057093811
+    },
+    {
+      "event_index": 69,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 854859423
+    },
+    {
+      "event_index": 70,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 607323047
+    },
+    {
+      "event_index": 71,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 200736750
+    },
+    {
+      "event_index": 72,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 920645986
+    },
+    {
+      "event_index": 73,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 459698858
+    },
+    {
+      "event_index": 74,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 496397218
+    },
+    {
+      "event_index": 75,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 530098102
+    },
+    {
+      "event_index": 76,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 560144444
+    },
+    {
+      "event_index": 77,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 223047038
+    },
+    {
+      "event_index": 78,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 144781343
+    },
+    {
+      "event_index": 79,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 284595431
+    },
+    {
+      "event_index": 80,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 81284073
+    },
+    {
+      "event_index": 81,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 322473632
+    },
+    {
+      "event_index": 82,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 969124357
+    },
+    {
+      "event_index": 83,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 677701991
+    },
+    {
+      "event_index": 84,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 1012083499
+    },
+    {
+      "event_index": 85,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 724828935
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "study_id": "PACER-M1-EQUAL-DURATION-01",
+  "status": "frozen_before_validation_selection_and_outcome_sampling",
+  "frozen_date": "2026-12-12",
+  "purpose": "Isolate whether extending the ZZ merge phase protects the logical operation beyond an equal-duration separate-patch wait or post-gate memory interval.",
+  "source_archive_sha256": "9a78a3dc77d342d77dd4abf9877730082fc1c944d3559c875e3c47e010c9c114",
+  "waveguide_commit": "9848047eda0ca0ae0d68038f6f0a87bd367ebd30",
+  "r2_dependency_freeze_sha256": "02df7624ffc5ff2fa8db1bb473f6b7019a5b123c790ef0f9c23eff09d29a690b",
+  "source_hashes": {
+    "study_driver": "35b61baf346df8e0d64b52d8e5c6ac6c266e24e1134569a0be60c826d46be877",
+    "r2_driver": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee",
+    "s20_grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+    "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+    "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+    "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+    "waveguide_cnot_surgery": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+    "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+    "waveguide_lattice_surgery": "ef91d5f1529c67c08e0cd5bdd5b2d52250fe6cd96b23e30e91990a656a8b81ab",
+    "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+    "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+    "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+    "waveguide_qec": "a044e971b1c8ccf28c377c1c2adb7e2a79ee312b7304dfccd962657484671075",
+    "waveguide_noise_model": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
+  },
+  "operation": {
+    "name": "ancilla-mediated three-patch lattice-surgery CNOT",
+    "outputs": "C and T; keep=T",
+    "distances": [
+      9,
+      11,
+      13,
+      15,
+      17
+    ],
+    "arms": {
+      "A_standard": {
+        "pre": "d+1",
+        "zz": "d",
+        "gap": 0,
+        "xx": "d",
+        "post": "d"
+      },
+      "B_hold_ZZ": {
+        "pre": "d+1",
+        "zz": "d+50",
+        "gap": 0,
+        "xx": "d",
+        "post": "d"
+      },
+      "C_separate_wait": {
+        "pre": "d+1",
+        "zz": "d",
+        "gap": 50,
+        "xx": "d",
+        "post": "d"
+      },
+      "D_post_memory": {
+        "pre": "d+1",
+        "zz": "d",
+        "gap": 0,
+        "xx": "d",
+        "post": "d+50"
+      }
+    },
+    "duration_control": "B, C and D each add exactly 50 syndrome rounds relative to A. C uses separate-patch syndrome rounds between ZZ and XX. D adds output-patch memory after the CNOT. All circuits must satisfy the same four logical CNOT flows before selection or outcome sampling."
+  },
+  "noise_model": {
+    "background_probability": 0.001,
+    "background_allocation": "P1 channel allocation: data sites strong, ancillas weak",
+    "relaxation": "plateau amplitude from P1 channel row 10 for an onset at round 0; exponential decay exp(-elapsed/30) from the burst onset",
+    "relaxation_decay_rounds": 30,
+    "phase": "per-site q_phi*sqrt(x0/max(x0))*exp(-elapsed/1000), composed with the P1 Z channel",
+    "phase_decay_rounds": 1000,
+    "q_phi": 0.02,
+    "amplitude": "full plateau",
+    "onset": "two rounds before the ZZ phase begins (pre length d+1; onset round d-1)",
+    "onset_rounds_before_zz": 2
+  },
+  "candidate_banks": {
+    "9": [
+      {
+        "events": 256,
+        "seed": 2026121211
+      },
+      {
+        "events": 256,
+        "seed": 2026121212
+      }
+    ],
+    "11": [
+      {
+        "events": 256,
+        "seed": 2026121213
+      },
+      {
+        "events": 256,
+        "seed": 2026121214
+      }
+    ],
+    "13": [
+      {
+        "events": 256,
+        "seed": 2026121215
+      },
+      {
+        "events": 256,
+        "seed": 2026121216
+      }
+    ],
+    "15": [
+      {
+        "events": 256,
+        "seed": 2026121217
+      },
+      {
+        "events": 256,
+        "seed": 2026121218
+      }
+    ],
+    "17": [
+      {
+        "events": 256,
+        "seed": 2026121219
+      },
+      {
+        "events": 256,
+        "seed": 2026121220
+      }
+    ]
+  },
+  "selection": {
+    "candidate_impacts_per_distance": 512,
+    "selected_impacts_per_distance": 256,
+    "covariate": "log10(x0.max()), the peak per-site delivered dose",
+    "rule": "Pool the 2,560 candidate peak-dose values across all five distances. Define 256 pooled quantile targets at probabilities (k+0.5)/256. At each distance, visit targets in order and take the nearest unused candidate by absolute log10 peak-dose gap; ties resolve by candidate order. Selection uses dose only, never logical outcomes. The selection JSON is written and hashed before outcomes."
+  },
+  "logical_sampling": {
+    "fresh_impacts_per_distance": 256,
+    "bases": [
+      "Z",
+      "X"
+    ],
+    "shots_per_impact_basis_arm": 10000,
+    "arms": [
+      "A_standard",
+      "B_hold_ZZ",
+      "C_separate_wait",
+      "D_post_memory"
+    ],
+    "decoder": "D0C background-correlated matching rebuilt from the arm's background circuit; it receives no impact identity or burst dose",
+    "primary_event": "any-output logical failure (at least one of the two CNOT output observables is wrong)",
+    "trajectory_seed_base": 2026121221,
+    "randomness": "A deterministic independent trajectory seed is derived from the seed base, study ID, distance, selected impact index, basis and arm. The same physical impact is evaluated in every arm and basis.",
+    "total_initial_logical_trajectories": 102400000,
+    "sampling_rule": "Fixed initial sample only: exactly 10,000 trajectories per selected impact, basis and arm. No outcome-adaptive top-up is permitted under this freeze."
+  },
+  "validation": {
+    "noiseless_shots": 16,
+    "before": "The validation step checks all four expected logical CNOT flows in flow mode and requires zero noiseless detector and logical observable parity across 16 prepared |00> and |++> shots for each distance, schedule and basis. It also checks the 50-round duration accounting.",
+    "failure_action": "Stop before selection and outcomes; preserve validation diagnostics."
+  },
+  "primary_hypothesis": "At fixed total syndrome-round duration, the extra ZZ-merge hold has lower logical failure risk than the equal-duration separate-patch wait.",
+  "primary_endpoint": "At each distance d, R_mechanism(d)=P_L(B_hold_ZZ,d)/P_L(C_separate_wait,d), pooling Z and X bases at equal exposure.",
+  "secondary_endpoints": [
+    "B/A, C/A, D/A and B/D aggregate risk ratios at each distance",
+    "Z-basis and X-basis B/C ratios",
+    "observed impact-level counts where B has fewer, more or equal failures than C",
+    "the distance slope of log(R_mechanism), descriptive only"
+  ],
+  "analysis": {
+    "resampling_unit": "whole selected impact, keeping the same impact's arms and both bases paired",
+    "whole_impact_bootstrap_replicates": 20000,
+    "bootstrap_seed": 2026121222,
+    "primary_interval": "five two-sided 99% percentile intervals, one per distance, giving Bonferroni familywise alpha 0.05 across the five primary ratios",
+    "secondary_intervals": "two-sided 95% percentile intervals; descriptive, with no confirmatory claim",
+    "zero_failures": "Do not add a pseudocount. A bootstrap replicate with zero denominator-arm failures is invalid and dropped; report valid and dropped replicate counts. Zero numerator failures with a nonzero denominator yields ratio zero.",
+    "decisions": "MERGE_SPECIFIC_BENEFIT_SUPPORTED if the primary interval is wholly below 1; SEPARATE_WAIT_BETTER_SUPPORTED if wholly above 1; otherwise UNRESOLVED. No equivalence claim is planned; an interval containing 1 is not evidence of equivalence.",
+    "sparse_data": "If the fixed sample leaves an arm with too few failures for a stable interval, report inconclusive. Any precision top-up requires a separately frozen amendment or confirmation study.",
+    "uncertainty_scope": "Impact-cluster bootstrap captures impact heterogeneity and paired arms; it does not add a separate within-impact binomial uncertainty component."
+  },
+  "limits": [
+    "Simulator study under one frozen P1 physical noise allocation and one decoder.",
+    "Peak-dose matching does not equalize all spatial or waveform properties across code distances.",
+    "This comparison tests one ancilla-mediated CNOT implementation; it does not establish transfer to other operations.",
+    "The fixed initial shot budget may be inconclusive at the largest distances."
+  ],
+  "amendment_v1": {
+    "date": "2026-12-12",
+    "before_any_outcome_sampling": true,
+    "superseded_freeze_sha256": "604070c72477c6c0f2c38999c82e13406bb295ccc93c2ae12fbe99b114aa51cf",
+    "superseded_driver_sha256": "ee16f2b7046b5655f39a30a922c4b7924f28f8bb356f05a9a53b8c8d1c3c7761",
+    "change": "Clarified the existing onset convention with a numeric onset_rounds_before_zz=2 field and aligned the driver to the frozen noise_model key names. The first outcome command stopped before logical trajectories; validation and dose selection are being regenerated against the amended freeze. No circuit, seed, impact, sampling or decision setting changed."
+  }
+}

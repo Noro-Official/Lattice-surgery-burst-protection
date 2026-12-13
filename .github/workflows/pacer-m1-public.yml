@@ -1,0 +1,225 @@
+name: PACER M1 public d15 shards
+
+on:
+  push:
+    branches:
+      - codex/pacer-v13-actions-public-20261213
+    paths:
+      - pacer_simulator/experiments/pacer_timing/M1_PUBLIC_ACTIONS_START.txt
+  workflow_dispatch:
+
+concurrency:
+  group: pacer-m1-public-d15-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: M1 pre-outcome source, impact bank, and checkpoint smoke
+    if: github.ref == 'refs/heads/codex/pacer-v13-actions-public-20261213'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the campaign branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up the frozen Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.13.12
+          cache: pip
+          cache-dependency-path: requirements-pacer-postv2.txt
+      - name: Install frozen dependencies
+        run: python -m pip install -r requirements-pacer-postv2.txt
+      - name: Verify frozen sources, d15 impact bank, and four seeded prefixes
+        run: python -u pacer_simulator/experiments/pacer_timing/m1_equal_duration_actions.py --preflight-only
+
+  shard:
+    name: M1 d15 ${{ matrix.arm }} ${{ matrix.basis }} events ${{ matrix.event_range.start }}-${{ matrix.event_range.stop }}
+    needs: smoke
+    if: github.ref == 'refs/heads/codex/pacer-v13-actions-public-20261213'
+    runs-on: windows-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - arm: B_hold_ZZ
+            basis: X
+            event_range: {start: 86, stop: 120}
+          - arm: B_hold_ZZ
+            basis: X
+            event_range: {start: 120, stop: 154}
+          - arm: B_hold_ZZ
+            basis: X
+            event_range: {start: 154, stop: 188}
+          - arm: B_hold_ZZ
+            basis: X
+            event_range: {start: 188, stop: 222}
+          - arm: B_hold_ZZ
+            basis: X
+            event_range: {start: 222, stop: 256}
+          - arm: B_hold_ZZ
+            basis: Z
+            event_range: {start: 99, stop: 131}
+          - arm: B_hold_ZZ
+            basis: Z
+            event_range: {start: 131, stop: 163}
+          - arm: B_hold_ZZ
+            basis: Z
+            event_range: {start: 163, stop: 194}
+          - arm: B_hold_ZZ
+            basis: Z
+            event_range: {start: 194, stop: 225}
+          - arm: B_hold_ZZ
+            basis: Z
+            event_range: {start: 225, stop: 256}
+          - arm: C_separate_wait
+            basis: X
+            event_range: {start: 74, stop: 111}
+          - arm: C_separate_wait
+            basis: X
+            event_range: {start: 111, stop: 148}
+          - arm: C_separate_wait
+            basis: X
+            event_range: {start: 148, stop: 184}
+          - arm: C_separate_wait
+            basis: X
+            event_range: {start: 184, stop: 220}
+          - arm: C_separate_wait
+            basis: X
+            event_range: {start: 220, stop: 256}
+          - arm: C_separate_wait
+            basis: Z
+            event_range: {start: 74, stop: 111}
+          - arm: C_separate_wait
+            basis: Z
+            event_range: {start: 111, stop: 148}
+          - arm: C_separate_wait
+            basis: Z
+            event_range: {start: 148, stop: 184}
+          - arm: C_separate_wait
+            basis: Z
+            event_range: {start: 184, stop: 220}
+          - arm: C_separate_wait
+            basis: Z
+            event_range: {start: 220, stop: 256}
+    steps:
+      - name: Check out the campaign branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up the frozen Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.13.12
+          cache: pip
+          cache-dependency-path: requirements-pacer-postv2.txt
+      - name: Install frozen dependencies
+        run: python -m pip install -r requirements-pacer-postv2.txt
+      - name: Run the assigned frozen impact range
+        shell: pwsh
+        timeout-minutes: 345
+        run: >-
+          python -u pacer_simulator/experiments/pacer_timing/m1_equal_duration_actions.py
+          --task 15 ${{ matrix.arm }} ${{ matrix.basis }}
+          --start ${{ matrix.event_range.start }}
+          --stop ${{ matrix.event_range.stop }}
+      - name: Upload range checkpoint, including a partial one after failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-d15-subshard-${{ matrix.arm }}-${{ matrix.basis }}-${{ matrix.event_range.start }}-${{ matrix.event_range.stop }}
+          path: pacer_simulator/experiments/pacer_timing/cache/m1_equal_duration/actions_subshards/d15_${{ matrix.arm }}_${{ matrix.basis }}_${{ matrix.event_range.start }}_${{ matrix.event_range.stop }}.json
+          if-no-files-found: warn
+          retention-days: 1
+
+  collect:
+    name: Save partial M1 d15 checkpoints and merge when complete
+    needs: shard
+    if: always() && github.ref == 'refs/heads/codex/pacer-v13-actions-public-20261213'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Check out the campaign branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Set up the frozen Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.13.12
+          cache: pip
+          cache-dependency-path: requirements-pacer-postv2.txt
+      - name: Install frozen dependencies
+        id: install
+        run: python -m pip install -r requirements-pacer-postv2.txt
+      - name: Prepare artifact directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path m1-subshards | Out-Null
+      - name: Download available range artifacts
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: m1-d15-subshard-*
+          merge-multiple: true
+          path: m1-subshards
+        continue-on-error: true
+      - name: Validate and save every available partial range
+        id: save_partials
+        if: always() && steps.install.outcome == 'success'
+        run: >-
+          python -u pacer_simulator/experiments/pacer_timing/m1_equal_duration_actions.py
+          --save-partials --merge-dir m1-subshards --distance 15
+      - name: Merge the four full shards only after all 20 jobs succeed
+        if: needs.shard.result == 'success' && steps.save_partials.outcome == 'success'
+        run: >-
+          python -u pacer_simulator/experiments/pacer_timing/m1_equal_duration_actions.py
+          --merge-dir pacer_simulator/experiments/pacer_timing/cache/m1_equal_duration/actions_subshards
+          --distance 15
+      - name: Commit validated partial checkpoints and any completed merged shards
+        if: always() && steps.save_partials.outcome == 'success'
+        shell: pwsh
+        run: |
+          $cacheRoot = 'pacer_simulator/experiments/pacer_timing/cache/m1_equal_duration'
+          $partialDir = Join-Path $cacheRoot 'actions_subshards'
+          if (Test-Path -LiteralPath $partialDir) {
+            Get-ChildItem -LiteralPath $partialDir -Filter 'd15_*.json' -File | ForEach-Object {
+              $relative = [System.IO.Path]::GetRelativePath($env:GITHUB_WORKSPACE, $_.FullName).Replace('\', '/')
+              git add -f -- $relative
+              if ($LASTEXITCODE -ne 0) { throw "git add failed for $relative" }
+            }
+          }
+          $mergedDir = Join-Path $cacheRoot 'shards'
+          $mergedNames = @(
+            'd15_B_hold_ZZ_X.json',
+            'd15_B_hold_ZZ_Z.json',
+            'd15_C_separate_wait_X.json',
+            'd15_C_separate_wait_Z.json'
+          )
+          foreach ($name in $mergedNames) {
+            $file = Join-Path $mergedDir $name
+            if (Test-Path -LiteralPath $file) {
+              $relative = $file.Replace('\', '/')
+              git add -f -- $relative
+              if ($LASTEXITCODE -ne 0) { throw "git add failed for $relative" }
+            }
+          }
+          $changed = git diff --cached --name-only
+          if ($LASTEXITCODE -ne 0) { throw 'git diff failed' }
+          if ($changed) {
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save M1 d15 Actions checkpoints'
+            if ($LASTEXITCODE -ne 0) { throw 'git commit failed' }
+            git push origin "HEAD:$env:GITHUB_REF_NAME"
+            if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
+          } else {
+            Write-Output 'No validated checkpoint changes to commit.'
+          }
