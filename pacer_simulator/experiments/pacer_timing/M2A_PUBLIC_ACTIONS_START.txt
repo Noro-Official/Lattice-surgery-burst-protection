@@ -1,5 +1,5 @@
-Restart trigger for preregistered PACER-M2A-WAVEFORMS-W1-W3-01 amendment 1.
-Public prereg-hashes commit: 6ed0405bdb06ba07a0bb75e818cb58de0573362c (2026-12-13 18:59:25 Shanghai).
-The first hosted attempt (run 49096666369) passed preflight but all outcome shards stopped at event-bank identity validation before trajectory sampling. Amendment 1 makes every shard consume the exact event arrays produced by preflight.
+Restart trigger for preregistered PACER-M2A-WAVEFORMS-W1-W3-01 amendment 2.
+Public prereg-hashes commit: 6731c42d11f5149b9fb37e7525fcae57880dee40 (2026-12-13 20:04 Shanghai).
+The second hosted attempt (run 49101593858) passed the no-outcome preflight but all outcome shards failed during channel setup before run_trajectories because a CnotLayout attribute was accessed as a dictionary. No trajectories, outcome rows, or shard checkpoints were produced. Amendment 2 changes only that attribute lookup and records the failed run; the frozen design and inputs are unchanged.
 The workflow reruns the frozen source/channel/noiseless-circuit preflight and uploads the hash-bound event-bank artifact before enabling outcome shards. It uses the existing 72-shard matrix, capped at 20 concurrent standard runners.
 W4 outcomes remain excluded.
