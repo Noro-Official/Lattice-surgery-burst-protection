@@ -76,3 +76,13 @@ Update 2026-12-09 13:30 (Shanghai): added P4_QC_FREEZE.json, P4_TI9_FREEZE.json,
 Correction: the previous update line says 13:30 Shanghai; the hash commit (386c84f) was made at 12:34 Shanghai (04:34 UTC). The commit time is the authoritative record.
 
 Update 2026-12-09 13:51 (Shanghai, commit 5e17aad): P4 amendment v2, before any calibration, selection or study outcome. The smoke check (separate seeds, not a study statistic) failed in quiet_channels, which v1 built from an all-ones dose outside the readout adapter table. v2 builds the burst-free channels from one real template impact with every value set to zero. No design, seed, shot count, threshold rule or decision rule changed. The four freezes now record the superseded hashes; the v1 hashes above remain for the record.
+
+```
+b974b1d6bea2206b9a9e87df08f38a9b19d868350a00245130a0613dc0689a19  pacer_simulator/experiments/pacer_timing/M2A_WAVEFORMS_FREEZE.json
+523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c  pacer_simulator/experiments/pacer_timing/M2A_W4_NATIVE_TRACE_METHODOLOGY_FREEZE.json
+05c4bac19a156e8a07eda5fe12d20a98eaec4923e6979f8a4626886036d7860d  pacer_simulator/experiments/pacer_timing/m2a_waveforms.py
+328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86  pacer_simulator/experiments/pacer_timing/m2a_waveforms_analysis.py
+ce02e4baa2cfc71ef3efbd5dca5521cfc36ecbe1799ddbad51a48664dfefe22a  .github/workflows/pacer-m2a-waveforms.yml
+```
+
+Update 2026-12-13 18:08 (Shanghai): preregistered PACER-M2A-WAVEFORMS-W1-W3-01 and its separate W4 native-trace methodology before logical outcome sampling. The hash-bound local source/channel/noiseless-circuit preflight passed; no logical outcomes were sampled. W4 outcomes remain excluded pending its separately implemented adapter and compatibility preflight.
