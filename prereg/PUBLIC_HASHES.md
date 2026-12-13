@@ -110,3 +110,27 @@ a4838474a0bb771c3ee89ed7887880416c87f83228e870bd6d87135437ece6d2  .github/workfl
 ```
 
 Update 2026-12-13 (Shanghai; this commit time is authoritative): amendment 1 is registered before any subsequent logical outcome sampling. Actions run 49096666369 passed the no-outcome preflight, then its shards failed the exact event-bank identity check before `run_trajectories`; no logical trajectories were sampled. Amendment 1 preserves the design, events, seeds, and decision rules and makes every shard consume the exact hash-bound P1 event arrays emitted by preflight. It records the P1 onset array as provenance only; circuit burst placement remains at round d-1. W4 remains excluded.
+
+### PACER-M2A amendment 2: CnotLayout attribute access fix
+
+Superseded no-outcome hashes:
+
+```
+951b4901576b15d8dde9a60b7eb45f684edcf279e7372d9ffe7970b3e29e9065  pacer_simulator/experiments/pacer_timing/M2A_WAVEFORMS_FREEZE.json
+523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c  pacer_simulator/experiments/pacer_timing/M2A_W4_NATIVE_TRACE_METHODOLOGY_FREEZE.json
+a48edf5836486cf7867ef23b8185e0ecf64b17dce5709581fe5445fbf020f9a3  pacer_simulator/experiments/pacer_timing/m2a_waveforms.py
+328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86  pacer_simulator/experiments/pacer_timing/m2a_waveforms_analysis.py
+a4838474a0bb771c3ee89ed7887880416c87f83228e870bd6d87135437ece6d2  .github/workflows/pacer-m2a-waveforms.yml
+```
+
+Amendment 2 hashes:
+
+```
+8748c61eed0278a383fc2ffb74bf0da323b06f7e81c9f3fc1cc38acd2e324c8e  pacer_simulator/experiments/pacer_timing/M2A_WAVEFORMS_FREEZE.json
+523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c  pacer_simulator/experiments/pacer_timing/M2A_W4_NATIVE_TRACE_METHODOLOGY_FREEZE.json
+40b6a8a51d32d3c96c84bb8709cd70a36ff25b65f02e4928e8ddf2f33715c6be  pacer_simulator/experiments/pacer_timing/m2a_waveforms.py
+328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86  pacer_simulator/experiments/pacer_timing/m2a_waveforms_analysis.py
+a4838474a0bb771c3ee89ed7887880416c87f83228e870bd6d87135437ece6d2  .github/workflows/pacer-m2a-waveforms.yml
+```
+
+Update 2026-12-13 (Shanghai; this commit time is authoritative): amendment 2 is registered before retrying outcomes. Actions run 49101593858 passed the no-outcome preflight, but all event shards stopped during channel setup before `run_trajectories` because one lookup treated the CnotLayout dataclass as a dictionary. No logical trajectories or outcome rows were sampled, and no shard checkpoint artifacts were produced. The correction uses the existing `data_ids` attribute. Scientific design, event data, seeds, shot counts, and decision rules are unchanged; W4 remains excluded.
