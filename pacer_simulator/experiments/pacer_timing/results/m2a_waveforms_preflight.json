@@ -1,6 +1,6 @@
 {
   "study_id": "PACER-M2A-WAVEFORMS-W1-W3-01",
-  "freeze_sha256": "b974b1d6bea2206b9a9e87df08f38a9b19d868350a00245130a0613dc0689a19",
+  "freeze_sha256": "951b4901576b15d8dde9a60b7eb45f684edcf279e7372d9ffe7970b3e29e9065",
   "w4_methodology_freeze_sha256": "523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c",
   "status": "passed_source_channel_and_noiseless_circuit_preflight_no_logical_outcomes",
   "outcomes_sampled": false,
@@ -27,13 +27,18 @@
     "pacer_cnot_workload_sha256": "0f813f7046e45dd95de51f695b051e07994779b98857a38667b2ee74e3bbe298",
     "w4_methodology_freeze_sha256": "523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c",
     "analysis_driver_sha256": "328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86",
-    "runner_sha256": "05c4bac19a156e8a07eda5fe12d20a98eaec4923e6979f8a4626886036d7860d"
+    "runner_sha256": "a48edf5836486cf7867ef23b8185e0ecf64b17dce5709581fe5445fbf020f9a3"
   },
   "normalizers": {
     "alpha_peak": 1.6140503920527087,
     "alpha_integral_infinite_envelope_reference": 1.186987666629165,
     "sum_W1_infinite_envelope_reference": 30.50277772633881,
     "sum_W3_infinite_envelope_reference": 25.697636617372194
+  },
+  "event_bank_artifact": {
+    "filename": "m2a_waveforms_event_banks.npz",
+    "sha256": "db2b6eb44c5f5262da047a739eb6e538005480a02a742bfd4d8254f14ecf0a5d",
+    "format": "compressed NPZ; exact preflight P1 x0, xy, energy_keV, and onset arrays"
   },
   "event_banks": {
     "9": {
@@ -43,12 +48,15 @@
         128,
         521
       ],
-      "x0_canonical_site_id_order_sha256": "3a5cb5b90d4da59bd2d8b2edcf19027b393cbe3152f70d6e04743a53d583685d",
+      "x0_canonical_site_id_order_sha256": "e4356e7a23d266089506483e24b356e4e23a3b2ca6482be28688684a73166894",
+      "site_id_order_sha256": "d54d68562bf59fbf53a71aa39bae9b9bd7d4177650c8f42ff8dd0b189d8b6507",
       "site_id_set_sha256": "d54d68562bf59fbf53a71aa39bae9b9bd7d4177650c8f42ff8dd0b189d8b6507",
-      "peak_dose_min": 6.874868524377235e-11,
-      "peak_dose_max": 3.224111723106057e-05,
+      "peak_dose_min": 6.87486852437732e-11,
+      "peak_dose_max": 3.2241117231060503e-05,
       "event_xy_sha256": "8376cf3baf2acf83a1f5454c6111840ab1839acbfb173c3e0f97752c8a99ade9",
-      "energy_keV_sha256": "35343201a64cb5a1fd580930489417781040492a2533e76cd44f5ba3140d01e5"
+      "energy_keV_sha256": "35343201a64cb5a1fd580930489417781040492a2533e76cd44f5ba3140d01e5",
+      "onset_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "footprint_scale": 1.0
     },
     "13": {
       "events": 128,
@@ -57,12 +65,15 @@
         128,
         1065
       ],
-      "x0_canonical_site_id_order_sha256": "cdce6acf370f5e8836a078126777caae2f6d056ed10812a08f10f562eeeea5ef",
+      "x0_canonical_site_id_order_sha256": "0bc9faac8a90bad6804cd585a4be5f57ad6fac76c7c5967a6e86e39ef9f933e1",
+      "site_id_order_sha256": "c57316f1d61ebb22b8f384765ff0270a00ec7f7272bbc1d7417dd1c7db5776f2",
       "site_id_set_sha256": "c57316f1d61ebb22b8f384765ff0270a00ec7f7272bbc1d7417dd1c7db5776f2",
-      "peak_dose_min": 3.899769173507767e-13,
-      "peak_dose_max": 6.912037198900605e-05,
+      "peak_dose_min": 3.899769173507832e-13,
+      "peak_dose_max": 6.912037198900595e-05,
       "event_xy_sha256": "6093a4d3d8a1939fc026a6778ee5c79b54f2a81418780df94b47b3e2a613124e",
-      "energy_keV_sha256": "fa58a1a38251cd0d369948e18afac76d93a234a6fcf2e459ccd1ca651838a853"
+      "energy_keV_sha256": "fa58a1a38251cd0d369948e18afac76d93a234a6fcf2e459ccd1ca651838a853",
+      "onset_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "footprint_scale": 1.0
     },
     "15": {
       "events": 128,
@@ -71,12 +82,15 @@
         128,
         1409
       ],
-      "x0_canonical_site_id_order_sha256": "d58267050faac466ffaa8112b4fb5f4799598c36010922a3aa04f73b6025c4d2",
+      "x0_canonical_site_id_order_sha256": "5b685f956bccf57738b6b776546f73f4c6dbaa20ecf390bee9575efb10b74a74",
+      "site_id_order_sha256": "78a8f8d45ef5b4dac113117f00fbfd937cb7279009388ac7ebfc496252247a49",
       "site_id_set_sha256": "78a8f8d45ef5b4dac113117f00fbfd937cb7279009388ac7ebfc496252247a49",
-      "peak_dose_min": 3.18778327933191e-13,
-      "peak_dose_max": 3.9410192499128885e-05,
+      "peak_dose_min": 3.187783279331966e-13,
+      "peak_dose_max": 3.941019249912885e-05,
       "event_xy_sha256": "787ce8a47881bdedd80d599e05bec64c7b872da753d23e1ed94bf9da25887010",
-      "energy_keV_sha256": "d254d7ca7db0e32cbb2e13b8159e13f601284547cd02c399dbdb12d00d18b10b"
+      "energy_keV_sha256": "d254d7ca7db0e32cbb2e13b8159e13f601284547cd02c399dbdb12d00d18b10b",
+      "onset_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "footprint_scale": 1.0
     }
   },
   "circuit_checks": [
@@ -362,28 +376,28 @@
       "channel_mass_excludes_q_phi": true,
       "summaries": {
         "W1_native": {
-          "finite_window_channel_mass_min": 0.0019372909553264446,
-          "finite_window_channel_mass_max": 274.68263423840625,
-          "peak_channel_mass_min": 0.00010047442869797014,
-          "peak_channel_mass_max": 14.245965827939788
+          "finite_window_channel_mass_min": 0.001937290955326445,
+          "finite_window_channel_mass_max": 274.6826342384064,
+          "peak_channel_mass_min": 0.00010047442869797016,
+          "peak_channel_mass_max": 14.245965827939795
         },
         "W2_native": {
           "finite_window_channel_mass_min": 0.0005721975003722209,
-          "finite_window_channel_mass_max": 99.55674771606145,
+          "finite_window_channel_mass_max": 99.55674771606152,
           "peak_channel_mass_min": 2.9676088041518705e-05,
-          "peak_channel_mass_max": 5.1633479846158
+          "peak_channel_mass_max": 5.163347984615804
         },
         "W3_peak_matched_to_W1": {
-          "finite_window_channel_mass_min": 0.002348342278551863,
-          "finite_window_channel_mass_max": 332.9643600474832,
-          "peak_channel_mass_min": 0.00010047442869797014,
-          "peak_channel_mass_max": 14.245965827939788
+          "finite_window_channel_mass_min": 0.0023483422785518637,
+          "finite_window_channel_mass_max": 332.96436004748335,
+          "peak_channel_mass_min": 0.00010047442869797016,
+          "peak_channel_mass_max": 14.245965827939795
         },
         "W3_integrated_channel_mass_matched_to_W1": {
-          "finite_window_channel_mass_min": 0.0017269927478037904,
-          "finite_window_channel_mass_max": 244.86508646164293,
-          "peak_channel_mass_min": 7.3889829130073e-05,
-          "peak_channel_mass_max": 10.476615736562989
+          "finite_window_channel_mass_min": 0.0017269927478037908,
+          "finite_window_channel_mass_max": 244.8650864616431,
+          "peak_channel_mass_min": 7.388982913007303e-05,
+          "peak_channel_mass_max": 10.476615736562996
         }
       },
       "matching_max_relative_errors": {
@@ -403,33 +417,33 @@
       "channel_mass_excludes_q_phi": true,
       "summaries": {
         "W1_native": {
-          "finite_window_channel_mass_min": 0.0028517998165861966,
-          "finite_window_channel_mass_max": 404.3480840019217,
-          "peak_channel_mass_min": 0.00010047442869797014,
-          "peak_channel_mass_max": 14.245965827939788
+          "finite_window_channel_mass_min": 0.0028517998165861974,
+          "finite_window_channel_mass_max": 404.34808400192196,
+          "peak_channel_mass_min": 0.00010047442869797016,
+          "peak_channel_mass_max": 14.245965827939795
         },
         "W2_native": {
           "finite_window_channel_mass_min": 0.0008423064806688334,
-          "finite_window_channel_mass_max": 146.55305858728943,
+          "finite_window_channel_mass_max": 146.5530585872895,
           "peak_channel_mass_min": 2.9676088041518705e-05,
-          "peak_channel_mass_max": 5.1633479846158
+          "peak_channel_mass_max": 5.163347984615804
         },
         "W3_peak_matched_to_W1": {
-          "finite_window_channel_mass_min": 0.0038236950834522354,
-          "finite_window_channel_mass_max": 542.1501789183343,
-          "peak_channel_mass_min": 0.00010047442869797014,
-          "peak_channel_mass_max": 14.245965827939788
+          "finite_window_channel_mass_min": 0.0038236950834522362,
+          "finite_window_channel_mass_max": 542.1501789183346,
+          "peak_channel_mass_min": 0.00010047442869797016,
+          "peak_channel_mass_max": 14.245965827939795
         },
         "W3_integrated_channel_mass_matched_to_W1": {
-          "finite_window_channel_mass_min": 0.002811980919155939,
-          "finite_window_channel_mass_max": 398.70228278216166,
-          "peak_channel_mass_min": 7.3889829130073e-05,
-          "peak_channel_mass_max": 10.476615736562989
+          "finite_window_channel_mass_min": 0.0028119809191559397,
+          "finite_window_channel_mass_max": 398.7022827821619,
+          "peak_channel_mass_min": 7.388982913007303e-05,
+          "peak_channel_mass_max": 10.476615736562996
         }
       },
       "matching_max_relative_errors": {
         "W3_peak_to_W1_max_relative_error": 0.0,
-        "W3_finite_integral_to_W1_ratio_min": 0.9860372747067765,
+        "W3_finite_integral_to_W1_ratio_min": 0.9860372747067764,
         "W3_finite_integral_to_W1_ratio_max": 0.9860372747067768
       },
       "all_event_channels_finite_in_unit_interval": true
@@ -444,33 +458,33 @@
       "channel_mass_excludes_q_phi": true,
       "summaries": {
         "W1_native": {
-          "finite_window_channel_mass_min": 0.0028517998165861966,
-          "finite_window_channel_mass_max": 404.3480840019217,
-          "peak_channel_mass_min": 0.00010047442869797014,
-          "peak_channel_mass_max": 14.245965827939788
+          "finite_window_channel_mass_min": 0.0028517998165861974,
+          "finite_window_channel_mass_max": 404.34808400192196,
+          "peak_channel_mass_min": 0.00010047442869797016,
+          "peak_channel_mass_max": 14.245965827939795
         },
         "W2_native": {
           "finite_window_channel_mass_min": 0.0008423064806688334,
-          "finite_window_channel_mass_max": 146.55305858728943,
+          "finite_window_channel_mass_max": 146.5530585872895,
           "peak_channel_mass_min": 2.9676088041518705e-05,
-          "peak_channel_mass_max": 5.1633479846158
+          "peak_channel_mass_max": 5.163347984615804
         },
         "W3_peak_matched_to_W1": {
-          "finite_window_channel_mass_min": 0.0038236950834522354,
-          "finite_window_channel_mass_max": 542.1501789183343,
-          "peak_channel_mass_min": 0.00010047442869797014,
-          "peak_channel_mass_max": 14.245965827939788
+          "finite_window_channel_mass_min": 0.0038236950834522362,
+          "finite_window_channel_mass_max": 542.1501789183346,
+          "peak_channel_mass_min": 0.00010047442869797016,
+          "peak_channel_mass_max": 14.245965827939795
         },
         "W3_integrated_channel_mass_matched_to_W1": {
-          "finite_window_channel_mass_min": 0.002811980919155939,
-          "finite_window_channel_mass_max": 398.70228278216166,
-          "peak_channel_mass_min": 7.3889829130073e-05,
-          "peak_channel_mass_max": 10.476615736562989
+          "finite_window_channel_mass_min": 0.0028119809191559397,
+          "finite_window_channel_mass_max": 398.7022827821619,
+          "peak_channel_mass_min": 7.388982913007303e-05,
+          "peak_channel_mass_max": 10.476615736562996
         }
       },
       "matching_max_relative_errors": {
         "W3_peak_to_W1_max_relative_error": 0.0,
-        "W3_finite_integral_to_W1_ratio_min": 0.9860372747067765,
+        "W3_finite_integral_to_W1_ratio_min": 0.9860372747067764,
         "W3_finite_integral_to_W1_ratio_max": 0.9860372747067768
       },
       "all_event_channels_finite_in_unit_interval": true
@@ -486,32 +500,32 @@
       "summaries": {
         "W1_native": {
           "finite_window_channel_mass_min": 1.3976405419450071e-05,
-          "finite_window_channel_mass_max": 338.4480542601358,
+          "finite_window_channel_mass_max": 338.448054260136,
           "peak_channel_mass_min": 6.081752381715725e-07,
-          "peak_channel_mass_max": 14.72737229859653
+          "peak_channel_mass_max": 14.72737229859654
         },
         "W2_native": {
           "finite_window_channel_mass_min": 4.127218238937878e-06,
-          "finite_window_channel_mass_max": 120.32499462626363,
+          "finite_window_channel_mass_max": 120.3249946262637,
           "peak_channel_mass_min": 1.7959352638404398e-07,
-          "peak_channel_mass_max": 5.235872892108794
+          "peak_channel_mass_max": 5.235872892108796
         },
         "W3_peak_matched_to_W1": {
           "finite_window_channel_mass_min": 1.7842035248288124e-05,
-          "finite_window_channel_mass_max": 432.05687961944335,
+          "finite_window_channel_mass_max": 432.05687961944363,
           "peak_channel_mass_min": 6.081752381715725e-07,
-          "peak_channel_mass_max": 14.72737229859653
+          "peak_channel_mass_max": 14.72737229859654
         },
         "W3_integrated_channel_mass_matched_to_W1": {
           "finite_window_channel_mass_min": 1.312119862648578e-05,
-          "finite_window_channel_mass_max": 317.7386467707097,
+          "finite_window_channel_mass_max": 317.7386467707099,
           "peak_channel_mass_min": 4.472577252937076e-07,
-          "peak_channel_mass_max": 10.830646531461719
+          "peak_channel_mass_max": 10.830646531461726
         }
       },
       "matching_max_relative_errors": {
         "W3_peak_to_W1_max_relative_error": 0.0,
-        "W3_finite_integral_to_W1_ratio_min": 0.9388106764723527,
+        "W3_finite_integral_to_W1_ratio_min": 0.9388106764723526,
         "W3_finite_integral_to_W1_ratio_max": 0.9388106764723531
       },
       "all_event_channels_finite_in_unit_interval": true
@@ -527,27 +541,27 @@
       "summaries": {
         "W1_native": {
           "finite_window_channel_mass_min": 1.7686998357187434e-05,
-          "finite_window_channel_mass_max": 428.30255706247544,
+          "finite_window_channel_mass_max": 428.3025570624757,
           "peak_channel_mass_min": 6.081752381715725e-07,
-          "peak_channel_mass_max": 14.72737229859653
+          "peak_channel_mass_max": 14.72737229859654
         },
         "W2_native": {
           "finite_window_channel_mass_min": 5.222952541879005e-06,
-          "finite_window_channel_mass_max": 152.27005216388818,
+          "finite_window_channel_mass_max": 152.27005216388827,
           "peak_channel_mass_min": 1.7959352638404398e-07,
-          "peak_channel_mass_max": 5.235872892108794
+          "peak_channel_mass_max": 5.235872892108796
         },
         "W3_peak_matched_to_W1": {
           "finite_window_channel_mass_min": 2.3830857679615108e-05,
-          "finite_window_channel_mass_max": 577.0802413753465,
+          "finite_window_channel_mass_max": 577.080241375347,
           "peak_channel_mass_min": 6.081752381715725e-07,
-          "peak_channel_mass_max": 14.72737229859653
+          "peak_channel_mass_max": 14.72737229859654
         },
         "W3_integrated_channel_mass_matched_to_W1": {
           "finite_window_channel_mass_min": 1.7525434329794033e-05,
-          "finite_window_channel_mass_max": 424.39017551166324,
+          "finite_window_channel_mass_max": 424.39017551166353,
           "peak_channel_mass_min": 4.472577252937076e-07,
-          "peak_channel_mass_max": 10.830646531461719
+          "peak_channel_mass_max": 10.830646531461726
         }
       },
       "matching_max_relative_errors": {
@@ -568,27 +582,27 @@
       "summaries": {
         "W1_native": {
           "finite_window_channel_mass_min": 1.7686998357187434e-05,
-          "finite_window_channel_mass_max": 428.30255706247544,
+          "finite_window_channel_mass_max": 428.3025570624757,
           "peak_channel_mass_min": 6.081752381715725e-07,
-          "peak_channel_mass_max": 14.72737229859653
+          "peak_channel_mass_max": 14.72737229859654
         },
         "W2_native": {
           "finite_window_channel_mass_min": 5.222952541879005e-06,
-          "finite_window_channel_mass_max": 152.27005216388818,
+          "finite_window_channel_mass_max": 152.27005216388827,
           "peak_channel_mass_min": 1.7959352638404398e-07,
-          "peak_channel_mass_max": 5.235872892108794
+          "peak_channel_mass_max": 5.235872892108796
         },
         "W3_peak_matched_to_W1": {
           "finite_window_channel_mass_min": 2.3830857679615108e-05,
-          "finite_window_channel_mass_max": 577.0802413753465,
+          "finite_window_channel_mass_max": 577.080241375347,
           "peak_channel_mass_min": 6.081752381715725e-07,
-          "peak_channel_mass_max": 14.72737229859653
+          "peak_channel_mass_max": 14.72737229859654
         },
         "W3_integrated_channel_mass_matched_to_W1": {
           "finite_window_channel_mass_min": 1.7525434329794033e-05,
-          "finite_window_channel_mass_max": 424.39017551166324,
+          "finite_window_channel_mass_max": 424.39017551166353,
           "peak_channel_mass_min": 4.472577252937076e-07,
-          "peak_channel_mass_max": 10.830646531461719
+          "peak_channel_mass_max": 10.830646531461726
         }
       },
       "matching_max_relative_errors": {
@@ -609,27 +623,27 @@
       "summaries": {
         "W1_native": {
           "finite_window_channel_mass_min": 1.3009176471084834e-05,
-          "finite_window_channel_mass_max": 355.1987820078688,
+          "finite_window_channel_mass_max": 355.1987820078692,
           "peak_channel_mass_min": 5.343812473644142e-07,
-          "peak_channel_mass_max": 14.59059061990395
+          "peak_channel_mass_max": 14.59059061990397
         },
         "W2_native": {
           "finite_window_channel_mass_min": 3.839474520727467e-06,
-          "finite_window_channel_mass_max": 126.83592274503663,
+          "finite_window_channel_mass_max": 126.83592274503678,
           "peak_channel_mass_min": 1.577150704482015e-07,
-          "peak_channel_mass_max": 5.210071425947615
+          "peak_channel_mass_max": 5.210071425947621
         },
         "W3_peak_matched_to_W1": {
           "finite_window_channel_mass_min": 1.6853001099365596e-05,
-          "finite_window_channel_mass_max": 460.1494550386976,
+          "finite_window_channel_mass_max": 460.1494550386982,
           "peak_channel_mass_min": 5.343812473644142e-07,
-          "peak_channel_mass_max": 14.59059061990395
+          "peak_channel_mass_max": 14.59059061990397
         },
         "W3_integrated_channel_mass_matched_to_W1": {
           "finite_window_channel_mass_min": 1.2393853716793657e-05,
-          "finite_window_channel_mass_max": 338.3981879539911,
+          "finite_window_channel_mass_max": 338.39818795399157,
           "peak_channel_mass_min": 3.929889382776809e-07,
-          "peak_channel_mass_max": 10.730056013081159
+          "peak_channel_mass_max": 10.730056013081175
         }
       },
       "matching_max_relative_errors": {
@@ -650,27 +664,27 @@
       "summaries": {
         "W1_native": {
           "finite_window_channel_mass_min": 1.5678534900216142e-05,
-          "finite_window_channel_mass_max": 428.08217050500485,
+          "finite_window_channel_mass_max": 428.0821705050054,
           "peak_channel_mass_min": 5.343812473644142e-07,
-          "peak_channel_mass_max": 14.59059061990395
+          "peak_channel_mass_max": 14.59059061990397
         },
         "W2_native": {
           "finite_window_channel_mass_min": 4.627297923547683e-06,
-          "finite_window_channel_mass_max": 152.861439444625,
+          "finite_window_channel_mass_max": 152.8614394446252,
           "peak_channel_mass_min": 1.577150704482015e-07,
-          "peak_channel_mass_max": 5.210071425947615
+          "peak_channel_mass_max": 5.210071425947621
         },
         "W3_peak_matched_to_W1": {
           "finite_window_channel_mass_min": 2.116142344591431e-05,
-          "finite_window_channel_mass_max": 577.7853694465811,
+          "finite_window_channel_mass_max": 577.7853694465819,
           "peak_channel_mass_min": 5.343812473644142e-07,
-          "peak_channel_mass_max": 14.59059061990395
+          "peak_channel_mass_max": 14.59059061990397
         },
         "W3_integrated_channel_mass_matched_to_W1": {
           "finite_window_channel_mass_min": 1.5562307572487035e-05,
-          "finite_window_channel_mass_max": 424.9087332519113,
+          "finite_window_channel_mass_max": 424.9087332519119,
           "peak_channel_mass_min": 3.929889382776809e-07,
-          "peak_channel_mass_max": 10.730056013081159
+          "peak_channel_mass_max": 10.730056013081175
         }
       },
       "matching_max_relative_errors": {
@@ -691,27 +705,27 @@
       "summaries": {
         "W1_native": {
           "finite_window_channel_mass_min": 1.5678534900216142e-05,
-          "finite_window_channel_mass_max": 428.08217050500485,
+          "finite_window_channel_mass_max": 428.0821705050054,
           "peak_channel_mass_min": 5.343812473644142e-07,
-          "peak_channel_mass_max": 14.59059061990395
+          "peak_channel_mass_max": 14.59059061990397
         },
         "W2_native": {
           "finite_window_channel_mass_min": 4.627297923547683e-06,
-          "finite_window_channel_mass_max": 152.861439444625,
+          "finite_window_channel_mass_max": 152.8614394446252,
           "peak_channel_mass_min": 1.577150704482015e-07,
-          "peak_channel_mass_max": 5.210071425947615
+          "peak_channel_mass_max": 5.210071425947621
         },
         "W3_peak_matched_to_W1": {
           "finite_window_channel_mass_min": 2.116142344591431e-05,
-          "finite_window_channel_mass_max": 577.7853694465811,
+          "finite_window_channel_mass_max": 577.7853694465819,
           "peak_channel_mass_min": 5.343812473644142e-07,
-          "peak_channel_mass_max": 14.59059061990395
+          "peak_channel_mass_max": 14.59059061990397
         },
         "W3_integrated_channel_mass_matched_to_W1": {
           "finite_window_channel_mass_min": 1.5562307572487035e-05,
-          "finite_window_channel_mass_max": 424.9087332519113,
+          "finite_window_channel_mass_max": 424.9087332519119,
           "peak_channel_mass_min": 3.929889382776809e-07,
-          "peak_channel_mass_max": 10.730056013081159
+          "peak_channel_mass_max": 10.730056013081175
         }
       },
       "matching_max_relative_errors": {
