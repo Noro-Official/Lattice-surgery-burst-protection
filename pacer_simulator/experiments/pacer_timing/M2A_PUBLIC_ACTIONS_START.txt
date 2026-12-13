@@ -1,0 +1,4 @@
+Launch trigger for PACER-M2A-WAVEFORMS-W1-W3-01.
+Public prereg-hashes commit: a1277babad852b2d32b5672cf1fd7cfbd599ad18.
+The workflow first reruns the frozen source/channel/noiseless-circuit preflight; outcome shards run only if it passes and the public hash lock verifies.
+W4 outcomes remain excluded.

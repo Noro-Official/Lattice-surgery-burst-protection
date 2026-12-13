@@ -1,0 +1,206 @@
+{
+  "study_id": "PACER-M2A-WAVEFORMS-W1-W3-01",
+  "status": "frozen_pre_outcome_source_channel_preflight_pending",
+  "frozen_date": "2026-12-13",
+  "purpose": "Compare the existing plateau-amplitude and onset-amplitude burst conventions with a finite-rise exponential waveform, while separating native-amplitude behavior from W3 peak-matched and integrated-channel-mass-matched behavior.",
+  "scope": {
+    "included": [
+      "W1",
+      "W2",
+      "W3_peak_matched_to_W1",
+      "W3_integrated_channel_mass_matched_to_W1"
+    ],
+    "excluded_pending": [
+      "W4 full time-dependent phonon-model channel trace"
+    ],
+    "claim_limit": "Simulator comparison under one declared P1 channel allocation and D0C decoder; not hardware validation or a measured burst waveform."
+  },
+  "dependencies": {
+    "m1_freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+    "m1_source_hashes": {
+      "study_driver": "35b61baf346df8e0d64b52d8e5c6ac6c266e24e1134569a0be60c826d46be877",
+      "r2_driver": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee",
+      "s20_grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+      "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+      "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+      "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+      "waveguide_cnot_surgery": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+      "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+      "waveguide_lattice_surgery": "ef91d5f1529c67c08e0cd5bdd5b2d52250fe6cd96b23e30e91990a656a8b81ab",
+      "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+      "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+      "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+      "waveguide_qec": "a044e971b1c8ccf28c377c1c2adb7e2a79ee312b7304dfccd962657484671075",
+      "waveguide_noise_model": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
+    },
+    "p1_config_sha256": "6ae3cdc46d8b56b43d35783f2e4772d25bf0ebffb938eafdeadb12bb5f4ec176",
+    "p1_calibration_receipt_sha256": "6d1d8b46bce18047ac2f52a948a20f8ea8cf424ddb625bcf4a11f1173302dfd3",
+    "pacer_cnot_workload_sha256": "0f813f7046e45dd95de51f695b051e07994779b98857a38667b2ee74e3bbe298",
+    "w4_methodology_freeze_sha256": "523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c",
+    "analysis_driver_sha256": "328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86",
+    "runner_sha256": "05c4bac19a156e8a07eda5fe12d20a98eaec4923e6979f8a4626886036d7860d"
+  },
+  "operation": {
+    "name": "ancilla-mediated three-patch lattice-surgery CNOT",
+    "outputs": "C and T; keep=T",
+    "distances": [
+      9,
+      13,
+      15
+    ],
+    "schedules": {
+      "A_standard": {
+        "pre": "d+1",
+        "zz": "d",
+        "gap": 0,
+        "xx": "d",
+        "post": "d"
+      },
+      "B_hold_ZZ": {
+        "pre": "d+1",
+        "zz": "d+50",
+        "gap": 0,
+        "xx": "d",
+        "post": "d"
+      },
+      "C_separate_wait": {
+        "pre": "d+1",
+        "zz": "d",
+        "gap": 50,
+        "xx": "d",
+        "post": "d"
+      }
+    },
+    "equal_duration_control": "B and C each add exactly 50 syndrome rounds relative to A. All schedules implement the same CNOT; validate all four logical CNOT flows and noiseless detector parity before outcomes."
+  },
+  "noise_model": {
+    "background_probability": 0.001,
+    "background_allocation": "P1 channel allocation: data sites strong, ancillas weak",
+    "q_phi": 0.02,
+    "phase_tail": "Independent per-site q_phi*sqrt(x0/max(x0))*exp(-elapsed/1000) Z probability, composed with the selected P1 Z channel; the phase tail is identical in all waveform conditions and excluded from waveform normalization.",
+    "relaxation_decay_rounds": 30,
+    "onset": "Two rounds before the ZZ phase begins; pre length is d+1, so onset round is d-1 in all three schedules.",
+    "amplitude_damping_approximation": "Use the existing P1-to-Stim amplitude-damping/Pauli channel and state-conditioned readout/reset adapter unchanged."
+  },
+  "waveforms": {
+    "W1_native": {
+      "name": "plateau-amplitude exponential",
+      "source_channel_row": 10,
+      "envelope": "exp(-k/30), k = integer elapsed rounds from onset, k >= 0",
+      "amplitude_scale": 1.0,
+      "meaning": "Existing S20/R2 convention: P1 channel row 10 is the plateau reference; no additional peak or dose rescaling."
+    },
+    "W2_native": {
+      "name": "onset-amplitude exponential",
+      "source_channel_row": 0,
+      "envelope": "exp(-k/30), k = integer elapsed rounds from onset, k >= 0",
+      "amplitude_scale": 1.0,
+      "meaning": "Existing onset convention: P1 channel row 0 sets the event amplitude; no additional peak or dose rescaling."
+    },
+    "W3_peak_matched_to_W1": {
+      "name": "finite rise followed by exponential recovery",
+      "continuous_candidate": "g(t)=A*(1-exp(-t/tau_r))*exp(-t/tau_d)",
+      "discrete_envelope": "f3[k]=(1-exp(-k/5))*exp(-k/30), k = integer elapsed rounds from onset, k >= 0",
+      "rise_time_rounds": 5,
+      "decay_time_rounds": 30,
+      "source_channel_row": 10,
+      "normalization": "Multiply the row-10 P1 channel vector by alpha_peak=1/max_{k>=0} f3[k], so the maximum aggregate P1 burst-channel mass per round equals W1's peak mass for each impact.",
+      "alpha_peak": 1.6140503920527087,
+      "discrete_peak_elapsed_rounds": 10
+    },
+    "W3_integrated_channel_mass_matched_to_W1": {
+      "name": "finite rise followed by exponential recovery",
+      "continuous_candidate": "g(t)=A*(1-exp(-t/tau_r))*exp(-t/tau_d)",
+      "discrete_envelope": "f3[k]=(1-exp(-k/5))*exp(-k/30), k = integer elapsed rounds from onset, k >= 0",
+      "rise_time_rounds": 5,
+      "decay_time_rounds": 30,
+      "source_channel_row": 10,
+      "normalization": "Multiply the row-10 P1 channel vector by the fixed alpha_integral=sum_{k>=0} exp(-k/30)/sum_{k>=0} f3[k]. The infinite discrete envelope area of aggregate P1 burst-channel mass equals W1, independent of schedule, event and distance. The same scale is used in every schedule.",
+      "alpha_integral": 1.186987666629164,
+      "finite_window_reporting": "For each schedule and distance, report realized finite-window aggregate channel-mass ratios over the active circuit rows, excluding the shared q_phi tail. The finite circuit truncates the infinite envelope, especially for shorter schedules; these realized ratios are diagnostics and are not required to equal one."
+    },
+    "aggregate_channel_mass": "Per round, sum gd+qd over data sites, ga+qa over ancilla sites, reset excess over ancillas, and the mean of state-conditioned readout excess eps0/eps1 over ancillas. This is a declared channel-mass matching metric, not deposited phonon energy or a measured device dose.",
+    "matching_rationale": "W1 and W2 retain their established native amplitudes to preserve the plateau-versus-onset convention contrast. W3 has a free amplitude A, so it is compared with the common W1 reference under peak and integrated-channel-mass matching. No W2 matched copy is sampled; it would add amplitude-normalized controls beyond the planned budget."
+  },
+  "events": {
+    "fresh_impacts_per_distance": 128,
+    "generator": "P1 p1core.sample_events(distance, 128, seed, (0,0)); fresh event positions and energies regenerated from this deterministic seed and reused across every waveform, schedule and basis.",
+    "onset_window_at_generation": [
+      0,
+      0
+    ],
+    "event_distribution": "Inherit the pinned P1 event generator: uniform impact positions in the patch bounding box plus the declared 1.15-mm margin; energies log-uniform on 0.5-10 keV; delivered spatial x0 in the P1 site order.",
+    "seeds_by_distance": {
+      "9": 2026121309,
+      "13": 2026121313,
+      "15": 2026121315
+    },
+    "distance_matching": "No cross-distance dose selection. Report each independent fresh bank and its x0 peak-dose range. Waveform scales are frozen globally and applied identically across schedules; report finite-window channel-mass ratios for the truncated circuit horizons."
+  },
+  "logical_sampling": {
+    "bases": [
+      "Z",
+      "X"
+    ],
+    "shots_per_impact_basis_schedule_waveform": 10000,
+    "waveform_conditions": [
+      "W1_native",
+      "W2_native",
+      "W3_peak_matched_to_W1",
+      "W3_integrated_channel_mass_matched_to_W1"
+    ],
+    "schedules": [
+      "A_standard",
+      "B_hold_ZZ",
+      "C_separate_wait"
+    ],
+    "decoder": "D0C background-correlated matching rebuilt from the schedule's background circuit; receives no impact identity or dose.",
+    "primary_event": "Any-output logical failure (at least one of the two CNOT output observables is wrong).",
+    "trajectory_seed_base": 2026121320,
+    "randomness": "A deterministic independent trajectory seed is derived from the seed base, study ID, distance, impact index, basis, schedule, and waveform condition. The same impact is reused across all cells.",
+    "total_initial_logical_trajectories": 92160000,
+    "event_shard_size": 32,
+    "outcome_shards": "72 independent shards: 3 distances x 3 schedules x 2 bases x 4 contiguous event ranges of 32 impacts; all four waveform conditions are sampled per event in each shard so each shard builds one decoder model.",
+    "sampling_rule": "Fixed initial sample only: exactly 10,000 trajectories per impact, basis, schedule, and waveform condition. No outcome-adaptive top-up under this freeze."
+  },
+  "analysis": {
+    "primary_contrast": "For each distance and waveform condition, aggregate B_hold_ZZ / C_separate_wait any-output logical failure risk ratio, pooling Z and X bases at equal exposure.",
+    "primary_family_size": 12,
+    "familywise_alpha": 0.05,
+    "primary_interval": "Two-sided percentile interval at 1-0.05/12 confidence for each of the 12 primary ratios (Bonferroni familywise alpha 0.05).",
+    "secondary_contrasts": "B/A and C/A risk ratios, basis-specific B/C ratios, and W2/W1 or W3/W1 waveform contrasts within each schedule; descriptive 95% intervals only.",
+    "resampling_unit": "Whole impact, keeping all bases, schedules, and waveform conditions for that impact paired.",
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2026121321,
+    "zero_failures": "No pseudocount. Bootstrap replicates with zero denominator failures are dropped and counted. If either observed arm has fewer than 10 aggregate failures, or more than 25% of bootstrap denominators are zero, report unresolved.",
+    "sparse_data": "Report inconclusive if either arm has fewer than 10 aggregate failures or if more than 25% of bootstrap denominators are zero; no unplanned top-up.",
+    "uncertainty_scope": "Impact-cluster bootstrap captures impact heterogeneity and paired schedules/waveforms; it does not add a separate within-impact binomial uncertainty component.",
+    "minimum_failures_per_arm_for_resolution": 10
+  },
+  "preflight": {
+    "source_and_channel_only": true,
+    "no_logical_outcomes": true,
+    "sample_event_indices_per_distance": "all 128 event indices",
+    "required_checks": [
+      "Dependency source hashes equal the pinned M1 source hashes.",
+      "Event banks regenerate deterministically with 128 events at each distance; P1 and CNOT site IDs are exactly equal in sequence, and the x0 fingerprint is canonicalized by site ID to avoid process-order dependence.",
+      "All channel arrays are finite, nonnegative and within the simulator's unit probability range for every event, schedule, waveform, and distance.",
+      "Rows before onset are zero for burst channels; q_phi is the only added channel in the W3 onset row.",
+      "The infinite-support W3 peak and integral envelope normalizers reproduce their formulas within 1e-10; all-event realized finite-window P1 channel-mass ratios excluding q_phi are reported, with no claim that truncated horizons equal one.",
+      "Preflight may use small noiseless detector samples for circuit validation; it never invokes noisy logical-outcome trajectory sampling or modifies any M1 outcome/checkpoint/cache paths."
+    ]
+  },
+  "outcome_gate": {
+    "status": "outcomes_locked_until_passed_preflight",
+    "allow_outcomes_after_passed_preflight": true,
+    "public_preregistration_required": true,
+    "review_note": "Every outcome shard requires a passing source/channel and noiseless-circuit preflight hash-bound to this exact W1-W3 freeze and separate W4 method freeze, plus a verified public prereg-hashes commit containing the exact M2A/W4 freeze, runner, analysis and workflow hashes before the campaign source commit."
+  },
+  "limits": [
+    "W4 remains excluded until its model-derived time-dependent channel mapping and physical embedding are separately resolved and frozen.",
+    "W3 is phenomenological. Its rise time is fixed at 5 rounds from the existing approximately five-round P1 onset ramp; it is not a measured rise-time estimate.",
+    "W3 is phenomenological. Peak and infinite-support integral matching use aggregate per-round P1 channel mass, excluding the common q_phi tail; finite circuit horizons truncate the waveform tail, so the preflight reports actual finite-window channel-mass ratios. This is not deposited phonon energy or measured device dose.",
+    "Impacts are fresh and independent by distance rather than cross-distance dose matched.",
+    "The study uses the existing P1 strong-data/weak-ancilla approximation and one D0C decoder."
+  ]
+}
