@@ -1,0 +1,120 @@
+{
+  "format": "pacer.substitution_protocol/1",
+  "study_id": "PACER_SUBSTITUTION_D9_01",
+  "status": "pre-outcome pilot protocol",
+  "purpose": "Estimate how typed physical protection and fixed ZZ-merge holds change distance-nine CNOT logical failure under matched radiation impacts.",
+  "circuit": {
+    "distance": 9,
+    "background_probability": 0.001,
+    "base_schedule": {
+      "preparation": 10,
+      "zz": 9,
+      "gap": 0,
+      "xx": 9,
+      "post": 9,
+      "total_rounds": 37
+    },
+    "schedule_source": "PACER finite_distance_crossover.prepare; keep-T lattice-surgery CNOT",
+    "base_schedule_rounds_in_hold_arm": {
+      "preparation": 10,
+      "gap": 0,
+      "xx": 9,
+      "post": 9
+    }
+  },
+  "protection": {
+    "protected_site_budgets": [0, 40, 80, 120],
+    "eligible_sites": "X- and Z-type check sites excluding data and seam-only sites",
+    "ordering": "PACER typed_depth ascending within each check type; type lists interleaved by protected fraction; site-array index breaks ties",
+    "nested": true,
+    "site_count_is_exact": true,
+    "alternative_layouts": "not included"
+  },
+  "schedule": {
+    "extra_zz_rounds": [0, 25, 50],
+    "xx_rounds": 9,
+    "triggered_holds": false,
+    "total_rounds": [37, 62, 87]
+  },
+  "burst_channel": {
+    "t1_tau_rounds": 30,
+    "q_phi": 0.02,
+    "q_phi_tau_rounds": 1000,
+    "physical_dose_model": "PACER P1 rectilinear phonon delivery; default footprint scale 1.0 and flip-chip loss factor 0.5",
+    "t1_convention": "P1 channel amplitudes at the onset round multiplied by exp(-elapsed/tau)",
+    "dephasing_convention": "P4 site-dose-scaled slow q_phi channel; retained unchanged by gap protection as in the existing PACER model"
+  },
+  "event_bank": {
+    "events": 64,
+    "seed": 93010064,
+    "onset_distribution": "uniform integer round over the standard CNOT timeline, inclusive",
+    "onset_rounds": {
+      "first": 0,
+      "last": 36
+    },
+    "shared_across": ["protection budgets", "ZZ hold lengths", "logical bases", "decoders"],
+    "frozen_before_outcomes": true
+  },
+  "sampling": {
+    "shots_per_event_basis_policy": 1000,
+    "quiet_shots_per_basis_schedule": 1000,
+    "logical_bases": ["Z", "X"],
+    "trajectory_seed_base": 93010001,
+    "common_random_numbers": "Same derived trajectory seed for every protection and schedule arm for a given impact and basis; decoder replay uses the same sampled record.",
+    "burst_circuit_shots": 1536000,
+    "quiet_circuit_shots": 6000,
+    "total_circuit_shots": 1542000
+  },
+  "decoders": {
+    "D0": {
+      "model": "background-only matching",
+      "deployable": true
+    },
+    "D0C": {
+      "model": "correlated background matching",
+      "deployable": true
+    },
+    "F": {
+      "model": "true event-informed matching",
+      "deployable": false,
+      "oracle": true
+    },
+    "FC": {
+      "model": "true event-informed correlated matching",
+      "deployable": false,
+      "oracle": true
+    },
+    "estimated_burst_decoder": {
+      "included": false,
+      "reason": "No deployable estimated-burst decoder is wired into this PACER CNOT runner yet."
+    }
+  },
+  "sensing": {
+    "mode": "none",
+    "syndrome_or_external_triggers": false
+  },
+  "analysis": {
+    "statistical_unit": "radiation impact",
+    "confidence_level": 0.95,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 93019001,
+    "simultaneous_families": {
+      "burst_cells": 96,
+      "impact_stratified_shot_checks": 6144,
+      "quiet_cells": 24,
+      "allocation": "Three-way union bound: simultaneous impact-cluster max-t bootstrap, Bonferroni impact-stratified exact-binomial bounds over 64 impacts and 96 burst cells, and Bonferroni exact-binomial bounds for quiet cells; each family receives one third of the 5% error budget. Interaction intervals are a separate simultaneous 95% family."
+    },
+    "interaction": "I(P,S)=p(P,S)-p(P,0)-p(0,S)+p(0,0), event-paired across the frozen bank.",
+    "risk_target": null,
+    "burst_probability": null,
+    "optimizer_note": "The pilot reports conditional quiet and burst risks. Breakwater operational risk requires a declared burst probability and reliability target."
+  },
+  "limitations": [
+    "Exploratory pilot; 64 impacts are not a rare-failure confirmation bank.",
+    "Only the existing typed protection ordering is evaluated.",
+    "Only fixed holds of 0, 25, and 50 extra ZZ rounds are evaluated.",
+    "Sensing triggers and an estimated burst decoder are excluded.",
+    "The F and FC decoders are oracle references and must not enter deployable recommendations.",
+    "The current PACER q_phi dephasing term is not suppressed by gap protection."
+  ]
+}
