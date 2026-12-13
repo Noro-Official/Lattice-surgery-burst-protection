@@ -86,3 +86,27 @@ ce02e4baa2cfc71ef3efbd5dca5521cfc36ecbe1799ddbad51a48664dfefe22a  .github/workfl
 ```
 
 Update 2026-12-13 18:08 (Shanghai): preregistered PACER-M2A-WAVEFORMS-W1-W3-01 and its separate W4 native-trace methodology before logical outcome sampling. The hash-bound local source/channel/noiseless-circuit preflight passed; no logical outcomes were sampled. W4 outcomes remain excluded pending its separately implemented adapter and compatibility preflight.
+
+### PACER-M2A amendment 1: hash-bound preflight event-bank artifact
+
+Superseded no-outcome source hashes:
+
+```
+b974b1d6bea2206b9a9e87df08f38a9b19d868350a00245130a0613dc0689a19  pacer_simulator/experiments/pacer_timing/M2A_WAVEFORMS_FREEZE.json
+523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c  pacer_simulator/experiments/pacer_timing/M2A_W4_NATIVE_TRACE_METHODOLOGY_FREEZE.json
+05c4bac19a156e8a07eda5fe12d20a98eaec4923e6979f8a4626886036d7860d  pacer_simulator/experiments/pacer_timing/m2a_waveforms.py
+328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86  pacer_simulator/experiments/pacer_timing/m2a_waveforms_analysis.py
+ce02e4baa2cfc71ef3efbd5dca5521cfc36ecbe1799ddbad51a48664dfefe22a  .github/workflows/pacer-m2a-waveforms.yml
+```
+
+Amendment 1 hashes:
+
+```
+951b4901576b15d8dde9a60b7eb45f684edcf279e7372d9ffe7970b3e29e9065  pacer_simulator/experiments/pacer_timing/M2A_WAVEFORMS_FREEZE.json
+523e3b9ff3140cf1c14309cc6e45f5fd8468920f70ede0fe337f6c79c556073c  pacer_simulator/experiments/pacer_timing/M2A_W4_NATIVE_TRACE_METHODOLOGY_FREEZE.json
+a48edf5836486cf7867ef23b8185e0ecf64b17dce5709581fe5445fbf020f9a3  pacer_simulator/experiments/pacer_timing/m2a_waveforms.py
+328c014265825ddc9852ef851e47c0e422dff9267137b0044100726a589cfb86  pacer_simulator/experiments/pacer_timing/m2a_waveforms_analysis.py
+a4838474a0bb771c3ee89ed7887880416c87f83228e870bd6d87135437ece6d2  .github/workflows/pacer-m2a-waveforms.yml
+```
+
+Update 2026-12-13 (Shanghai; this commit time is authoritative): amendment 1 is registered before any subsequent logical outcome sampling. Actions run 49096666369 passed the no-outcome preflight, then its shards failed the exact event-bank identity check before `run_trajectories`; no logical trajectories were sampled. Amendment 1 preserves the design, events, seeds, and decision rules and makes every shard consume the exact hash-bound P1 event arrays emitted by preflight. It records the P1 onset array as provenance only; circuit burst placement remains at round d-1. W4 remains excluded.
