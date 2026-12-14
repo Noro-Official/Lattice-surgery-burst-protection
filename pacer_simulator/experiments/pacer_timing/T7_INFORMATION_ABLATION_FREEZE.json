@@ -1,6 +1,6 @@
 {
   "study_id": "PACER-T7-M1-TEMPORAL-INFORMATION-ABLATION-01",
-  "status": "frozen_before_T7_outcome_sampling",
+  "status": "amendment_1_frozen_post_initial_attempt_before_relaunch",
   "frozen_date": "2026-12-14",
   "timezone": "Asia/Shanghai",
   "study_type": "post-M1, post-T6 mechanism follow-up; not a prospective test of the original M1 hypothesis",
@@ -20,8 +20,8 @@
     "M1_noise_model_sha256": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
   },
   "source_hashes": {
-    "t7_driver": "e201d61b763780681e04dc5bceaa37f0550c4c6e7946f5da90538682bf94945d",
-    "t7_workflow": "74b55a1c89c6abc189456bcadb85cdb5eb56dc45cc59bb160fdf6cc700e452ca",
+    "t7_driver": "0f6f5e55137fa1e26e4ea1456f5281588a0d33dbabae91448fcf3ec006411741",
+    "t7_workflow": "0632bd4c30674cb340ded8a1622593c7acbf80c86071d008b7729db94bbd7198",
     "m1_driver": "35b61baf346df8e0d64b52d8e5c6ac6c266e24e1134569a0be60c826d46be877",
     "m1_source_hashes": {
       "r2_driver": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee",
@@ -315,7 +315,7 @@
     "smoke_seed_base": 2026121412,
     "sampler_chunk_size": 1024,
     "total_main_physical_trajectories": 61440000,
-    "resumption": "Atomic task checkpoints save each completed event-condition. Interrupted event work is replayed from the original deterministic seed. No outcome-dependent sample extension is permitted."
+    "resumption": "Each amended task uses an event-range-bound atomic checkpoint. The failed run #1 partial checkpoints are preserved in cache/t7_information_ablation and excluded from amendment 1; amendment 1 writes to cache/t7_information_ablation_v2. Interrupted event work resumes from the original deterministic seed. No outcome-dependent sample extension is permitted."
   },
   "analysis": {
     "primary_contrasts": [
@@ -338,11 +338,11 @@
   "execution": {
     "workflow": ".github/workflows/pacer-t7-information-ablation.yml",
     "runner": "windows-latest GitHub-hosted standard runner; Python 3.13.12 and requirements-pacer-postv2.txt",
-    "parallel_jobs": 12,
-    "max_parallel": 12,
-    "task_matrix": "distance x physical arm (B/C) x basis (Z/X)",
+    "parallel_jobs": 128,
+    "max_parallel": 20,
+    "task_matrix": "128 event-range jobs: d=9 and d=13 use 32-event ranges; d=15 uses 16-event ranges. Each range includes both burst and quiet conditions. GitHub Actions allows up to 20 concurrent jobs for this workflow.",
     "job_timeout_minutes": 360,
-    "workflow_hash_committed_before_outcomes": true
+    "amendment_1_workflow_hash_public_before_relaunch_outcomes": true
   },
   "limits": [
     "This is a decoder-information ablation for the specified M1 D0C correlated matching decoder, not a decoder-independent bound.",
@@ -350,13 +350,6 @@
     "The matched control equalizes deleted detector count, basis, and time window, but not detector graph connectivity or spatial exposure.",
     "The result applies to one CNOT construction, three finite distances, the frozen M1 physical channel, and the selected impact banks."
   ],
-  "preflight": {
-    "status": "passed_before_T7_main_outcome_sampling",
-    "detector_map": "d9, d13, d15 late seam and matched-control sets each contain exactly (d+1)*50 detector IDs in the frozen late round window.",
-    "reduced_dem": "The full, seam-cut, and matched-control d9 Z-basis B decoders all build; d13 and d15 Z-basis B circuits build all three correlated matchers with the expected retained detector counts.",
-    "sampler_smoke": "Sixteen separate-seed d9 B/Z smoke shots passed through the full, seam-cut, and matched-control decoders. These smoke shots are not part of T7 outcomes.",
-    "main_outcomes_started": false
-  },
   "frozen_readout_tables": [
     {
       "filename": "pacer_readout_table_3ae737674a3b2ea6_43_1_1e+07.npz",
@@ -374,5 +367,82 @@
         "experiments/pacer_timing/cache/finite_distance_crossover/pacer_readout_table_3ae737674a3b2ea6_55_1_1e+09.npz"
       ]
     }
-  ]
+  ],
+  "original_freeze_sha256": "e8cafc4b10ab408297bfdcc29d6c5bb7835ef334b62590297a528c099ecf253a",
+  "initial_preflight": {
+    "status": "passed_before_T7_main_outcome_sampling",
+    "detector_map": "d9, d13, d15 late seam and matched-control sets each contain exactly (d+1)*50 detector IDs in the frozen late round window.",
+    "reduced_dem": "The full, seam-cut, and matched-control d9 Z-basis B decoders all build; d13 and d15 Z-basis B circuits build all three correlated matchers with the expected retained detector counts.",
+    "sampler_smoke": "Sixteen separate-seed d9 B/Z smoke shots passed through the full, seam-cut, and matched-control decoders. These smoke shots are not part of T7 outcomes.",
+    "main_outcomes_started": false
+  },
+  "amendment_1_preflight": {
+    "status": "required_before_amendment_1_outcomes",
+    "gate": "Replay the exact archived d=9, B_hold_ZZ, Z-basis event 4 using the amended canonical M1 full decoder. If its seed and four-bin failure histogram do not match M1 exactly, do not launch any outcome shard.",
+    "event_index": 4,
+    "expected_seed": 280396053,
+    "expected_failure_bitmask_counts": [
+      10000,
+      0,
+      0,
+      0
+    ]
+  },
+  "amendment_1": {
+    "recorded_date": "2026-12-15",
+    "status": "frozen_after_run_1_failure_before_relaunch",
+    "prior_freeze_sha256": "e8cafc4b10ab408297bfdcc29d6c5bb7835ef334b62590297a528c099ecf253a",
+    "first_attempt": {
+      "actions_run_id": 49287874579,
+      "actions_run_url": "https://github.com/Noro-Official/Lattice-surgery-burst-protection/actions/runs/49287874579",
+      "trigger_commit": "c10e11762e355593f21c2d5fada9d500bfe06cc1",
+      "duration": "5h 48m 27s",
+      "jobs_failed": 12,
+      "accepted_outcome_tasks": 0,
+      "partial_checkpoints_commit": "2aad36a74e32ae91c47409efdc12511a26ea96f8",
+      "checkpoint_summary": "All 12 checkpoints contain only partial burst-condition rows; no quiet rows. They are preserved for audit and excluded from amendment 1."
+    },
+    "observed_replay_failure": {
+      "distance": 9,
+      "arm": "B_hold_ZZ",
+      "basis": "Z",
+      "event_index": 4,
+      "seed": 280396053,
+      "archived_M1_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "run_1_counts": [
+        9999,
+        0,
+        1,
+        0
+      ]
+    },
+    "implementation_correction": "The initial T7 code reconstructed even the full decoder from a flattened circuit, while M1 obtains its D0C decoder through p1core.background_correlated(P). Amendment 1 uses the canonical M1 matcher for the full view and rebuilds only the two detector-ablated views. The exact archived-event replay gate must pass before any amended outcome task starts; the hypothesized tie-break cause is not treated as confirmed until that gate passes.",
+    "runtime_partition": {
+      "matrix_jobs": 128,
+      "max_parallel": 20,
+      "event_ranges": {
+        "d9": 32,
+        "d13": 32,
+        "d15": 16
+      },
+      "conditions_per_job": [
+        "burst",
+        "quiet"
+      ],
+      "merge_rule": "Require exact non-overlapping coverage of events 0 through 255 in both conditions for every distance/arm/basis before analysis.",
+      "result_path": "results/t7_amendment1/",
+      "checkpoint_path": "cache/t7_information_ablation_v2/checkpoints/"
+    },
+    "unchanged_scientific_design": [
+      "M1 physical circuits and channels, impact banks, event ordering, seeds, 10,000 shots per event/basis/arm/condition, and burst/quiet conditions",
+      "full, late-seam-cut, and equal-count matched-control decoder comparisons",
+      "primary endpoint, event bootstrap, familywise intervals, and frozen decision rule"
+    ],
+    "old_run_outputs": "The failed run 1 checkpoints remain at cache/t7_information_ablation under commit 2aad36a and are not resumed or included in T7 amendment 1."
+  }
 }

@@ -31,8 +31,9 @@ from src.analysis import pacer_fast_runtime as fr  # noqa: E402
 
 FREEZE_PATH = HERE / "T7_INFORMATION_ABLATION_FREEZE.json"
 INPUT_DIR = HERE / "t7_inputs"
-RESULTS_DIR = HERE / "results"
-CACHE_DIR = HERE / "cache" / "t7_information_ablation"
+M1_RESULTS_DIR = HERE / "results"
+RESULTS_DIR = M1_RESULTS_DIR / "t7_amendment1"
+CACHE_DIR = HERE / "cache" / "t7_information_ablation_v2"
 MODEL_DIR = CACHE_DIR / "models"
 CHECKPOINT_DIR = CACHE_DIR / "checkpoints"
 DISTANCES = (9, 13, 15)
@@ -70,7 +71,9 @@ def atomic_json(path: Path, data: dict) -> None:
 def load_contract() -> tuple[dict, dict, dict]:
     freeze = json.loads(FREEZE_PATH.read_text(encoding="utf-8"))
     m1_freeze, selection, _, _, identities = m.verify_pre_sampling()
-    if freeze.get("status") != "frozen_before_T7_outcome_sampling":
+    if freeze.get("status") not in {
+            "frozen_before_T7_outcome_sampling",
+            "amendment_1_frozen_post_initial_attempt_before_relaunch"}:
         raise RuntimeError("T7 freeze is missing or has an invalid status")
     parent = freeze["parent_M1"]
     for table in freeze["frozen_readout_tables"]:
@@ -85,7 +88,7 @@ def load_contract() -> tuple[dict, dict, dict]:
     if identities["validation_sha256"] != parent["validation_sha256"]:
         raise RuntimeError("M1 validation file differs from T7 freeze")
     for d in DISTANCES:
-        outcome = RESULTS_DIR / f"m1_equal_duration_d{d}.json"
+        outcome = M1_RESULTS_DIR / f"m1_equal_duration_d{d}.json"
         if sha256(outcome) != parent["outcome_sha256"][str(d)]:
             raise RuntimeError(f"parent M1 d={d} outcome file differs from T7 freeze")
     if sha256(Path(__file__).resolve()) != freeze["source_hashes"]["t7_driver"]:
@@ -245,7 +248,17 @@ def build_decoder_set(model: dict, arm: str, distance: int) -> dict:
     keeps = {}
     metadata = {}
     for name, dropped in decoder_specs.items():
-        decoders[name], keep, meta = make_matcher(P["background"], dropped)
+        if name == "full":
+            # Use the canonical M1 D0C object. Rebuilding even the uncut DEM
+            # from a flattened/reconstructed circuit can alter correlated
+            # matching tie breaks and fail the frozen exact-replay check.
+            decoders[name] = m.p.background_correlated(P)
+            keep = detector_keep_indices(P["background"].num_detectors, [])
+            meta = {"n_detectors_original": P["background"].num_detectors,
+                    "n_detectors_retained": int(len(keep)), "n_detectors_removed": 0,
+                    "n_observables": P["background"].num_observables}
+        else:
+            decoders[name], keep, meta = make_matcher(P["background"], dropped)
         keeps[name] = keep
         metadata[name] = meta
     del P
@@ -308,7 +321,7 @@ def sample_and_decode(model: dict, channels: tuple, shots: int, seed: int,
 
 
 def m1_expected_rows(distance: int, arm: str, basis: str) -> dict[int, dict]:
-    record = json.loads((RESULTS_DIR / f"m1_equal_duration_d{distance}.json").read_text(encoding="utf-8"))
+    record = json.loads((M1_RESULTS_DIR / f"m1_equal_duration_d{distance}.json").read_text(encoding="utf-8"))
     if record.get("status") != "completed_fixed_initial_sample":
         raise RuntimeError(f"M1 d={distance} parent outcome is incomplete")
     return {int(event["event_index"]): event["arms"][arm][basis] for event in record["event_records"]}
@@ -322,23 +335,30 @@ def seed_for(freeze: dict, distance: int, event_index: int, basis: str, arm: str
                              freeze["study_id"], distance, event_index, basis, arm, "quiet"))
 
 
-def task_paths(distance: int, arm: str, basis: str) -> tuple[Path, Path]:
-    stem = f"t7_d{distance}_{arm}_{basis}"
+def task_paths(distance: int, arm: str, basis: str, event_start: int, event_stop: int) -> tuple[Path, Path]:
+    stem = f"t7_d{distance}_{arm}_{basis}_e{event_start}-{event_stop}"
     return CHECKPOINT_DIR / f"{stem}_checkpoint.json", RESULTS_DIR / f"{stem}.json"
 
 
 def run_task(distance: int, arm: str, basis: str, freeze: dict,
-             m1_freeze: dict, selection: dict) -> dict:
+             m1_freeze: dict, selection: dict, event_start: int = 0,
+             event_stop: int | None = None) -> dict:
     d = int(distance)
     if d not in DISTANCES or arm not in ARMS or basis not in BASES:
         raise ValueError("invalid T7 task key")
     xs, labels = load_event_bank(d, freeze, selection)
-    checkpoint, out_path = task_paths(d, arm, basis)
+    n_total = len(xs)
+    start = int(event_start)
+    stop = n_total if event_stop is None else int(event_stop)
+    if not 0 <= start < stop <= n_total:
+        raise ValueError(f"invalid T7 event range [{start}, {stop}) for {n_total} events")
+    checkpoint, out_path = task_paths(d, arm, basis, start, stop)
     shots = int(freeze["sampling"]["shots_per_event_basis_arm_condition"])
     identity = {"study_id": freeze["study_id"], "freeze_sha256": sha256(FREEZE_PATH),
                 "m1_freeze_sha256": m.sha256(m.FREEZE_PATH),
                 "m1_selection_sha256": m.sha256(m.SELECTION_PATH),
                 "distance": d, "arm": arm, "basis": basis,
+                "event_start": start, "event_stop": stop,
                 "selected_bank_sha256": selection["per_distance"][str(d)]["selected_impact_bank_sha256"],
                 "shots_per_event_condition": shots}
     state = {"identity": identity, "rows_by_condition": {condition: [] for condition in CONDITIONS}}
@@ -365,11 +385,12 @@ def run_task(distance: int, arm: str, basis: str, freeze: dict,
 
     for condition in CONDITIONS:
         rows = state["rows_by_condition"].setdefault(condition, [])
-        if len(rows) > len(xs):
-            raise RuntimeError("T7 checkpoint has more event rows than the selected M1 bank")
-        if len(rows) == len(xs):
+        if len(rows) > stop - start:
+            raise RuntimeError("T7 checkpoint has more event rows than its frozen range")
+        if len(rows) == stop - start:
             continue
-        for i in range(len(rows), len(xs)):
+        for offset in range(len(rows), stop - start):
+            i = start + offset
             channels = event_condition_channels(
                 model, xs[i],
                 int(m.arm_schedule(d, arm)["pre"] - m1_freeze["noise_model"]["onset_rounds_before_zz"]),
@@ -390,15 +411,17 @@ def run_task(distance: int, arm: str, basis: str, freeze: dict,
                          "paired_any_vs_full": decoded["paired_any_vs_full"]})
             state["rows_by_condition"] = {key: state["rows_by_condition"][key] for key in CONDITIONS}
             atomic_json(checkpoint, state)
-            if (i + 1) % 8 == 0 or i + 1 == len(xs):
-                print(f"T7 d={d} {arm}/{basis} {condition}: {i + 1}/{len(xs)}", flush=True)
+            if (offset + 1) % 8 == 0 or offset + 1 == stop - start:
+                print(f"T7 d={d} {arm}/{basis} events {start}:{stop} {condition}: {offset + 1}/{stop - start}", flush=True)
     for condition in CONDITIONS:
         rows = state["rows_by_condition"][condition]
-        if len(rows) != len(xs) or any(r["event_index"] != i for i, r in enumerate(rows)):
+        if len(rows) != stop - start or any(
+                r["event_index"] != start + offset for offset, r in enumerate(rows)):
             raise RuntimeError(f"T7 task is incomplete or out of order: {condition}")
     output = {"study_id": freeze["study_id"], "status": "completed_fixed_paired_replay",
               "freeze_sha256": sha256(FREEZE_PATH), "distance": d, "arm": arm, "basis": basis,
-              "events": len(xs), "shots_per_event_basis_arm_condition": shots,
+              "event_start": start, "event_stop": stop, "events": stop - start,
+              "shots_per_event_basis_arm_condition": shots,
               "conditions": state["rows_by_condition"],
               "decoder_construction": decoder_bundle["metadata"],
               "decoder_selection": {key: {"detector_id_sha256": hashlib.sha256(
@@ -425,8 +448,92 @@ def load_task_result(path: Path, freeze: dict) -> dict:
     return result
 
 
-def task_result_path(distance: int, arm: str, basis: str) -> Path:
-    return RESULTS_DIR / f"t7_d{distance}_{arm}_{basis}.json"
+def task_result_pattern(distance: int, arm: str, basis: str) -> str:
+    return f"t7_d{distance}_{arm}_{basis}_e*.json"
+
+
+def load_merged_task_result(distance: int, arm: str, basis: str,
+                           freeze: dict, selection: dict) -> dict:
+    n = int(freeze["sampling"]["events_per_distance"])
+    shots = int(freeze["sampling"]["shots_per_event_basis_arm_condition"])
+    xs, labels = load_event_bank(distance, freeze, selection)
+    expected_m1 = m1_expected_rows(distance, arm, basis)
+    paths = sorted(RESULTS_DIR.glob(task_result_pattern(distance, arm, basis)))
+    if not paths:
+        raise RuntimeError(f"missing T7 task results: d={distance} {arm}/{basis}")
+    covered = np.zeros(n, dtype=bool)
+    merged = {condition: [] for condition in CONDITIONS}
+    source_hashes = None
+    reference_metadata = None
+    for path in paths:
+        result = load_task_result(path, freeze)
+        if (int(result.get("distance", -1)), result.get("arm"), result.get("basis")) != (distance, arm, basis):
+            raise RuntimeError(f"T7 task metadata mismatch in {path.name}")
+        start, stop = int(result.get("event_start", -1)), int(result.get("event_stop", -1))
+        if not 0 <= start < stop <= n or int(result.get("events", -1)) != stop - start:
+            raise RuntimeError(f"invalid T7 event range in {path.name}")
+        if covered[start:stop].any():
+            raise RuntimeError(f"overlapping T7 event ranges for d={distance} {arm}/{basis}")
+        metadata = {key: result.get(key) for key in
+                    ("decoder_construction", "decoder_selection", "source_hashes",
+                     "shots_per_event_basis_arm_condition")}
+        if reference_metadata is None:
+            reference_metadata = metadata
+        elif metadata != reference_metadata:
+            raise RuntimeError(f"T7 decoder or source metadata differ across shards for d={distance} {arm}/{basis}")
+        for condition in CONDITIONS:
+            rows = result["conditions"].get(condition, [])
+            if len(rows) != stop - start or any(
+                    int(row.get("event_index", -1)) != start + offset
+                    for offset, row in enumerate(rows)):
+                raise RuntimeError(f"incomplete or unordered {condition} rows in {path.name}")
+            for offset, row in enumerate(rows):
+                event_index = start + offset
+                if int(row.get("event_bank_seed", -1)) != int(labels[event_index]):
+                    raise RuntimeError(f"impact-bank label mismatch at d={distance}, event={event_index}")
+                if int(row.get("shots", -1)) != shots:
+                    raise RuntimeError(f"shot-count mismatch at d={distance}, event={event_index}")
+                expected_seed = seed_for(freeze, distance, event_index, basis, arm, condition)
+                if int(row.get("trajectory_seed", -1)) != expected_seed:
+                    raise RuntimeError(f"trajectory seed mismatch at d={distance}, event={event_index}, {condition}")
+                counts = row.get("decoder_counts", {})
+                expected_decoders = {"full", "zz_cut", "matched_control"} if arm == "B_hold_ZZ" else {"full"}
+                if set(counts) != expected_decoders:
+                    raise RuntimeError(f"decoder output set mismatch in {path.name}")
+                for decoder, histogram in counts.items():
+                    if len(histogram) != 4 or sum(map(int, histogram)) != shots:
+                        raise RuntimeError(f"decoder shot histogram mismatch in {path.name}")
+                if arm == "B_hold_ZZ":
+                    paired = row.get("paired_any_vs_full", {})
+                    if set(paired) != {"zz_cut", "matched_control"} or any(
+                            len(histogram) != 4 or sum(map(int, histogram)) != shots
+                            for histogram in paired.values()):
+                        raise RuntimeError(f"paired decoder counts mismatch in {path.name}")
+                if condition == "burst":
+                    parent = expected_m1[event_index]
+                    if int(row["trajectory_seed"]) != int(parent["trajectory_seed"]):
+                        raise RuntimeError(f"M1 trajectory seed mismatch at d={distance}, event={event_index}")
+                    if counts["full"] != parent["failure_bitmask_counts"]:
+                        raise RuntimeError(f"M1 full-decoder replay mismatch in published shard {path.name}")
+            merged[condition].extend(rows)
+        covered[start:stop] = True
+        if source_hashes is None:
+            source_hashes = result.get("source_hashes")
+        elif result.get("source_hashes") != source_hashes:
+            raise RuntimeError(f"T7 source hashes differ across shards for d={distance} {arm}/{basis}")
+    missing = np.flatnonzero(~covered)
+    if len(missing):
+        raise RuntimeError(f"T7 event ranges omit {len(missing)} events for d={distance} {arm}/{basis}")
+    for condition in CONDITIONS:
+        merged[condition].sort(key=lambda row: int(row["event_index"]))
+    return {"study_id": freeze["study_id"], "status": "completed_fixed_paired_replay",
+            "freeze_sha256": sha256(FREEZE_PATH), "distance": distance, "arm": arm, "basis": basis,
+            "events": n, "event_start": 0, "event_stop": n,
+            "shots_per_event_basis_arm_condition": shots,
+            "conditions": merged, "m1_burst_replay_exact_for_all_events": True,
+            "decoder_construction": reference_metadata["decoder_construction"],
+            "decoder_selection": reference_metadata["decoder_selection"],
+            "source_hashes": source_hashes}
 
 
 def percentile_interval(values: np.ndarray, confidence: float) -> list[float] | None:
@@ -553,7 +660,7 @@ def analyze_distance(distance: int, task_results: dict, freeze: dict) -> dict:
     }
 
 
-def analyze(artifact_dir: Path | None, freeze: dict) -> dict:
+def analyze(artifact_dir: Path | None, freeze: dict, selection: dict) -> dict:
     if artifact_dir is not None:
         # Action artifacts retain their individual artifact-name directory.
         for path in artifact_dir.rglob("t7_d*_*.json"):
@@ -567,12 +674,7 @@ def analyze(artifact_dir: Path | None, freeze: dict) -> dict:
     for d in DISTANCES:
         for arm in ARMS:
             for basis in BASES:
-                path = task_result_path(d, arm, basis)
-                if not path.is_file():
-                    raise RuntimeError(f"missing T7 task result: {path.name}")
-                result = load_task_result(path, freeze)
-                if (result["distance"], result["arm"], result["basis"]) != (d, arm, basis):
-                    raise RuntimeError(f"T7 task metadata mismatch in {path.name}")
+                result = load_merged_task_result(d, arm, basis, freeze, selection)
                 task_results[(d, arm, basis)] = result
     output = {"study_id": freeze["study_id"], "status": "complete", "freeze_sha256": sha256(FREEZE_PATH),
               "analysis_source_sha256": sha256(Path(__file__).resolve()),
@@ -595,6 +697,7 @@ def write_report(output: dict) -> None:
         "## Design", "",
         "T7 replays the selected M1 impact banks at d=9, 13, and 15 under the unchanged M1 background and radiation channels. It compares the full B hold decoder with a decoder that cannot observe the 50 late ZZ rounds on newly activated seam tracks, an equal-count target-interior Z-check deletion, and the full C separate-wait decoder. The same held physical trajectories are decoded by all three B decoders.", "",
         "The quiet cells use the same M1 background with all event-dependent channels set to zero. The burst cells retain the complete M1 relaxation, dephasing, reset, and state-conditioned report channels. The synthetic T6 report-error channel is not used.", "",
+        "This is amendment 1 after the initial Actions attempt failed its exact M1 replay check and one d=15 job timed out. The full-information decoder now reuses M1's canonical D0C matcher. The amendment changes implementation and job partitioning only; the first attempt's partial checkpoints are preserved separately and excluded.", "",
         "Each reduced decoder is rebuilt from the corresponding M1 background circuit after omitting only selected `DETECTOR` declarations. The physical circuit and channel trajectory are unchanged; sampled detector records are projected onto retained detector IDs. D0C receives no event identity or burst dose.", "",
         "The primary endpoint pools Z and X bases and counts any-output failures. Uncertainty uses 20,000 whole-event paired bootstrap replicates. Per-distance intervals are Bonferroni-adjusted for three distances. T6's Z-basis second-output endpoint is also reported. The result applies to this specified decoder and does not establish a decoder-independent lower bound.", "",
         "## Results", "",
@@ -617,7 +720,7 @@ def write_report(output: dict) -> None:
             ci = value["familywise_interval"]
             return "unresolved" if ci is None else f"[{100*ci[0]:.3g}, {100*ci[1]:.3g}] pp"
         lines.append(f"- d={item['distance']}: exact M1 full-decoder replay passed. ZZ-cut minus full is {100*c['B_ZZ_cut_minus_B_full']['estimate']:.3g} pp {pp_ci(c['B_ZZ_cut_minus_B_full'])}; specificity (ZZ cut minus matched control) is {100*c['specificity_B_ZZ_cut_minus_B_matched_control']['estimate']:.3g} pp {pp_ci(c['specificity_B_ZZ_cut_minus_B_matched_control'])}; matched-control minus full is {100*c['B_matched_control_minus_B_full']['estimate']:.3g} pp {pp_ci(c['B_matched_control_minus_B_full'])}.")
-    lines += ["", "Quiet-control results and the T6-matched Z-basis observable are in `results/t7_information_ablation_analysis.json`. Per-event counts and exact paired shot-discordance counts are in the twelve `t7_d*_*.json` task files.", "", "## Scope", "", "T7 tests whether the late seam detector information is used by the M1 D0C decoder under the frozen physical channel. It does not show that no other decoder could recover the same information, and it does not prove a decoder-independent separation for the full radiation model.", ""]
+    lines += ["", "Quiet-control results and the T6-matched Z-basis observable are in `results/t7_amendment1/t7_information_ablation_analysis.json`. Per-event counts and exact paired shot-discordance counts are in the range-shard files under `results/t7_amendment1/`.", "", "## Scope", "", "T7 tests whether the late seam detector information is used by the M1 D0C decoder under the frozen physical channel. It does not show that no other decoder could recover the same information, and it does not prove a decoder-independent separation for the full radiation model.", ""]
     (RESULTS_DIR / "T7_INFORMATION_ABLATION_REPORT.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -652,6 +755,44 @@ def preflight(distance: int, arm: str, basis: str, freeze: dict, m1_freeze: dict
     return result
 
 
+def replay_smoke(distance: int, arm: str, basis: str, event_index: int,
+                 freeze: dict, m1_freeze: dict, selection: dict) -> dict:
+    """Replay one already archived M1 event before any amended T7 sampling starts."""
+    d, i = int(distance), int(event_index)
+    xs, labels = load_event_bank(d, freeze, selection)
+    if not 0 <= i < len(xs):
+        raise ValueError(f"invalid M1 replay smoke event {i} at d={d}")
+    parent = m1_expected_rows(d, arm, basis)[i]
+    if int(labels[i]) != int(parent["event_bank_seed"]):
+        raise RuntimeError("replay smoke impact-bank label differs from the archived M1 row")
+    model = build_task_model(d, arm, basis)
+    bundle = build_decoder_set(model, arm, d)
+    onset = int(m.arm_schedule(d, arm)["pre"] - m1_freeze["noise_model"]["onset_rounds_before_zz"])
+    channels = event_condition_channels(
+        model, xs[i], onset,
+        int(m1_freeze["noise_model"]["relaxation_decay_rounds"]),
+        float(m1_freeze["noise_model"]["q_phi"]), "burst")
+    seed = seed_for(freeze, d, i, basis, arm, "burst")
+    decoders = {name: (matcher, bundle["keeps"][name])
+                for name, matcher in bundle["matchers"].items()}
+    observed = sample_and_decode(
+        model, channels, int(freeze["sampling"]["shots_per_event_basis_arm_condition"]),
+        seed, decoders)
+    if seed != int(parent["trajectory_seed"]) or observed["full"] != parent["failure_bitmask_counts"]:
+        raise RuntimeError(
+            f"M1 replay smoke mismatch at d={d}, event={i}, {arm}/{basis}: "
+            f"seed {seed} vs {parent['trajectory_seed']}, "
+            f"counts {observed['full']} vs {parent['failure_bitmask_counts']}"
+        )
+    result = {"status": "M1_EXACT_REPLAY_SMOKE_PASSED", "distance": d, "arm": arm,
+              "basis": basis, "event_index": i, "trajectory_seed": seed,
+              "failure_bitmask_counts": observed["full"], "shots": int(sum(observed["full"]))}
+    print(json.dumps(result, indent=2))
+    del model, bundle, channels, observed
+    gc.collect()
+    return result
+
+
 def collect_artifacts(artifact_dir: Path) -> int:
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -672,10 +813,13 @@ def collect_artifacts(artifact_dir: Path) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("preflight", "run", "analyze", "collect"), required=True)
+    parser.add_argument("--mode", choices=("preflight", "replay-smoke", "run", "analyze", "collect"), required=True)
     parser.add_argument("--distance", type=int, choices=DISTANCES)
     parser.add_argument("--arm", choices=ARMS)
     parser.add_argument("--basis", choices=BASES)
+    parser.add_argument("--event-index", type=int)
+    parser.add_argument("--event-start", type=int, default=0)
+    parser.add_argument("--event-stop", type=int)
     parser.add_argument("--artifact-dir", type=Path)
     args = parser.parse_args()
     freeze, m1_freeze, selection = load_contract()
@@ -685,14 +829,19 @@ def main() -> None:
         collect_artifacts(args.artifact_dir)
         return
     if args.mode == "analyze":
-        analyze(args.artifact_dir, freeze)
+        analyze(args.artifact_dir, freeze, selection)
         return
     if args.distance is None or args.arm is None or args.basis is None:
-        raise SystemExit("preflight/run require --distance, --arm, and --basis")
+        raise SystemExit("preflight/replay-smoke/run require --distance, --arm, and --basis")
     if args.mode == "preflight":
         preflight(args.distance, args.arm, args.basis, freeze, m1_freeze, selection)
+    elif args.mode == "replay-smoke":
+        if args.event_index is None:
+            raise SystemExit("replay-smoke requires --event-index")
+        replay_smoke(args.distance, args.arm, args.basis, args.event_index, freeze, m1_freeze, selection)
     elif args.mode == "run":
-        run_task(args.distance, args.arm, args.basis, freeze, m1_freeze, selection)
+        run_task(args.distance, args.arm, args.basis, freeze, m1_freeze, selection,
+                 args.event_start, args.event_stop)
 
 
 if __name__ == "__main__":
