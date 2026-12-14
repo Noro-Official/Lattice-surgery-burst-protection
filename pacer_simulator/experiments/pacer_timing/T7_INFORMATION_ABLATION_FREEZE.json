@@ -1,0 +1,378 @@
+{
+  "study_id": "PACER-T7-M1-TEMPORAL-INFORMATION-ABLATION-01",
+  "status": "frozen_before_T7_outcome_sampling",
+  "frozen_date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "study_type": "post-M1, post-T6 mechanism follow-up; not a prospective test of the original M1 hypothesis",
+  "purpose": "Transfer the T6 temporal-information ablation to the original M1 physical radiation event banks and determine whether the late ZZ seam detector information used by the M1 D0C decoder explains most of the M1 hold-versus-separate-wait gap.",
+  "parent_M1": {
+    "study_id": "PACER-M1-EQUAL-DURATION-01",
+    "freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+    "validation_sha256": "c4f2d3183b808ac15901051ef2df1949f3a41876643d55d41198b845c24c8cea",
+    "selection_sha256": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+    "outcome_sha256": {
+      "9": "a175ebeda665efbfd25516aaf5f2846fecbaa0724124b60fcb5423cd655f5b32",
+      "13": "519cef17daebf22a421c6f054d7eb5b07ffab08a482c5c796877031cc4a8cf6c",
+      "15": "6c36bd7f12fd016f58898a9c0f15eb045b45be96a32c67df5c297e8737d27d8f"
+    },
+    "decoder": "D0C background-correlated matching rebuilt from the arm's background circuit; it receives no impact identity or burst dose",
+    "burst_seed_rule": "Reuse each exact M1 seed derived from base 2026121221, M1 study ID, distance, event index, basis, and arm. Require all full-information burst histograms to reproduce the published M1 event records exactly before accepting the T7 task.",
+    "M1_noise_model_sha256": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
+  },
+  "source_hashes": {
+    "t7_driver": "e201d61b763780681e04dc5bceaa37f0550c4c6e7946f5da90538682bf94945d",
+    "t7_workflow": "74b55a1c89c6abc189456bcadb85cdb5eb56dc45cc59bb160fdf6cc700e452ca",
+    "m1_driver": "35b61baf346df8e0d64b52d8e5c6ac6c266e24e1134569a0be60c826d46be877",
+    "m1_source_hashes": {
+      "r2_driver": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee",
+      "s20_grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+      "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+      "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+      "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+      "waveguide_cnot_surgery": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+      "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+      "waveguide_lattice_surgery": "ef91d5f1529c67c08e0cd5bdd5b2d52250fe6cd96b23e30e91990a656a8b81ab",
+      "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+      "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+      "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+      "waveguide_qec": "a044e971b1c8ccf28c377c1c2adb7e2a79ee312b7304dfccd962657484671075",
+      "waveguide_noise_model": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
+    },
+    "m1_parent_result_files": {
+      "selection": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+      "validation": "c4f2d3183b808ac15901051ef2df1949f3a41876643d55d41198b845c24c8cea",
+      "d9": "a175ebeda665efbfd25516aaf5f2846fecbaa0724124b60fcb5423cd655f5b32",
+      "d13": "519cef17daebf22a421c6f054d7eb5b07ffab08a482c5c796877031cc4a8cf6c",
+      "d15": "6c36bd7f12fd016f58898a9c0f15eb045b45be96a32c67df5c297e8737d27d8f"
+    }
+  },
+  "inputs": {
+    "9": {
+      "archive": "t7_inputs/t7_m1_selected_impacts_d9.npz",
+      "archive_sha256": "bb6b24e26b01eec7403afab5d5b03c79b802f446b0477e0eb45f955c6f6d0a0e",
+      "selected_impact_bank_sha256": "055a9f3c68230d4f9118a1854eace9aaaf7d78d67961759d6498c1f687952dc1",
+      "shape": [
+        256,
+        521
+      ]
+    },
+    "13": {
+      "archive": "t7_inputs/t7_m1_selected_impacts_d13.npz",
+      "archive_sha256": "de68eb05be6393e692c5d3aeda5da180efcf92353f22561c219b21fe5e99bacc",
+      "selected_impact_bank_sha256": "1e48079b84359f834e1761f0778c933d599c34765d1e2a51dcc64e0046e64232",
+      "shape": [
+        256,
+        1065
+      ]
+    },
+    "15": {
+      "archive": "t7_inputs/t7_m1_selected_impacts_d15.npz",
+      "archive_sha256": "a23112c6ae2d7ab5fcb30b6ef8f65324e3a477fa70a5786255ee3d264a39cb55",
+      "selected_impact_bank_sha256": "5b407412f823523dc02533c7dc5dda91e569a07b086092624f38c32fe5ea2a10",
+      "shape": [
+        256,
+        1409
+      ]
+    }
+  },
+  "design": {
+    "distances": [
+      9,
+      13,
+      15
+    ],
+    "arms": {
+      "B_hold_ZZ_full": "Original M1 B_hold_ZZ physical circuit and complete detector record.",
+      "B_hold_ZZ_late_seam_cut": "Same B physical shot; D0C is rebuilt after omitting detector declarations for each newly activated ZZ seam check during the final 50 merge rounds.",
+      "B_hold_ZZ_matched_control_cut": "Same B physical shot; D0C is rebuilt after omitting an equal number of unrelated target-interior Z-check detector declarations during the same rounds.",
+      "C_separate_wait_full": "Original M1 C_separate_wait physical circuit and complete detector record."
+    },
+    "conditions": {
+      "burst": "Full M1 event-dependent relaxation, dephasing, reset, and state-conditioned report channels; unchanged M1 background p=0.001.",
+      "quiet": "Same M1 background circuit and event bank, with every event-dependent channel component zeroed. Quiet seeds are separate from the original M1 seeds."
+    },
+    "bases": [
+      "Z",
+      "X"
+    ],
+    "primary_endpoint": "Any-output logical failure, pooled equally across both M1 bases, by distance and burst condition.",
+    "T6_matched_secondary_endpoint": "Observable 1 failure in Z basis, corresponding to the T6 report's second Z logical observable.",
+    "physical_trajectory_reuse": "Each B physical trajectory is decoded three times (full, late-seam-cut, and matched-control-cut). The circuit, all noise instructions, observables, channel trajectories, and shot seeds are identical across those three decoder views.",
+    "detector_information_ablation": "Create each decoder model by copying the flattened M1 background circuit and omitting only selected DETECTOR instructions. Keep all physical/noise operations, retained DETECTOR instructions, and OBSERVABLE_INCLUDE instructions. Build the detector error model with decompose_errors=true and approximate_disjoint_errors=true, then construct PyMatching with enable_correlations=true. Decode the original sampled detector matrix projected onto surviving original detector IDs in their original order.",
+    "late_rounds": {
+      "9": {
+        "global_rounds_inclusive": [
+          19,
+          68
+        ],
+        "track_count": 10,
+        "detectors_removed_per_cut": 500
+      },
+      "13": {
+        "global_rounds_inclusive": [
+          27,
+          76
+        ],
+        "track_count": 14,
+        "detectors_removed_per_cut": 700
+      },
+      "15": {
+        "global_rounds_inclusive": [
+          31,
+          80
+        ],
+        "track_count": 16,
+        "detectors_removed_per_cut": 800
+      }
+    },
+    "matched_target_Z_detector_coordinates": {
+      "9": [
+        [
+          28,
+          8
+        ],
+        [
+          30,
+          10
+        ],
+        [
+          26,
+          6
+        ],
+        [
+          30,
+          6
+        ],
+        [
+          32,
+          8
+        ],
+        [
+          26,
+          10
+        ],
+        [
+          28,
+          12
+        ],
+        [
+          32,
+          12
+        ],
+        [
+          24,
+          4
+        ],
+        [
+          28,
+          4
+        ]
+      ],
+      "13": [
+        [
+          40,
+          12
+        ],
+        [
+          42,
+          14
+        ],
+        [
+          38,
+          10
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          44,
+          12
+        ],
+        [
+          38,
+          14
+        ],
+        [
+          40,
+          16
+        ],
+        [
+          44,
+          16
+        ],
+        [
+          36,
+          8
+        ],
+        [
+          40,
+          8
+        ],
+        [
+          44,
+          8
+        ],
+        [
+          46,
+          10
+        ],
+        [
+          36,
+          12
+        ],
+        [
+          46,
+          14
+        ]
+      ],
+      "15": [
+        [
+          46,
+          14
+        ],
+        [
+          48,
+          16
+        ],
+        [
+          44,
+          12
+        ],
+        [
+          48,
+          12
+        ],
+        [
+          50,
+          14
+        ],
+        [
+          44,
+          16
+        ],
+        [
+          46,
+          18
+        ],
+        [
+          50,
+          18
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          46,
+          10
+        ],
+        [
+          50,
+          10
+        ],
+        [
+          52,
+          12
+        ],
+        [
+          42,
+          14
+        ],
+        [
+          52,
+          16
+        ],
+        [
+          42,
+          18
+        ],
+        [
+          44,
+          20
+        ]
+      ]
+    },
+    "matched_control_selection_rule": "At each distance select exactly d+1 target-region Z ancilla checks from the weight-four interior stabilizers. The coordinate list in this freeze is ordered deepest-first with deterministic coordinate tie-breaking and is not outcome-adaptive."
+  },
+  "sampling": {
+    "events_per_distance": 256,
+    "shots_per_event_basis_arm_condition": 10000,
+    "conditions": [
+      "burst",
+      "quiet"
+    ],
+    "bases": [
+      "Z",
+      "X"
+    ],
+    "physical_arms": [
+      "B_hold_ZZ",
+      "C_separate_wait"
+    ],
+    "trajectory_seed_base": 2026121221,
+    "quiet_seed_base": 2026121411,
+    "smoke_seed_base": 2026121412,
+    "sampler_chunk_size": 1024,
+    "total_main_physical_trajectories": 61440000,
+    "resumption": "Atomic task checkpoints save each completed event-condition. Interrupted event work is replayed from the original deterministic seed. No outcome-dependent sample extension is permitted."
+  },
+  "analysis": {
+    "primary_contrasts": [
+      "B late-seam-cut minus B full burst failure risk",
+      "B matched-control-cut minus B full burst failure risk",
+      "B late-seam-cut minus B matched-control-cut burst failure risk",
+      "(B late-seam-cut minus B full) / (C full minus B full), the fraction of the original M1 burst gap erased by deleting late seam information"
+    ],
+    "whole_event_bootstrap_replicates": 20000,
+    "bootstrap_seed_base": 2026121420,
+    "resampling_unit": "whole selected impact, preserving paired B decoders, C, and both bases",
+    "familywise_confidence": 0.95,
+    "per_distance_primary_confidence": 0.9833333333333333,
+    "multiplicity": "Bonferroni across the three primary distances, d=9,13,15.",
+    "support_rule_per_distance": "T7_PHYSICAL_INFORMATION_TRANSFER_SUPPORTED only if the primary B-versus-C burst gap interval is wholly above zero, the familywise interval for (B late-seam-cut minus B matched-control-cut) is wholly above zero, and the familywise interval for the fraction of the B/C gap erased by the late-seam cut is wholly above 0.5. Otherwise report UNRESOLVED_UNDER_FROZEN_RULE.",
+    "secondary": "Quiet condition contrasts and the T6-matched Z-basis observable-1 endpoint are descriptive with 95% whole-event bootstrap intervals.",
+    "sparse_or_invalid_bootstrap": "Do not add pseudocounts. Replicates with a nonpositive C-full minus B-full gap are invalid for the gap-erasure fraction; report valid and requested counts. If the fraction interval is unavailable, the criterion is unresolved.",
+    "m1_replay_validation": "For every burst event, basis, and physical arm, full D0C failure-bitmask counts and trajectory seed must exactly match the archived M1 outcome record. A task that fails this equality is not accepted."
+  },
+  "execution": {
+    "workflow": ".github/workflows/pacer-t7-information-ablation.yml",
+    "runner": "windows-latest GitHub-hosted standard runner; Python 3.13.12 and requirements-pacer-postv2.txt",
+    "parallel_jobs": 12,
+    "max_parallel": 12,
+    "task_matrix": "distance x physical arm (B/C) x basis (Z/X)",
+    "job_timeout_minutes": 360,
+    "workflow_hash_committed_before_outcomes": true
+  },
+  "limits": [
+    "This is a decoder-information ablation for the specified M1 D0C correlated matching decoder, not a decoder-independent bound.",
+    "The physical impact banks and primary M1 outcomes were already observed before the T7 follow-up was designed; T7 is a frozen follow-up, not a prospective confirmation of the original M1 hypothesis.",
+    "The matched control equalizes deleted detector count, basis, and time window, but not detector graph connectivity or spatial exposure.",
+    "The result applies to one CNOT construction, three finite distances, the frozen M1 physical channel, and the selected impact banks."
+  ],
+  "preflight": {
+    "status": "passed_before_T7_main_outcome_sampling",
+    "detector_map": "d9, d13, d15 late seam and matched-control sets each contain exactly (d+1)*50 detector IDs in the frozen late round window.",
+    "reduced_dem": "The full, seam-cut, and matched-control d9 Z-basis B decoders all build; d13 and d15 Z-basis B circuits build all three correlated matchers with the expected retained detector counts.",
+    "sampler_smoke": "Sixteen separate-seed d9 B/Z smoke shots passed through the full, seam-cut, and matched-control decoders. These smoke shots are not part of T7 outcomes.",
+    "main_outcomes_started": false
+  },
+  "frozen_readout_tables": [
+    {
+      "filename": "pacer_readout_table_3ae737674a3b2ea6_43_1_1e+07.npz",
+      "sha256": "5788c6f40ea87467bb3f54e0f7bc1c9e68d95c5f689d3d9847a089e604fdaf8d",
+      "paths": [
+        "experiments/pacer_p1/cache/pacer_readout_table_3ae737674a3b2ea6_43_1_1e+07.npz",
+        "experiments/pacer_timing/cache/finite_distance_crossover/pacer_readout_table_3ae737674a3b2ea6_43_1_1e+07.npz"
+      ]
+    },
+    {
+      "filename": "pacer_readout_table_3ae737674a3b2ea6_55_1_1e+09.npz",
+      "sha256": "5d3294bb370a25c818a59b59533a03cb9288e21f07916bc976fddb0231854d29",
+      "paths": [
+        "experiments/pacer_p1/cache/pacer_readout_table_3ae737674a3b2ea6_55_1_1e+09.npz",
+        "experiments/pacer_timing/cache/finite_distance_crossover/pacer_readout_table_3ae737674a3b2ea6_55_1_1e+09.npz"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+name: PACER T7 M1 temporal-information ablation
+
+on:
+  push:
+    branches:
+      - codex/pacer-t7-m1-ablation-20261214
+    paths:
+      - pacer_simulator/experiments/pacer_timing/T7_PUBLIC_ACTIONS_START.txt
+
+concurrency:
+  group: pacer-t7-information-ablation-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+
+jobs:
+  outcomes:
+    name: T7 d${{ matrix.distance }} ${{ matrix.arm }} ${{ matrix.basis }}
+    runs-on: windows-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        distance: [9, 13, 15]
+        arm: [B_hold_ZZ, C_separate_wait]
+        basis: [Z, X]
+    steps:
+      - name: Check out frozen T7 source and M1 parent results
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Set up pinned Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.13.12
+          cache: pip
+          cache-dependency-path: requirements-pacer-postv2.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements-pacer-postv2.txt
+      - name: Run the frozen task with decoder preflight and exact M1 replay checks
+        shell: pwsh
+        timeout-minutes: 345
+        run: >-
+          python -u pacer_simulator/experiments/pacer_timing/t7_information_ablation.py
+          --mode run --distance ${{ matrix.distance }} --arm ${{ matrix.arm }} --basis ${{ matrix.basis }}
+      - name: Upload result and resumable checkpoint, including partial work
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacer-t7-d${{ matrix.distance }}-${{ matrix.arm }}-${{ matrix.basis }}
+          path: |
+            pacer_simulator/experiments/pacer_timing/cache/t7_information_ablation/checkpoints/t7_d${{ matrix.distance }}_${{ matrix.arm }}_${{ matrix.basis }}_checkpoint.json
+            pacer_simulator/experiments/pacer_timing/results/t7_d${{ matrix.distance }}_${{ matrix.arm }}_${{ matrix.basis }}.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  collect:
+    name: Collect checkpoints and publish completed T7 analysis
+    needs: outcomes
+    if: always()
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Check out the campaign branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Set up pinned Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.13.12
+          cache: pip
+          cache-dependency-path: requirements-pacer-postv2.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements-pacer-postv2.txt
+      - name: Prepare artifact directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path t7-artifacts | Out-Null
+      - name: Download completed and partial task artifacts
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pacer-t7-d*
+          merge-multiple: false
+          path: t7-artifacts
+        continue-on-error: true
+      - name: Preserve task outputs and resumable checkpoints
+        if: always()
+        run: >-
+          python -u pacer_simulator/experiments/pacer_timing/t7_information_ablation.py
+          --mode collect --artifact-dir t7-artifacts
+      - name: Analyze all twelve tasks after every task succeeds
+        if: needs.outcomes.result == 'success'
+        run: >-
+          python -u pacer_simulator/experiments/pacer_timing/t7_information_ablation.py
+          --mode analyze --artifact-dir t7-artifacts
+      - name: Commit task results, report, and resumable checkpoints
+        if: always()
+        shell: pwsh
+        run: |
+          $timing = 'pacer_simulator/experiments/pacer_timing'
+          $checkpointDir = Join-Path $timing 'cache/t7_information_ablation/checkpoints'
+          if (Test-Path -LiteralPath $checkpointDir) {
+            git add -f -- $checkpointDir
+            if ($LASTEXITCODE -ne 0) { throw 'git add checkpoints failed' }
+          }
+          $resultDir = Join-Path $timing 'results'
+          if (Test-Path -LiteralPath $resultDir) {
+            Get-ChildItem -LiteralPath $resultDir -File | Where-Object {
+              $_.Name -like 't7_d*.json' -or $_.Name -in @('t7_information_ablation_analysis.json','T7_INFORMATION_ABLATION_REPORT.md')
+            } | ForEach-Object {
+              $relative = [System.IO.Path]::GetRelativePath($env:GITHUB_WORKSPACE, $_.FullName).Replace('\', '/')
+              git add -f -- $relative
+              if ($LASTEXITCODE -ne 0) { throw "git add failed for $($_.Name)" }
+            }
+          }
+          $changed = git diff --cached --name-only
+          if ($LASTEXITCODE -ne 0) { throw 'git diff failed' }
+          if ($changed) {
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish T7 M1 information ablation outputs'
+            if ($LASTEXITCODE -ne 0) { throw 'git commit failed' }
+            git push origin "HEAD:$env:GITHUB_REF_NAME"
+            if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
+          } else {
+            Write-Output 'No T7 task outputs or checkpoints were available to publish.'
+          }
