@@ -167,3 +167,16 @@ These hashes freeze amendment 1 after the failed initial Actions attempt and bef
 ```
 
 Update 2026-12-15 (Asia/Shanghai): amendment 1 frozen before relaunch outcomes; commit time is authoritative. Exact d=9 B_hold_ZZ/Z event 4 replay is a hard preflight gate; if seed or M1 histogram differs, the workflow stops before launching outcome shards.
+
+## T7 amendment 2: same-run replay gate and runtime provenance
+
+Update 2026-12-15 (Asia/Shanghai): amendment 2 was hash-frozen before any T7 outcome shard. The amendment 1 replay gate failed twice before outcome sampling: the selected d=9 B_hold_ZZ/Z event 4 produced `[9999, 0, 1, 0]`, while the historical M1 archive records `[10000, 0, 0, 0]`. The archived M1 result does not include a Stim build or CPU/SIMD fingerprint, and reproducing the result with matching package versions and the canonical M1 sampling/decoder path was not sufficient to establish bitwise portability. Therefore the historical histogram is retained as context, not used as a launch or acceptance gate.
+
+The amendment 2 launch gate repeats the selected event twice within the same runtime using the same frozen seed, full decoder and 10,000 shots; the two histograms must match. Every T7 comparison uses the same generated physical shots for the full and ablated decoders. Runtime fingerprints are recorded per event row. Event banks, seed formulas, sample sizes, circuits, endpoints, bootstrap and decision thresholds remain unchanged. Amendment 1 produced no outcome shards; its partial initial-run checkpoints and failed replay attempt remain excluded. Amendment 2 uses isolated cache/results paths.
+
+```text
+D2E68D4CCBAAC86C69D86243C0A5788D7EC186C2DF000849A97FA71693691355  pacer_simulator/experiments/pacer_timing/T7_INFORMATION_ABLATION_FREEZE.json
+998BCB77282A92A3C6CC686D70C53EF5B43790A01B67E6262417D7289439F78C  pacer_simulator/experiments/pacer_timing/t7_information_ablation.py
+CD133F46C93AE7236F128BF13182F3F55A30C2D4A46D4124613A7A3F409B2099  .github/workflows/pacer-t7-information-ablation.yml
+E7A9B7570D38E6731677D0C3DAD00275874D19F70FDE9B618C8B8DCD82F5BEFC  pacer_simulator/experiments/pacer_timing/T7_AMENDMENT_1.md
+```
