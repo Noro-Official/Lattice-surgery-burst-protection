@@ -134,3 +134,23 @@ a4838474a0bb771c3ee89ed7887880416c87f83228e870bd6d87135437ece6d2  .github/workfl
 ```
 
 Update 2026-12-13 (Shanghai; this commit time is authoritative): amendment 2 is registered before retrying outcomes. Actions run 49101593858 passed the no-outcome preflight, but all event shards stopped during channel setup before `run_trajectories` because one lookup treated the CnotLayout dataclass as a dictionary. No logical trajectories or outcome rows were sampled, and no shard checkpoint artifacts were produced. The correction uses the existing `data_ids` attribute. Scientific design, event data, seeds, shot counts, and decision rules are unchanged; W4 remains excluded.
+
+### PACER-T7 M1 temporal-information ablation (post-M1 mechanism follow-up)
+
+```text
+e8cafc4b10ab408297bfdcc29d6c5bb7835ef334b62590297a528c099ecf253a  pacer_simulator/experiments/pacer_timing/T7_INFORMATION_ABLATION_FREEZE.json
+e201d61b763780681e04dc5bceaa37f0550c4c6e7946f5da90538682bf94945d  pacer_simulator/experiments/pacer_timing/t7_information_ablation.py
+74b55a1c89c6abc189456bcadb85cdb5eb56dc45cc59bb160fdf6cc700e452ca  .github/workflows/pacer-t7-information-ablation.yml
+f52d5a70bfcaeb7eef11042d00e5adaa5abe276e7498b64e91980ec3ba2152bc  pacer_simulator/experiments/pacer_timing/T7_PRELAUNCH_AUDIT.md
+bb6b24e26b01eec7403afab5d5b03c79b802f446b0477e0eb45f955c6f6d0a0e  pacer_simulator/experiments/pacer_timing/t7_inputs/t7_m1_selected_impacts_d9.npz
+de68eb05be6393e692c5d3aeda5da180efcf92353f22561c219b21fe5e99bacc  pacer_simulator/experiments/pacer_timing/t7_inputs/t7_m1_selected_impacts_d13.npz
+a23112c6ae2d7ab5fcb30b6ef8f65324e3a477fa70a5786255ee3d264a39cb55  pacer_simulator/experiments/pacer_timing/t7_inputs/t7_m1_selected_impacts_d15.npz
+5788c6f40ea87467bb3f54e0f7bc1c9e68d95c5f689d3d9847a089e604fdaf8d  pacer_simulator/experiments/pacer_p1/cache/pacer_readout_table_3ae737674a3b2ea6_43_1_1e+07.npz
+5d3294bb370a25c818a59b59533a03cb9288e21f07916bc976fddb0231854d29  pacer_simulator/experiments/pacer_p1/cache/pacer_readout_table_3ae737674a3b2ea6_55_1_1e+09.npz
+5788c6f40ea87467bb3f54e0f7bc1c9e68d95c5f689d3d9847a089e604fdaf8d  pacer_simulator/experiments/pacer_timing/cache/finite_distance_crossover/pacer_readout_table_3ae737674a3b2ea6_43_1_1e+07.npz
+5d3294bb370a25c818a59b59533a03cb9288e21f07916bc976fddb0231854d29  pacer_simulator/experiments/pacer_timing/cache/finite_distance_crossover/pacer_readout_table_3ae737674a3b2ea6_55_1_1e+09.npz
+```
+
+The T7 freeze was prepared after the M1 outcomes were known and before any T7 main outcome sampling. It is a mechanism follow-up, not a prospective M1 confirmation. Preflight mapped the 500/700/800 late seam detector sets, built the full and two reduced correlated decoders at d=9, 13, and 15, and passed a 16-shot separate-seed d=9 smoke. No T7 main outcomes have been sampled.
+
+Update 2026-12-14 20:35 (Shanghai; recorded before any T7 main outcome sampling; the Git commit time is authoritative).
