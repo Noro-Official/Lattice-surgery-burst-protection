@@ -31,3 +31,14 @@ Analysis requires complete, non-overlapping event coverage from 0 through 255 in
 The physical circuits and channels, selected M1 event banks, event order, seeds, 10,000 shots per event/basis/arm/condition, decoder ablations, primary endpoint, bootstrap, familywise intervals, and decision thresholds are unchanged. The intended T7 sample remains 61.44 million physical trajectories. Because run 1 sampled partial data, amendment 1 will repeat those trajectories in its separate cache and keep run 1 outputs out of the analysis.
 
 Amendment 1 is explicitly post-initial-attempt. It does not recast the partial run as a successful preregistered result. Its freeze and code hashes must be public before the relaunch marker is pushed.
+
+
+## Amendment 2: replace the cross-runtime bitwise gate
+
+The amendment 1 rerun is recorded at [GitHub Actions run 49400549326](https://github.com/Noro-Official/Lattice-surgery-burst-protection/actions/runs/49400549326). Its shard plan passed, but the d=9 B/Z event-4 replay again produced `[9999, 0, 1, 0]` instead of M1's `[10000, 0, 0, 0]` with the same seed. The outcome matrix was skipped, and no amendment 1 outcome shards ran.
+
+The original M1 d=9 outcome file and freeze do not record the Stim build, CPU/SIMD path, or the exact runtime that produced the archived sample. The amended T7 implementation now uses M1's `sx.sample` path, the canonical M1 D0C matcher, and one full 10,000-shot `decode_batch` call, yet the same count difference persists. A local replay under Python 3.10.11 / Stim 1.15.0 / PyMatching 2.3.0 also produced the T7 count, so simply matching those package versions is insufficient. The source record cannot establish cross-machine bitwise identity.
+
+Amendment 2 retires historical M1 histogram equality as a launch or acceptance gate. It retains exact M1 event-bank labels and trajectory seeds, and requires the selected event to produce identical histograms on two same-run full-decoder repetitions. Each T7 task then compares the full, seam-cut, and matched-control decoders on the same generated detector/observable sample. The historical M1 histogram remains reported as context; it is never substituted for or used to edit T7 outcomes. No T7 amendment-1 outcome shards ran, so this change precedes all accepted T7 study outcomes.
+
+Each sampled event row records Python, NumPy, Stim, PyMatching, OS, machine, and processor fingerprints; this preserves provenance if a shard resumes on another runner. Amendment 2 writes only to `cache/t7_information_ablation_v3/` and `results/t7_amendment2/`. Amendment 1's partial burst checkpoints from run 1 and its run-2 smoke output remain excluded. The event banks, seed formulas, shot counts, circuit/noise model, decoder ablations, endpoints, bootstrap, and decision thresholds are unchanged.

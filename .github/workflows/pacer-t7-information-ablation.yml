@@ -46,7 +46,7 @@ jobs:
           PY
 
   replay-smoke:
-    name: Verify the amended full-decoder replay before outcomes
+    name: Verify same-run seeded repeatability before outcomes
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -62,7 +62,7 @@ jobs:
           cache-dependency-path: requirements-pacer-postv2.txt
       - name: Install pinned dependencies
         run: python -m pip install -r requirements-pacer-postv2.txt
-      - name: Replay the d9 B/Z event that exposed the first-run mismatch
+      - name: Repeat the d9 B/Z event with the same seed twice
         run: >-
           python -u pacer_simulator/experiments/pacer_timing/t7_information_ablation.py
           --mode replay-smoke --distance 9 --arm B_hold_ZZ --basis Z --event-index 4
@@ -91,7 +91,7 @@ jobs:
           cache-dependency-path: requirements-pacer-postv2.txt
       - name: Install pinned dependencies
         run: python -m pip install -r requirements-pacer-postv2.txt
-      - name: Run the frozen task range with decoder smoke and exact M1 replay checks
+      - name: Run the frozen task range with decoder smoke and M1 seed checks
         shell: pwsh
         timeout-minutes: 345
         run: >-
@@ -104,8 +104,8 @@ jobs:
         with:
           name: pacer-t7-d${{ matrix.distance }}-${{ matrix.arm }}-${{ matrix.basis }}-e${{ matrix.start }}-${{ matrix.stop }}
           path: |
-            pacer_simulator/experiments/pacer_timing/cache/t7_information_ablation_v2/checkpoints/t7_d${{ matrix.distance }}_${{ matrix.arm }}_${{ matrix.basis }}_e${{ matrix.start }}-${{ matrix.stop }}_checkpoint.json
-            pacer_simulator/experiments/pacer_timing/results/t7_amendment1/t7_d${{ matrix.distance }}_${{ matrix.arm }}_${{ matrix.basis }}_e${{ matrix.start }}-${{ matrix.stop }}.json
+            pacer_simulator/experiments/pacer_timing/cache/t7_information_ablation_v3/checkpoints/t7_d${{ matrix.distance }}_${{ matrix.arm }}_${{ matrix.basis }}_e${{ matrix.start }}-${{ matrix.stop }}_checkpoint.json
+            pacer_simulator/experiments/pacer_timing/results/t7_amendment2/t7_d${{ matrix.distance }}_${{ matrix.arm }}_${{ matrix.basis }}_e${{ matrix.start }}-${{ matrix.stop }}.json
           if-no-files-found: warn
           retention-days: 7
 
@@ -158,12 +158,12 @@ jobs:
         shell: pwsh
         run: |
           $timing = 'pacer_simulator/experiments/pacer_timing'
-          $checkpointDir = Join-Path $timing 'cache/t7_information_ablation_v2/checkpoints'
+          $checkpointDir = Join-Path $timing 'cache/t7_information_ablation_v3/checkpoints'
           if (Test-Path -LiteralPath $checkpointDir) {
             git add -f -- $checkpointDir
             if ($LASTEXITCODE -ne 0) { throw 'git add checkpoints failed' }
           }
-          $resultDir = Join-Path $timing 'results/t7_amendment1'
+          $resultDir = Join-Path $timing 'results/t7_amendment2'
           if (Test-Path -LiteralPath $resultDir) {
             Get-ChildItem -LiteralPath $resultDir -File | Where-Object {
               $_.Name -like 't7_d*.json' -or $_.Name -in @('t7_information_ablation_analysis.json','T7_INFORMATION_ABLATION_REPORT.md')
