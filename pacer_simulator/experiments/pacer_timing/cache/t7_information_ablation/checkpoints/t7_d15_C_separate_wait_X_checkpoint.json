@@ -1,0 +1,1338 @@
+{
+  "identity": {
+    "study_id": "PACER-T7-M1-TEMPORAL-INFORMATION-ABLATION-01",
+    "freeze_sha256": "e8cafc4b10ab408297bfdcc29d6c5bb7835ef334b62590297a528c099ecf253a",
+    "m1_freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+    "m1_selection_sha256": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+    "distance": 15,
+    "arm": "C_separate_wait",
+    "basis": "X",
+    "selected_bank_sha256": "5b407412f823523dc02533c7dc5dda91e569a07b086092624f38c32fe5ea2a10",
+    "shots_per_event_condition": 10000
+  },
+  "rows_by_condition": {
+    "burst": [
+      {
+        "event_index": 0,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 122249903,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 1,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 173396746,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 2,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 327975689,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 3,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 657370965,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 4,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 856566471,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 5,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 499303098,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 6,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 686148287,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 7,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 84972940,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 8,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 855181884,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 9,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 892815597,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 10,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 695939406,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 11,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 747268618,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 12,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 708537983,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 13,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 996036814,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 14,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 138471468,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 15,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 335730838,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 16,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 817850593,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 17,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 28897386,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 18,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 215339230,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9997,
+            3,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 19,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 201882606,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 20,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 270485475,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 21,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 52862231,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 22,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 776246466,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 23,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 294010121,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 24,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 382446319,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 25,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 678172751,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 26,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 594643596,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 27,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 7318678,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 28,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 355899117,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 29,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 857405154,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 30,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 82957056,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 31,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 906124006,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 32,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 393612141,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 33,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 357413719,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 34,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 613888070,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 35,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 616274349,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 36,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 715261524,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 37,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 779333333,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 38,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 291531702,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 39,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 406890242,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 40,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 610914763,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 41,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 495839138,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 42,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 672192408,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 43,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 669781707,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 44,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 861460182,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 45,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 102956064,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 46,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 505287189,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 47,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 887861253,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 48,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 23677493,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 49,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 940446963,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 50,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 395062730,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 51,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 850625952,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 52,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 837701798,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 53,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 172871478,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 54,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 509954203,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 55,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 601881314,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 56,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 320553811,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 57,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 8663542,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 58,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 67668304,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 59,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 141480673,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 60,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 296188617,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 61,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 172974977,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 62,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 243446973,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 63,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 405402170,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 64,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 125775481,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 65,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 430111794,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 66,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 202164095,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 67,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 287452349,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 68,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 73147335,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 69,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 525211347,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 70,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 237864103,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 71,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 591735060,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 72,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 680236048,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 73,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 28965470,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 74,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 27014172,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 75,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 332175709,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 76,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 268232627,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 77,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 763950864,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 78,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 167035633,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 79,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 915208891,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 80,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 531872307,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 81,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 339149512,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 82,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 642797767,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 83,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 235934943,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 84,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 57681997,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 85,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 966372769,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 86,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 90946630,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      },
+      {
+        "event_index": 87,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 996141497,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {}
+      }
+    ],
+    "quiet": []
+  }
+}
