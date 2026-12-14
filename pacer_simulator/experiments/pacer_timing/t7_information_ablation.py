@@ -509,6 +509,12 @@ def load_merged_task_result(distance: int, arm: str, basis: str,
                             len(histogram) != 4 or sum(map(int, histogram)) != shots
                             for histogram in paired.values()):
                         raise RuntimeError(f"paired decoder counts mismatch in {path.name}")
+                    full_any = sum(map(int, counts["full"][1:]))
+                    for decoder_name, histogram in paired.items():
+                        variant_any = sum(map(int, counts[decoder_name][1:]))
+                        if (int(histogram[1]) + int(histogram[3]) != full_any
+                                or int(histogram[2]) + int(histogram[3]) != variant_any):
+                            raise RuntimeError(f"paired decoder margins mismatch in {path.name}: {decoder_name}")
                 if condition == "burst":
                     parent = expected_m1[event_index]
                     if int(row["trajectory_seed"]) != int(parent["trajectory_seed"]):
@@ -773,8 +779,7 @@ def replay_smoke(distance: int, arm: str, basis: str, event_index: int,
         int(m1_freeze["noise_model"]["relaxation_decay_rounds"]),
         float(m1_freeze["noise_model"]["q_phi"]), "burst")
     seed = seed_for(freeze, d, i, basis, arm, "burst")
-    decoders = {name: (matcher, bundle["keeps"][name])
-                for name, matcher in bundle["matchers"].items()}
+    decoders = {"full": (bundle["matchers"]["full"], bundle["keeps"]["full"])}
     observed = sample_and_decode(
         model, channels, int(freeze["sampling"]["shots_per_event_basis_arm_condition"]),
         seed, decoders)

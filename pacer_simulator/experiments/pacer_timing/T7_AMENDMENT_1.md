@@ -12,7 +12,7 @@ The d=9 `B_hold_ZZ` / Z job found a replay mismatch at event 4 despite the expec
 
 The first driver rebuilt the full D0C decoder from a flattened copy of the M1 background circuit. M1 uses `p1core.background_correlated(P)` for its canonical decoder. Amendment 1 obtains the full-information decoder through that same M1 function and rebuilds only the two ablated decoders. This is the implementation path required by the frozen exact-replay rule; the proposed explanation for the one-count difference is not considered confirmed until the gate passes.
 
-Before any amendment 1 outcome shard starts, a dedicated Actions job replays the already archived d=9, B/Z event 4 with its original seed and 10,000 shots. It checks the complete four-bin histogram against M1. If this exact replay fails, the outcome matrix is skipped.
+Before any amendment 1 outcome shard starts, a dedicated Actions job replays the already archived d=9, B/Z event 4 with its original seed and 10,000 shots. It checks the complete four-bin histogram against M1 using only the canonical full decoder; the ablated decoders are not evaluated on this selected replay event. If this exact replay fails, the outcome matrix is skipped.
 
 ## Runtime partition
 
@@ -24,7 +24,7 @@ Amendment 1 uses 128 event-range jobs, with a maximum of 20 concurrent Actions j
 - d=15: 16-event shards;
 - every shard runs both burst and quiet conditions and checkpoints after each event.
 
-Analysis requires complete, non-overlapping event coverage from 0 through 255 in both conditions for every distance, arm, and basis. It also rechecks event-bank labels, seeds, shot totals, decoder metadata, and exact full-decoder burst counts against M1. Partial checkpoints from run 1 cannot match the new range identity and remain isolated in the old cache directory.
+Analysis requires complete, non-overlapping event coverage from 0 through 255 in both conditions for every distance, arm, and basis. It also rechecks event-bank labels, seeds, shot totals, decoder metadata, exact full-decoder burst counts against M1, and paired-discordance margins against the per-decoder failure histograms. Partial checkpoints from run 1 cannot match the new range identity and remain isolated in the old cache directory.
 
 ## What remains frozen
 

@@ -20,7 +20,7 @@
     "M1_noise_model_sha256": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
   },
   "source_hashes": {
-    "t7_driver": "0f6f5e55137fa1e26e4ea1456f5281588a0d33dbabae91448fcf3ec006411741",
+    "t7_driver": "23d2d2a36faf42215f72a01035bb1f76ecd622e625f3393e1486d2e0517b071b",
     "t7_workflow": "0632bd4c30674cb340ded8a1622593c7acbf80c86071d008b7729db94bbd7198",
     "m1_driver": "35b61baf346df8e0d64b52d8e5c6ac6c266e24e1134569a0be60c826d46be877",
     "m1_source_hashes": {
@@ -378,7 +378,7 @@
   },
   "amendment_1_preflight": {
     "status": "required_before_amendment_1_outcomes",
-    "gate": "Replay the exact archived d=9, B_hold_ZZ, Z-basis event 4 using the amended canonical M1 full decoder. If its seed and four-bin failure histogram do not match M1 exactly, do not launch any outcome shard.",
+    "gate": "Replay the exact archived d=9, B_hold_ZZ, Z-basis event 4 using only the amended canonical M1 full decoder. Do not evaluate the ablated decoders on this selected replay event. If its seed and four-bin failure histogram do not match M1 exactly, do not launch any outcome shard.",
     "event_index": 4,
     "expected_seed": 280396053,
     "expected_failure_bitmask_counts": [
@@ -421,7 +421,7 @@
         0
       ]
     },
-    "implementation_correction": "The initial T7 code reconstructed even the full decoder from a flattened circuit, while M1 obtains its D0C decoder through p1core.background_correlated(P). Amendment 1 uses the canonical M1 matcher for the full view and rebuilds only the two detector-ablated views. The exact archived-event replay gate must pass before any amended outcome task starts; the hypothesized tie-break cause is not treated as confirmed until that gate passes.",
+    "implementation_correction": "The initial T7 code reconstructed even the full decoder from a flattened circuit, while M1 obtains its D0C decoder through p1core.background_correlated(P). Amendment 1 uses the canonical M1 matcher for the full view and rebuilds only the two detector-ablated views. The exact archived-event replay gate evaluates only the full matcher. Shard merge also verifies that each paired-discordance table has margins consistent with the full and ablated failure histograms. The exact archived-event replay gate must pass before any amended outcome task starts; the hypothesized tie-break cause is not treated as confirmed until that gate passes.",
     "runtime_partition": {
       "matrix_jobs": 128,
       "max_parallel": 20,
