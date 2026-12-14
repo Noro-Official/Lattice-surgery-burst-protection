@@ -154,3 +154,16 @@ a23112c6ae2d7ab5fcb30b6ef8f65324e3a477fa70a5786255ee3d264a39cb55  pacer_simulato
 The T7 freeze was prepared after the M1 outcomes were known and before any T7 main outcome sampling. It is a mechanism follow-up, not a prospective M1 confirmation. Preflight mapped the 500/700/800 late seam detector sets, built the full and two reduced correlated decoders at d=9, 13, and 15, and passed a 16-shot separate-seed d=9 smoke. No T7 main outcomes have been sampled.
 
 Update 2026-12-14 20:35 (Shanghai; recorded before any T7 main outcome sampling; the Git commit time is authoritative).
+
+## T7 amendment 1 hashes
+
+These hashes freeze amendment 1 after the failed initial Actions attempt and before the amendment 1 relaunch. The initial attempt accepted zero outcome tasks; its incomplete checkpoints are retained for audit and excluded. Amendment 1 corrects the full-decoder construction to use the canonical M1 decoder. Its exact archived-event replay gate evaluates only the full decoder, and shard collection verifies paired-discordance margins against per-decoder failure histograms. Scientific endpoints and sampling design are unchanged.
+
+```text
+10929759a73bb7ac2e96c2b15abb2322ad8ce6402a77fd3cd3d8edd34008d4ec  pacer_simulator/experiments/pacer_timing/T7_INFORMATION_ABLATION_FREEZE.json
+23d2d2a36faf42215f72a01035bb1f76ecd622e625f3393e1486d2e0517b071b  pacer_simulator/experiments/pacer_timing/t7_information_ablation.py
+0632bd4c30674cb340ded8a1622593c7acbf80c86071d008b7729db94bbd7198  .github/workflows/pacer-t7-information-ablation.yml
+0e19e1830cd652089ac8b7fcaba3340ba0b83019802eed7fcba1c4a6724ed9cc  pacer_simulator/experiments/pacer_timing/T7_AMENDMENT_1.md
+```
+
+Update 2026-12-15 (Asia/Shanghai): amendment 1 frozen before relaunch outcomes; commit time is authoritative. Exact d=9 B_hold_ZZ/Z event 4 replay is a hard preflight gate; if seed or M1 histogram differs, the workflow stops before launching outcome shards.
