@@ -1,0 +1,821 @@
+{
+  "identity": {
+    "study_id": "PACER-T7-M1-TEMPORAL-INFORMATION-ABLATION-01",
+    "freeze_sha256": "d2e68d4ccbaac86c69d86243c0a5788d7ec186c2df000849a97fa71693691355",
+    "m1_freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+    "m1_selection_sha256": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+    "distance": 15,
+    "arm": "C_separate_wait",
+    "basis": "Z",
+    "event_start": 144,
+    "event_stop": 160,
+    "selected_bank_sha256": "5b407412f823523dc02533c7dc5dda91e569a07b086092624f38c32fe5ea2a10",
+    "shots_per_event_condition": 10000
+  },
+  "rows_by_condition": {
+    "burst": [
+      {
+        "event_index": 144,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 710783641,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 145,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 704772441,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 146,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 920411003,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 147,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 764870450,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 148,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 279528294,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 149,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 962488171,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 150,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1047201005,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 151,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 405800335,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 152,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 571317446,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 153,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 750500543,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 154,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 401735370,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 155,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 70538559,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 156,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 729982199,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 157,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 149137260,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 158,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 706182553,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 159,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 338387332,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            0,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      }
+    ],
+    "quiet": [
+      {
+        "event_index": 144,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 718183048,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 145,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1003420265,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 146,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 563028635,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 147,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 481812746,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 148,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 845938681,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 149,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 962271180,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 150,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 101584657,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 151,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 748716750,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 152,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 539503907,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 153,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 161059820,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 154,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 160418373,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 155,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 445767036,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 156,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 291644524,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 157,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 508651700,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 158,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 103403694,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 159,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 122310097,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {},
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      }
+    ]
+  }
+}

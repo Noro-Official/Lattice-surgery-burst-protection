@@ -1,0 +1,3221 @@
+{
+  "identity": {
+    "study_id": "PACER-T7-M1-TEMPORAL-INFORMATION-ABLATION-01",
+    "freeze_sha256": "d2e68d4ccbaac86c69d86243c0a5788d7ec186c2df000849a97fa71693691355",
+    "m1_freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+    "m1_selection_sha256": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+    "distance": 9,
+    "arm": "B_hold_ZZ",
+    "basis": "X",
+    "event_start": 160,
+    "event_stop": 192,
+    "selected_bank_sha256": "055a9f3c68230d4f9118a1854eace9aaaf7d78d67961759d6498c1f687952dc1",
+    "shots_per_event_condition": 10000
+  },
+  "rows_by_condition": {
+    "burst": [
+      {
+        "event_index": 160,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 1051705131,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9996,
+            1,
+            3,
+            0
+          ],
+          "zz_cut": [
+            9996,
+            1,
+            3,
+            0
+          ],
+          "matched_control": [
+            9994,
+            3,
+            3,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9996,
+            0,
+            0,
+            4
+          ],
+          "matched_control": [
+            9993,
+            1,
+            3,
+            3
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 161,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 371632079,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9983,
+            15,
+            1,
+            1
+          ],
+          "zz_cut": [
+            9982,
+            15,
+            2,
+            1
+          ],
+          "matched_control": [
+            9978,
+            20,
+            1,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9982,
+            0,
+            1,
+            17
+          ],
+          "matched_control": [
+            9977,
+            1,
+            6,
+            16
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 162,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 355888855,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9993,
+            0,
+            7,
+            0
+          ],
+          "zz_cut": [
+            9993,
+            0,
+            7,
+            0
+          ],
+          "matched_control": [
+            9992,
+            1,
+            7,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9992,
+            1,
+            1,
+            6
+          ],
+          "matched_control": [
+            9992,
+            0,
+            1,
+            7
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 163,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 723669348,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9988,
+            9,
+            2,
+            1
+          ],
+          "zz_cut": [
+            9988,
+            9,
+            2,
+            1
+          ],
+          "matched_control": [
+            9984,
+            13,
+            2,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9987,
+            1,
+            1,
+            11
+          ],
+          "matched_control": [
+            9983,
+            1,
+            5,
+            11
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 164,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 403194513,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9977,
+            17,
+            5,
+            1
+          ],
+          "zz_cut": [
+            9975,
+            17,
+            7,
+            1
+          ],
+          "matched_control": [
+            9971,
+            23,
+            5,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9975,
+            0,
+            2,
+            23
+          ],
+          "matched_control": [
+            9966,
+            5,
+            11,
+            18
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 165,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 221324681,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9973,
+            20,
+            2,
+            5
+          ],
+          "zz_cut": [
+            9972,
+            20,
+            3,
+            5
+          ],
+          "matched_control": [
+            9964,
+            29,
+            2,
+            5
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9972,
+            0,
+            1,
+            27
+          ],
+          "matched_control": [
+            9959,
+            5,
+            14,
+            22
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 166,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 235449590,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9985,
+            8,
+            6,
+            1
+          ],
+          "zz_cut": [
+            9980,
+            8,
+            11,
+            1
+          ],
+          "matched_control": [
+            9983,
+            10,
+            6,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9980,
+            0,
+            5,
+            15
+          ],
+          "matched_control": [
+            9983,
+            0,
+            2,
+            15
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 167,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 615039582,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9966,
+            1,
+            33,
+            0
+          ],
+          "zz_cut": [
+            9965,
+            1,
+            34,
+            0
+          ],
+          "matched_control": [
+            9966,
+            1,
+            33,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9964,
+            1,
+            2,
+            33
+          ],
+          "matched_control": [
+            9966,
+            0,
+            0,
+            34
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 168,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 186788115,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9994,
+            2,
+            4,
+            0
+          ],
+          "zz_cut": [
+            9994,
+            2,
+            4,
+            0
+          ],
+          "matched_control": [
+            9990,
+            6,
+            4,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9994,
+            0,
+            0,
+            6
+          ],
+          "matched_control": [
+            9990,
+            0,
+            4,
+            6
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 169,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 830480775,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9923,
+            71,
+            1,
+            5
+          ],
+          "zz_cut": [
+            9923,
+            71,
+            1,
+            5
+          ],
+          "matched_control": [
+            9906,
+            88,
+            1,
+            5
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9923,
+            0,
+            0,
+            77
+          ],
+          "matched_control": [
+            9894,
+            12,
+            29,
+            65
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 170,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 896606373,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9984,
+            1,
+            15,
+            0
+          ],
+          "zz_cut": [
+            9984,
+            1,
+            15,
+            0
+          ],
+          "matched_control": [
+            9984,
+            1,
+            15,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9983,
+            1,
+            1,
+            15
+          ],
+          "matched_control": [
+            9984,
+            0,
+            0,
+            16
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 171,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 736708654,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9933,
+            59,
+            0,
+            8
+          ],
+          "zz_cut": [
+            9933,
+            59,
+            0,
+            8
+          ],
+          "matched_control": [
+            9920,
+            72,
+            0,
+            8
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9933,
+            0,
+            0,
+            67
+          ],
+          "matched_control": [
+            9912,
+            8,
+            21,
+            59
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 172,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 218239219,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9986,
+            0,
+            14,
+            0
+          ],
+          "zz_cut": [
+            9985,
+            0,
+            15,
+            0
+          ],
+          "matched_control": [
+            9986,
+            0,
+            14,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9985,
+            0,
+            1,
+            14
+          ],
+          "matched_control": [
+            9986,
+            0,
+            0,
+            14
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 173,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 380549555,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9986,
+            11,
+            2,
+            1
+          ],
+          "zz_cut": [
+            9986,
+            11,
+            2,
+            1
+          ],
+          "matched_control": [
+            9984,
+            13,
+            2,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9986,
+            0,
+            0,
+            14
+          ],
+          "matched_control": [
+            9983,
+            1,
+            3,
+            13
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 174,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 737810969,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9986,
+            4,
+            10,
+            0
+          ],
+          "zz_cut": [
+            9985,
+            4,
+            11,
+            0
+          ],
+          "matched_control": [
+            9986,
+            4,
+            10,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9985,
+            0,
+            1,
+            14
+          ],
+          "matched_control": [
+            9985,
+            1,
+            1,
+            13
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 175,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 763629801,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9945,
+            0,
+            55,
+            0
+          ],
+          "zz_cut": [
+            9937,
+            0,
+            63,
+            0
+          ],
+          "matched_control": [
+            9944,
+            1,
+            55,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9932,
+            5,
+            13,
+            50
+          ],
+          "matched_control": [
+            9944,
+            0,
+            1,
+            55
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 176,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 192878478,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9986,
+            0,
+            14,
+            0
+          ],
+          "zz_cut": [
+            9974,
+            0,
+            26,
+            0
+          ],
+          "matched_control": [
+            9986,
+            0,
+            14,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9971,
+            3,
+            15,
+            11
+          ],
+          "matched_control": [
+            9986,
+            0,
+            0,
+            14
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 177,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 67710084,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9981,
+            0,
+            19,
+            0
+          ],
+          "zz_cut": [
+            9979,
+            0,
+            21,
+            0
+          ],
+          "matched_control": [
+            9981,
+            0,
+            19,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9978,
+            1,
+            3,
+            18
+          ],
+          "matched_control": [
+            9981,
+            0,
+            0,
+            19
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 178,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 537587561,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9875,
+            0,
+            125,
+            0
+          ],
+          "zz_cut": [
+            9848,
+            0,
+            152,
+            0
+          ],
+          "matched_control": [
+            9874,
+            1,
+            125,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9840,
+            8,
+            35,
+            117
+          ],
+          "matched_control": [
+            9874,
+            0,
+            1,
+            125
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 179,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 925572062,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9973,
+            1,
+            26,
+            0
+          ],
+          "zz_cut": [
+            9967,
+            1,
+            32,
+            0
+          ],
+          "matched_control": [
+            9973,
+            1,
+            26,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9965,
+            2,
+            8,
+            25
+          ],
+          "matched_control": [
+            9973,
+            0,
+            0,
+            27
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 180,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 852639440,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9984,
+            0,
+            16,
+            0
+          ],
+          "zz_cut": [
+            9983,
+            0,
+            17,
+            0
+          ],
+          "matched_control": [
+            9984,
+            0,
+            16,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9983,
+            0,
+            1,
+            16
+          ],
+          "matched_control": [
+            9984,
+            0,
+            0,
+            16
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 181,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 279912099,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9970,
+            0,
+            30,
+            0
+          ],
+          "zz_cut": [
+            9971,
+            0,
+            29,
+            0
+          ],
+          "matched_control": [
+            9969,
+            1,
+            30,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9969,
+            2,
+            1,
+            28
+          ],
+          "matched_control": [
+            9969,
+            0,
+            1,
+            30
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 182,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 688912282,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9984,
+            14,
+            1,
+            1
+          ],
+          "zz_cut": [
+            9984,
+            14,
+            1,
+            1
+          ],
+          "matched_control": [
+            9984,
+            14,
+            1,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9984,
+            0,
+            0,
+            16
+          ],
+          "matched_control": [
+            9980,
+            4,
+            4,
+            12
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 183,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 957849582,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9814,
+            0,
+            186,
+            0
+          ],
+          "zz_cut": [
+            9802,
+            0,
+            198,
+            0
+          ],
+          "matched_control": [
+            9814,
+            0,
+            186,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9788,
+            14,
+            26,
+            172
+          ],
+          "matched_control": [
+            9814,
+            0,
+            0,
+            186
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 184,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 407934642,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9989,
+            10,
+            0,
+            1
+          ],
+          "zz_cut": [
+            9989,
+            10,
+            0,
+            1
+          ],
+          "matched_control": [
+            9985,
+            14,
+            0,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9989,
+            0,
+            0,
+            11
+          ],
+          "matched_control": [
+            9984,
+            1,
+            5,
+            10
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 185,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 594696800,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9923,
+            66,
+            4,
+            7
+          ],
+          "zz_cut": [
+            9922,
+            66,
+            5,
+            7
+          ],
+          "matched_control": [
+            9906,
+            83,
+            4,
+            7
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9922,
+            0,
+            1,
+            77
+          ],
+          "matched_control": [
+            9898,
+            8,
+            25,
+            69
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 186,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 749100204,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9989,
+            1,
+            10,
+            0
+          ],
+          "zz_cut": [
+            9986,
+            1,
+            13,
+            0
+          ],
+          "matched_control": [
+            9988,
+            2,
+            10,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9986,
+            0,
+            3,
+            11
+          ],
+          "matched_control": [
+            9988,
+            0,
+            1,
+            11
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 187,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 194395127,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9975,
+            20,
+            4,
+            1
+          ],
+          "zz_cut": [
+            9975,
+            20,
+            4,
+            1
+          ],
+          "matched_control": [
+            9970,
+            25,
+            4,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9975,
+            0,
+            0,
+            25
+          ],
+          "matched_control": [
+            9966,
+            4,
+            9,
+            21
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 188,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 1047979891,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9964,
+            0,
+            36,
+            0
+          ],
+          "zz_cut": [
+            9963,
+            0,
+            37,
+            0
+          ],
+          "matched_control": [
+            9962,
+            2,
+            36,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9963,
+            0,
+            1,
+            36
+          ],
+          "matched_control": [
+            9962,
+            0,
+            2,
+            36
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 189,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 579534769,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9954,
+            44,
+            1,
+            1
+          ],
+          "zz_cut": [
+            9954,
+            44,
+            1,
+            1
+          ],
+          "matched_control": [
+            9950,
+            48,
+            1,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9954,
+            0,
+            0,
+            46
+          ],
+          "matched_control": [
+            9940,
+            10,
+            14,
+            36
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 190,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 181957363,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9981,
+            1,
+            18,
+            0
+          ],
+          "zz_cut": [
+            9980,
+            1,
+            19,
+            0
+          ],
+          "matched_control": [
+            9979,
+            3,
+            18,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9980,
+            0,
+            1,
+            19
+          ],
+          "matched_control": [
+            9979,
+            0,
+            2,
+            19
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 191,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 820832854,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9959,
+            39,
+            1,
+            1
+          ],
+          "zz_cut": [
+            9958,
+            39,
+            2,
+            1
+          ],
+          "matched_control": [
+            9945,
+            53,
+            1,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9958,
+            0,
+            1,
+            41
+          ],
+          "matched_control": [
+            9942,
+            3,
+            17,
+            38
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      }
+    ],
+    "quiet": [
+      {
+        "event_index": 160,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 941302761,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9994,
+            2,
+            4,
+            0
+          ],
+          "zz_cut": [
+            9994,
+            2,
+            4,
+            0
+          ],
+          "matched_control": [
+            9992,
+            4,
+            4,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9994,
+            0,
+            0,
+            6
+          ],
+          "matched_control": [
+            9992,
+            0,
+            2,
+            6
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 161,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 502493681,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "zz_cut": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "matched_control": [
+            9998,
+            0,
+            2,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9998,
+            0,
+            0,
+            2
+          ],
+          "matched_control": [
+            9998,
+            0,
+            0,
+            2
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 162,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 620750751,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 163,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 642875886,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "matched_control": [
+            9999,
+            0,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9998,
+            0,
+            1,
+            1
+          ],
+          "matched_control": [
+            9999,
+            0,
+            0,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 164,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 86464959,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9998,
+            1,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9997,
+            1,
+            2,
+            0
+          ],
+          "matched_control": [
+            9997,
+            2,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9997,
+            0,
+            1,
+            2
+          ],
+          "matched_control": [
+            9997,
+            0,
+            1,
+            2
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 165,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 77071895,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            1,
+            0,
+            0
+          ],
+          "zz_cut": [
+            9999,
+            1,
+            0,
+            0
+          ],
+          "matched_control": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9999,
+            0,
+            0,
+            1
+          ],
+          "matched_control": [
+            9999,
+            0,
+            0,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 166,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 602802097,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9997,
+            1,
+            2,
+            0
+          ],
+          "zz_cut": [
+            9997,
+            1,
+            2,
+            0
+          ],
+          "matched_control": [
+            9998,
+            0,
+            2,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9997,
+            0,
+            0,
+            3
+          ],
+          "matched_control": [
+            9997,
+            1,
+            0,
+            2
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 167,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 766780661,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "matched_control": [
+            9999,
+            0,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9999,
+            0,
+            0,
+            1
+          ],
+          "matched_control": [
+            9999,
+            0,
+            0,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 168,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 954051733,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "matched_control": [
+            9999,
+            0,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9999,
+            0,
+            0,
+            1
+          ],
+          "matched_control": [
+            9999,
+            0,
+            0,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 169,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 502800776,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            1,
+            0,
+            0
+          ],
+          "zz_cut": [
+            9999,
+            1,
+            0,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9999,
+            0,
+            0,
+            1
+          ],
+          "matched_control": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 170,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 763614870,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9997,
+            0,
+            3,
+            0
+          ],
+          "zz_cut": [
+            9997,
+            0,
+            3,
+            0
+          ],
+          "matched_control": [
+            9997,
+            0,
+            3,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9997,
+            0,
+            0,
+            3
+          ],
+          "matched_control": [
+            9997,
+            0,
+            0,
+            3
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 171,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 982720075,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9999,
+            0,
+            1,
+            0
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 172,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 302414454,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9998,
+            2,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9998,
+            0,
+            2,
+            0
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 173,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 885676655,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "zz_cut": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "matched_control": [
+            9998,
+            0,
+            2,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9998,
+            0,
+            0,
+            2
+          ],
+          "matched_control": [
+            9998,
+            0,
+            0,
+            2
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 174,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 105911485,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9996,
+            1,
+            3,
+            0
+          ],
+          "zz_cut": [
+            9995,
+            1,
+            4,
+            0
+          ],
+          "matched_control": [
+            9995,
+            2,
+            3,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9995,
+            0,
+            1,
+            4
+          ],
+          "matched_control": [
+            9994,
+            1,
+            2,
+            3
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 175,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 918358500,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "matched_control": [
+            9998,
+            1,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9999,
+            0,
+            0,
+            1
+          ],
+          "matched_control": [
+            9998,
+            0,
+            1,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 176,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 993091405,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 177,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 23589606,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9998,
+            1,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9998,
+            1,
+            1,
+            0
+          ],
+          "matched_control": [
+            9998,
+            1,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9998,
+            0,
+            0,
+            2
+          ],
+          "matched_control": [
+            9998,
+            0,
+            0,
+            2
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 178,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 795300714,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9996,
+            0,
+            4,
+            0
+          ],
+          "zz_cut": [
+            9996,
+            0,
+            4,
+            0
+          ],
+          "matched_control": [
+            9996,
+            0,
+            4,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9996,
+            0,
+            0,
+            4
+          ],
+          "matched_control": [
+            9996,
+            0,
+            0,
+            4
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 179,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 518167837,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "matched_control": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "matched_control": [
+            9999,
+            0,
+            1,
+            0
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 180,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 831246033,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9998,
+            1,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9998,
+            1,
+            1,
+            0
+          ],
+          "matched_control": [
+            9997,
+            2,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9998,
+            0,
+            0,
+            2
+          ],
+          "matched_control": [
+            9997,
+            0,
+            1,
+            2
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 181,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 171312479,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9996,
+            0,
+            4,
+            0
+          ],
+          "zz_cut": [
+            9996,
+            0,
+            4,
+            0
+          ],
+          "matched_control": [
+            9996,
+            0,
+            4,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9996,
+            0,
+            0,
+            4
+          ],
+          "matched_control": [
+            9996,
+            0,
+            0,
+            4
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 182,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 472182072,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "matched_control": [
+            9998,
+            1,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9999,
+            0,
+            0,
+            1
+          ],
+          "matched_control": [
+            9998,
+            0,
+            1,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 183,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 713519117,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 184,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 538695253,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "matched_control": [
+            9999,
+            0,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9999,
+            0,
+            0,
+            1
+          ],
+          "matched_control": [
+            9999,
+            0,
+            0,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 185,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 863732802,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9998,
+            2,
+            0,
+            0
+          ],
+          "zz_cut": [
+            9998,
+            2,
+            0,
+            0
+          ],
+          "matched_control": [
+            9999,
+            1,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9998,
+            0,
+            0,
+            2
+          ],
+          "matched_control": [
+            9998,
+            1,
+            0,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 186,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 916724229,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9998,
+            0,
+            1,
+            1
+          ],
+          "zz_cut": [
+            9997,
+            0,
+            2,
+            1
+          ],
+          "matched_control": [
+            9998,
+            0,
+            1,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9997,
+            0,
+            1,
+            2
+          ],
+          "matched_control": [
+            9998,
+            0,
+            0,
+            2
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 187,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 744656031,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9999,
+            0,
+            1,
+            0
+          ],
+          "zz_cut": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "matched_control": [
+            9999,
+            0,
+            1,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9998,
+            0,
+            1,
+            1
+          ],
+          "matched_control": [
+            9999,
+            0,
+            0,
+            1
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 188,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 21466690,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9997,
+            1,
+            2,
+            0
+          ],
+          "zz_cut": [
+            9997,
+            1,
+            2,
+            0
+          ],
+          "matched_control": [
+            9997,
+            1,
+            2,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9997,
+            0,
+            0,
+            3
+          ],
+          "matched_control": [
+            9997,
+            0,
+            0,
+            3
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 189,
+        "event_bank_seed": 2026121211,
+        "trajectory_seed": 933531380,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9998,
+            0,
+            2,
+            0
+          ],
+          "zz_cut": [
+            9997,
+            0,
+            3,
+            0
+          ],
+          "matched_control": [
+            9998,
+            0,
+            2,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9997,
+            0,
+            1,
+            2
+          ],
+          "matched_control": [
+            9998,
+            0,
+            0,
+            2
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 190,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 1043957381,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            10000,
+            0,
+            0,
+            0
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      },
+      {
+        "event_index": 191,
+        "event_bank_seed": 2026121212,
+        "trajectory_seed": 386519779,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            9997,
+            1,
+            1,
+            1
+          ],
+          "zz_cut": [
+            9997,
+            1,
+            1,
+            1
+          ],
+          "matched_control": [
+            9997,
+            1,
+            1,
+            1
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            9997,
+            0,
+            0,
+            3
+          ],
+          "matched_control": [
+            9997,
+            0,
+            0,
+            3
+          ]
+        },
+        "runtime_fingerprint": {
+          "python": "3.13.12",
+          "implementation": "CPython",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "machine": "AMD64",
+          "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+          "numpy": "2.5.2",
+          "stim": "1.16.0",
+          "pymatching": "2.4.0"
+        }
+      }
+    ]
+  }
+}

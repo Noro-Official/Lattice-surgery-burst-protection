@@ -1,0 +1,454 @@
+{
+  "study_id": "PACER-T7-M1-TEMPORAL-INFORMATION-ABLATION-01",
+  "status": "complete",
+  "freeze_sha256": "d2e68d4ccbaac86c69d86243c0a5788d7ec186c2df000849a97fa71693691355",
+  "analysis_source_sha256": "998bcb77282a92a3c6cc686d70c53ef5b43790a01b67e6262417d7289439f78c",
+  "parent_M1": {
+    "study_id": "PACER-M1-EQUAL-DURATION-01",
+    "freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+    "validation_sha256": "c4f2d3183b808ac15901051ef2df1949f3a41876643d55d41198b845c24c8cea",
+    "selection_sha256": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+    "outcome_sha256": {
+      "9": "a175ebeda665efbfd25516aaf5f2846fecbaa0724124b60fcb5423cd655f5b32",
+      "13": "519cef17daebf22a421c6f054d7eb5b07ffab08a482c5c796877031cc4a8cf6c",
+      "15": "6c36bd7f12fd016f58898a9c0f15eb045b45be96a32c67df5c297e8737d27d8f"
+    },
+    "decoder": "D0C background-correlated matching rebuilt from the arm's background circuit; it receives no impact identity or burst dose",
+    "burst_seed_rule": "Reuse each exact M1 seed derived from base 2026121221, M1 study ID, distance, event index, basis, and arm, and verify each selected event-bank label against the archived M1 row. M1 runtime fingerprint is unavailable, so historical full-information count equality is not a cross-runtime identity requirement. All T7 decoder contrasts use the same T7-generated sample.",
+    "M1_noise_model_sha256": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
+  },
+  "runtime_fingerprints": [
+    {
+      "python": "3.13.12",
+      "implementation": "CPython",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+      "numpy": "2.5.2",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0"
+    },
+    {
+      "python": "3.13.12",
+      "implementation": "CPython",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD",
+      "numpy": "2.5.2",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0"
+    },
+    {
+      "python": "3.13.12",
+      "implementation": "CPython",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD",
+      "numpy": "2.5.2",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0"
+    },
+    {
+      "python": "3.13.12",
+      "implementation": "CPython",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 106 Stepping 6, GenuineIntel",
+      "numpy": "2.5.2",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0"
+    },
+    {
+      "python": "3.13.12",
+      "implementation": "CPython",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 173 Stepping 1, GenuineIntel",
+      "numpy": "2.5.2",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0"
+    },
+    {
+      "python": "3.13.12",
+      "implementation": "CPython",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+      "numpy": "2.5.2",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0"
+    }
+  ],
+  "distances": [
+    {
+      "distance": 9,
+      "status": "analyzed",
+      "m1_burst_seed_reuse_verified_for_all_events_and_bases": true,
+      "pooled_burst_failure_rates": {
+        "B_full": 0.0030662109375,
+        "B_zz_cut": 0.0056046875,
+        "B_matched_control": 0.044211328125,
+        "C_full": 0.0053736328125
+      },
+      "pooled_burst_failure_rate_percent": {
+        "B_full": 0.30662109375,
+        "B_zz_cut": 0.5604687500000001,
+        "B_matched_control": 4.4211328125,
+        "C_full": 0.53736328125
+      },
+      "m1_burst_gap_C_minus_B": 0.002307421875,
+      "burst_primary_contrasts": {
+        "B_ZZ_cut_minus_B_full": {
+          "estimate": 0.0025384765625,
+          "familywise_interval": [
+            0.0011734993489583333,
+            0.004373867187500002
+          ]
+        },
+        "B_matched_control_minus_B_full": {
+          "estimate": 0.0411451171875,
+          "familywise_interval": [
+            0.03710220052083333,
+            0.046103203125000006
+          ]
+        },
+        "specificity_B_ZZ_cut_minus_B_matched_control": {
+          "estimate": -0.038606640624999994,
+          "familywise_interval": [
+            -0.04385397298177083,
+            -0.03407319824218749
+          ]
+        },
+        "fraction_of_original_BC_gap_erased_by_ZZ_cut": {
+          "estimate": 1.1001354325376673,
+          "familywise_interval": [
+            1.041809152388476,
+            1.2293808664047003
+          ],
+          "valid_bootstrap_replicates": 20000,
+          "requested_bootstrap_replicates": 20000
+        },
+        "familywise_confidence_per_distance": 0.9833333333333333,
+        "whole_event_bootstrap_replicates": 20000,
+        "decision": "UNRESOLVED_UNDER_FROZEN_RULE"
+      },
+      "quiet_control_rates": {
+        "B_full": 0.000116796875,
+        "B_zz_cut": 0.0001638671875,
+        "B_matched_control": 0.02824375,
+        "C_full": 0.0001412109375
+      },
+      "quiet_control_secondary": {
+        "B_ZZ_cut_minus_B_full": {
+          "estimate": 4.705734375e-05,
+          "95pct_interval": [
+            4.0624999999999985e-05,
+            5.390625e-05
+          ]
+        },
+        "B_ZZ_cut_minus_B_matched_control": {
+          "estimate": -0.028079705634765622,
+          "95pct_interval": [
+            -0.0282240234375,
+            -0.0279359375
+          ]
+        }
+      },
+      "T6_matched_endpoint_Z_basis_observable_1": {
+        "burst_failure_rates": {
+          "B_full": 0.000334375,
+          "B_zz_cut": 0.00515859375,
+          "B_matched_control": 0.08234921875,
+          "C_full": 0.0052140625
+        },
+        "quiet_failure_rates": {
+          "B_full": 7.1875e-05,
+          "B_zz_cut": 0.000137109375,
+          "B_matched_control": 0.056305859375,
+          "C_full": 0.0001296875
+        }
+      },
+      "paired_shot_discordance_counts_burst": {
+        "zz_cut": {
+          "full_only": 468,
+          "variant_only": 13465
+        },
+        "matched_control": {
+          "full_only": 1047,
+          "variant_only": 211710
+        }
+      },
+      "paired_shot_discordance_counts_quiet": {
+        "zz_cut": {
+          "full_only": 14,
+          "variant_only": 255
+        },
+        "matched_control": {
+          "full_only": 56,
+          "variant_only": 144066
+        }
+      },
+      "sampling": {
+        "events": 256,
+        "shots_per_event_basis_condition": 10000,
+        "pooled_basis_shots_per_cell": 5120000
+      }
+    },
+    {
+      "distance": 13,
+      "status": "analyzed",
+      "m1_burst_seed_reuse_verified_for_all_events_and_bases": true,
+      "pooled_burst_failure_rates": {
+        "B_full": 7.98828125e-05,
+        "B_zz_cut": 0.0009833984375,
+        "B_matched_control": 0.0045619140625,
+        "C_full": 0.000976953125
+      },
+      "pooled_burst_failure_rate_percent": {
+        "B_full": 0.00798828125,
+        "B_zz_cut": 0.09833984374999999,
+        "B_matched_control": 0.45619140625000004,
+        "C_full": 0.09769531249999999
+      },
+      "m1_burst_gap_C_minus_B": 0.0008970703125,
+      "burst_primary_contrasts": {
+        "B_ZZ_cut_minus_B_full": {
+          "estimate": 0.0009035156249999999,
+          "familywise_interval": [
+            0.00020709309895833354,
+            0.0019328792317708336
+          ]
+        },
+        "B_matched_control_minus_B_full": {
+          "estimate": 0.00448203125,
+          "familywise_interval": [
+            0.0029828076171875,
+            0.0065775439453125
+          ]
+        },
+        "specificity_B_ZZ_cut_minus_B_matched_control": {
+          "estimate": -0.0035785156250000005,
+          "familywise_interval": [
+            -0.005858484700520832,
+            -0.0017088460286458329
+          ]
+        },
+        "fraction_of_original_BC_gap_erased_by_ZZ_cut": {
+          "estimate": 1.007184846505552,
+          "familywise_interval": [
+            0.9560244407635579,
+            1.0460130011868436
+          ],
+          "valid_bootstrap_replicates": 20000,
+          "requested_bootstrap_replicates": 20000
+        },
+        "familywise_confidence_per_distance": 0.9833333333333333,
+        "whole_event_bootstrap_replicates": 20000,
+        "decision": "UNRESOLVED_UNDER_FROZEN_RULE"
+      },
+      "quiet_control_rates": {
+        "B_full": 1.5625e-06,
+        "B_zz_cut": 2.1484375e-06,
+        "B_matched_control": 0.0021646484375,
+        "C_full": 1.7578125e-06
+      },
+      "quiet_control_secondary": {
+        "B_ZZ_cut_minus_B_full": {
+          "estimate": 5.865429687499998e-07,
+          "95pct_interval": [
+            -1.953125000000001e-07,
+            1.5624999999999999e-06
+          ]
+        },
+        "B_ZZ_cut_minus_B_matched_control": {
+          "estimate": -0.002162541962890625,
+          "95pct_interval": [
+            -0.0022033203125,
+            -0.00212265625
+          ]
+        }
+      },
+      "T6_matched_endpoint_Z_basis_observable_1": {
+        "burst_failure_rates": {
+          "B_full": 1.09375e-05,
+          "B_zz_cut": 0.001816015625,
+          "B_matched_control": 0.008963671875,
+          "C_full": 0.00181796875
+        },
+        "quiet_failure_rates": {
+          "B_full": 3.90625e-07,
+          "B_zz_cut": 1.5625e-06,
+          "B_matched_control": 0.00432578125,
+          "C_full": 1.171875e-06
+        }
+      },
+      "paired_shot_discordance_counts_burst": {
+        "zz_cut": {
+          "full_only": 7,
+          "variant_only": 4633
+        },
+        "matched_control": {
+          "full_only": 22,
+          "variant_only": 22970
+        }
+      },
+      "paired_shot_discordance_counts_quiet": {
+        "zz_cut": {
+          "full_only": 1,
+          "variant_only": 4
+        },
+        "matched_control": {
+          "full_only": 0,
+          "variant_only": 11075
+        }
+      },
+      "sampling": {
+        "events": 256,
+        "shots_per_event_basis_condition": 10000,
+        "pooled_basis_shots_per_cell": 5120000
+      }
+    },
+    {
+      "distance": 15,
+      "status": "analyzed",
+      "m1_burst_seed_reuse_verified_for_all_events_and_bases": true,
+      "pooled_burst_failure_rates": {
+        "B_full": 1.3671875e-05,
+        "B_zz_cut": 0.001203515625,
+        "B_matched_control": 0.002369921875,
+        "C_full": 0.001219140625
+      },
+      "pooled_burst_failure_rate_percent": {
+        "B_full": 0.0013671875000000001,
+        "B_zz_cut": 0.1203515625,
+        "B_matched_control": 0.2369921875,
+        "C_full": 0.12191406249999999
+      },
+      "m1_burst_gap_C_minus_B": 0.00120546875,
+      "burst_primary_contrasts": {
+        "B_ZZ_cut_minus_B_full": {
+          "estimate": 0.00118984375,
+          "familywise_interval": [
+            0.00026828776041666705,
+            0.002596761067708334
+          ]
+        },
+        "B_matched_control_minus_B_full": {
+          "estimate": 0.0023562500000000003,
+          "familywise_interval": [
+            0.0018971988932291667,
+            0.0031625716145833337
+          ]
+        },
+        "specificity_B_ZZ_cut_minus_B_matched_control": {
+          "estimate": -0.0011664062500000001,
+          "familywise_interval": [
+            -0.002435618489583333,
+            0.0003720182291666675
+          ]
+        },
+        "fraction_of_original_BC_gap_erased_by_ZZ_cut": {
+          "estimate": 0.9870382372002592,
+          "familywise_interval": [
+            0.9282917247613088,
+            1.0369036089675467
+          ],
+          "valid_bootstrap_replicates": 20000,
+          "requested_bootstrap_replicates": 20000
+        },
+        "familywise_confidence_per_distance": 0.9833333333333333,
+        "whole_event_bootstrap_replicates": 20000,
+        "decision": "UNRESOLVED_UNDER_FROZEN_RULE"
+      },
+      "quiet_control_rates": {
+        "B_full": 0.0,
+        "B_zz_cut": 0.0,
+        "B_matched_control": 0.001594140625,
+        "C_full": 1.953125e-07
+      },
+      "quiet_control_secondary": {
+        "B_ZZ_cut_minus_B_full": {
+          "estimate": 0.0,
+          "95pct_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_ZZ_cut_minus_B_matched_control": {
+          "estimate": -0.001593911064453125,
+          "95pct_interval": [
+            -0.0016275390625,
+            -0.0015607421875
+          ]
+        }
+      },
+      "T6_matched_endpoint_Z_basis_observable_1": {
+        "burst_failure_rates": {
+          "B_full": 1.953125e-06,
+          "B_zz_cut": 0.00238046875,
+          "B_matched_control": 0.0047125,
+          "C_full": 0.002417578125
+        },
+        "quiet_failure_rates": {
+          "B_full": 0.0,
+          "B_zz_cut": 0.0,
+          "B_matched_control": 0.00318828125,
+          "C_full": 3.90625e-07
+        }
+      },
+      "paired_shot_discordance_counts_burst": {
+        "zz_cut": {
+          "full_only": 0,
+          "variant_only": 6092
+        },
+        "matched_control": {
+          "full_only": 4,
+          "variant_only": 12068
+        }
+      },
+      "paired_shot_discordance_counts_quiet": {
+        "zz_cut": {
+          "full_only": 0,
+          "variant_only": 0
+        },
+        "matched_control": {
+          "full_only": 0,
+          "variant_only": 8162
+        }
+      },
+      "sampling": {
+        "events": 256,
+        "shots_per_event_basis_condition": 10000,
+        "pooled_basis_shots_per_cell": 5120000
+      }
+    }
+  ],
+  "scope": "Decoder-information ablation for the specified M1 D0C correlated matching decoder. This is not a decoder-independent lower bound.",
+  "source_hashes": {
+    "t7_driver": "998bcb77282a92a3c6cc686d70c53ef5b43790a01b67e6262417d7289439f78c",
+    "t7_workflow": "cd133f46c93ae7236f128bf13182f3f55a30c2d4a46d4124613a7a3f409b2099",
+    "m1_driver": "35b61baf346df8e0d64b52d8e5c6ac6c266e24e1134569a0be60c826d46be877",
+    "m1_source_hashes": {
+      "r2_driver": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee",
+      "s20_grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+      "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+      "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+      "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+      "waveguide_cnot_surgery": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+      "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+      "waveguide_lattice_surgery": "ef91d5f1529c67c08e0cd5bdd5b2d52250fe6cd96b23e30e91990a656a8b81ab",
+      "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+      "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+      "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+      "waveguide_qec": "a044e971b1c8ccf28c377c1c2adb7e2a79ee312b7304dfccd962657484671075",
+      "waveguide_noise_model": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
+    },
+    "m1_parent_result_files": {
+      "selection": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+      "validation": "c4f2d3183b808ac15901051ef2df1949f3a41876643d55d41198b845c24c8cea",
+      "d9": "a175ebeda665efbfd25516aaf5f2846fecbaa0724124b60fcb5423cd655f5b32",
+      "d13": "519cef17daebf22a421c6f054d7eb5b07ffab08a482c5c796877031cc4a8cf6c",
+      "d15": "6c36bd7f12fd016f58898a9c0f15eb045b45be96a32c67df5c297e8737d27d8f"
+    }
+  }
+}
