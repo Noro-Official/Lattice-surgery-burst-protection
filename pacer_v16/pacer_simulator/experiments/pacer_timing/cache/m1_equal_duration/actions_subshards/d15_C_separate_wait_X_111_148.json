@@ -1,0 +1,521 @@
+{
+  "identity": {
+    "master_checkpoint_identity": {
+      "study_id": "PACER-M1-EQUAL-DURATION-01",
+      "freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+      "selection_sha256": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+      "validation_sha256": "c4f2d3183b808ac15901051ef2df1949f3a41876643d55d41198b845c24c8cea",
+      "selected_event_bank_sha256": "5b407412f823523dc02533c7dc5dda91e569a07b086092624f38c32fe5ea2a10",
+      "distance": 15,
+      "shots_per_event_basis_action": 10000,
+      "source_hashes": {
+        "study_driver": "35b61baf346df8e0d64b52d8e5c6ac6c266e24e1134569a0be60c826d46be877",
+        "r2_driver": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee",
+        "s20_grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+        "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+        "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+        "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+        "waveguide_cnot_surgery": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+        "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+        "waveguide_lattice_surgery": "ef91d5f1529c67c08e0cd5bdd5b2d52250fe6cd96b23e30e91990a656a8b81ab",
+        "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+        "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+        "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+        "waveguide_qec": "a044e971b1c8ccf28c377c1c2adb7e2a79ee312b7304dfccd962657484671075",
+        "waveguide_noise_model": "9ff6ccc3f296d93bf484121033c2a413cfdedeb9d5c4f6980a00e92e08afe45c"
+      }
+    },
+    "arm": "C_separate_wait",
+    "basis": "X",
+    "execution_shard_protocol": "pacer-m1-parallel-shard-v1",
+    "subshard_protocol": "pacer-m1-actions-impact-range-v1",
+    "event_range": [
+      111,
+      148
+    ],
+    "execution_helper_sha256": "cc6f43d79e9daa369211f29998d34ad2e4112a0a712f377522ee40a9c404dab0"
+  },
+  "rows": [
+    {
+      "event_index": 111,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 975062719
+    },
+    {
+      "event_index": 112,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 771635012
+    },
+    {
+      "event_index": 113,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 581018385
+    },
+    {
+      "event_index": 114,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 521922411
+    },
+    {
+      "event_index": 115,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 262728209
+    },
+    {
+      "event_index": 116,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 691910753
+    },
+    {
+      "event_index": 117,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 992270857
+    },
+    {
+      "event_index": 118,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 982753105
+    },
+    {
+      "event_index": 119,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 696223149
+    },
+    {
+      "event_index": 120,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 741588576
+    },
+    {
+      "event_index": 121,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 408802267
+    },
+    {
+      "event_index": 122,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 202937078
+    },
+    {
+      "event_index": 123,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 87470988
+    },
+    {
+      "event_index": 124,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 5473464
+    },
+    {
+      "event_index": 125,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 543942636
+    },
+    {
+      "event_index": 126,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 637595715
+    },
+    {
+      "event_index": 127,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 692609409
+    },
+    {
+      "event_index": 128,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 194249599
+    },
+    {
+      "event_index": 129,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 702103405
+    },
+    {
+      "event_index": 130,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 825851985
+    },
+    {
+      "event_index": 131,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 1047424124
+    },
+    {
+      "event_index": 132,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 64095507
+    },
+    {
+      "event_index": 133,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 235832897
+    },
+    {
+      "event_index": 134,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 153283689
+    },
+    {
+      "event_index": 135,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 955340401
+    },
+    {
+      "event_index": 136,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 195593375
+    },
+    {
+      "event_index": 137,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 315231691
+    },
+    {
+      "event_index": 138,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 100480194
+    },
+    {
+      "event_index": 139,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 186826534
+    },
+    {
+      "event_index": 140,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 668944092
+    },
+    {
+      "event_index": 141,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 89898091
+    },
+    {
+      "event_index": 142,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 908462499
+    },
+    {
+      "event_index": 143,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 478916880
+    },
+    {
+      "event_index": 144,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 825834696
+    },
+    {
+      "event_index": 145,
+      "event_bank_seed": 2026121218,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 704136586
+    },
+    {
+      "event_index": 146,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 547798166
+    },
+    {
+      "event_index": 147,
+      "event_bank_seed": 2026121217,
+      "any_output_failures": 0,
+      "failure_bitmask_counts": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "shots": 10000,
+      "trajectory_seed": 800345149
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "study_id": "PACER-S20-Q-GRID-FRESH-BANK-01",
+  "status": "frozen_before_prediction_and_grid_outcome_sampling",
+  "frozen_date": "2026-12-07",
+  "purpose": "Evaluate whether the finite-distance no-fit Q proxy transfers across a small q_phi by T1-duration surface on one new d=9 event bank, including both basis-specific and aggregate D0C outcomes.",
+  "selection_history": "The grid was chosen after inspecting the December S20 outcomes and the fresh q_phi=0.075/tau=30 follow-up. The six q_phi/tau combinations are new outcome conditions and use fresh event positions, but grid selection is not blind and is not an independent preregistration of the research question.",
+  "grid_rationale": "Three phase strengths span a low, intermediate, and high portion of the previously studied range; two T1 persistence durations are crossed with every strength. The complete six-cell grid and all analysis rules are frozen before generating its prediction artifact and before sampling any grid logical outcomes.",
+  "source_archive_sha256": "9a78a3dc77d342d77dd4abf9877730082fc1c944d3559c875e3c47e010c9c114",
+  "waveguide_commit": "9848047eda0ca0ae0d68038f6f0a87bd367ebd30",
+  "source_hashes": {
+    "grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+    "upstream_runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+    "upstream_freeze": "4e1d4191656c26ac5930a907007cba5d8f48078c390b69cf4163de13946b98ac",
+    "upstream_source_hashes": {
+      "runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+      "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+      "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+      "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+      "waveguide_cnot": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+      "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+      "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+      "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+      "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+      "waveguide_readout_model": "420987caacfa8e036a8751d121ea9498348f4d28517eca79f3ece6eaa2cd96b9"
+    }
+  },
+  "circuit": {
+    "distance": 9,
+    "operation": "S20 lattice-surgery CNOT",
+    "base_schedule": {"pre": 10, "zz": 9, "gap": 0, "xx": 9, "post": 9},
+    "hold_schedule": {"pre": 10, "zz": 59, "gap": 0, "xx": 9, "post": 9},
+    "background_probability": 0.001,
+    "allocation": "all data strong and all ancillas weak under the frozen P1 channel model",
+    "onset_round": 8,
+    "decoder": "D0C background-correlated matching, rebuilt from each schedule's background circuit; no event identity or dose is supplied to the decoder"
+  },
+  "burst_model": {
+    "t1_tau_rounds_grid": [20, 50],
+    "q_phi_grid": [0.035, 0.075, 0.11],
+    "relaxation": "frozen P1 event channels evaluated at round 8 and decayed exponentially with the cell-specific tau rounds",
+    "phase": "independent per-round Z probability q_phi*sqrt(x0/max(x0))*exp(-elapsed_rounds/1000), composed with the P1 Z channel",
+    "note": "q_phi is a declared simulator parameter, not inferred from a measured frequency shift"
+  },
+  "grid": {
+    "tau_rounds": [20, 50],
+    "q_phi": [0.035, 0.075, 0.11]
+  },
+  "event_banks": [
+    {"seed": 2026120711, "events": 32},
+    {"seed": 2026120712, "events": 32}
+  ],
+  "expected_events": 64,
+  "pre_run_note": "The first two prediction-mode invocations stopped before writing a prediction or sampling outcomes: the freeze initially omitted the explicit event count and the grid axes alias expected by the runner. Both fields are now explicit in the freeze before any prediction or outcome was written; no sampled data were inspected or lost.",
+  "event_generation": "p1core.sample_events(distance=9, onset_window=(0,0)); onset is fixed separately at round 8",
+  "logical_sampling": {
+    "shots_per_event_basis_action_cell": 5000,
+    "bases": ["Z", "X"],
+    "actions": ["base", "hold50"],
+    "trajectory_seed_base": 2026120713,
+    "randomness": "same per-event/per-basis trajectory seed across base/hold schedules and all six parameter cells",
+    "primary_event": "any-output D0C logical failure, i.e. at least one of the two output observables is wrong",
+    "total_logical_trajectories": 7680000
+  },
+  "prediction": {
+    "primary_metric": "per-cell sum Q_any over both bases and all 64 events; predict hold benefit iff Q_hold/Q_base < 1",
+    "estimator": "finite-circuit D0 boundary-chain intensity from the frozen no-fit Q proxy; no fitting to logical outcomes",
+    "prediction_file": "results/s20_grid_validation_prediction.json",
+    "sampling_gate": "all six cell predictions are written and hash-bound before --mode outcomes is permitted"
+  },
+  "analysis": {
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2026120714,
+    "resampling_unit": "paired event identity; the same event resamples are used across actions, bases, and grid cells",
+    "direction_rule": "For each cell, label direction resolved only if its paired 95% D0C ratio interval is wholly on the Q-predicted side of 1; label a contradiction only if wholly on the other side; otherwise unresolved.",
+    "magnitude_rule": "Report the paired event-bootstrap interval of observed aggregate hold/base divided by Q aggregate hold/base. Also flag whether the point ratio-of-ratios lies within [0.5,2]. The factor-two flag is descriptive and does not establish calibration.",
+    "primary_summary": "number of point-sign matches among six cells, resolved direction labels, and cell-specific magnitude ratios/intervals; no post-hoc pooling to rescue a missed cell"
+  },
+  "limits": [
+    "The grid was selected after prior outcome inspection; only the new event bank and logical trajectories are held out.",
+    "A single distance, operation, P1 channel family, and D0C decoder do not establish a general crossover law.",
+    "This is a simulator study, not hardware validation or a measured q_phi calibration."
+  ]
+}

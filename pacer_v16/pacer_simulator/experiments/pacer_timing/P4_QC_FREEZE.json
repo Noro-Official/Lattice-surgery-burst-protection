@@ -1,0 +1,78 @@
+{
+  "source_archive_sha256": "9a78a3dc77d342d77dd4abf9877730082fc1c944d3559c875e3c47e010c9c114",
+  "waveguide_commit": "9848047eda0ca0ae0d68038f6f0a87bd367ebd30",
+  "source_hashes": {
+    "grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+    "upstream_runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+    "upstream_freeze": "4e1d4191656c26ac5930a907007cba5d8f48078c390b69cf4163de13946b98ac",
+    "upstream_source_hashes": {
+      "runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+      "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+      "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+      "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+      "waveguide_cnot": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+      "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+      "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+      "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+      "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+      "waveguide_readout_model": "420987caacfa8e036a8751d121ea9498348f4d28517eca79f3ece6eaa2cd96b9"
+    },
+    "study_driver": "aa05b5c54a10aa116b552cfaadcf98a7a7c58414d7ca7ff9a20bb05a40c4f714",
+    "plateau_channels_module": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee"
+  },
+  "frozen_date": "2026-12-09",
+  "status": "frozen_before_any_calibration_selection_or_outcome_sampling",
+  "driver": "p4_flagship_studies.py (sampling primitive is p1core.run_trajectories, re-implemented to return per-shot outcomes and detector counts; circuits, channels, decoders and background unchanged from DSC)",
+  "selection_history": "Designed 2026-12-09 after DSC (results commit 59ed58b) and the Paper 2 v2 draft, to answer the main referee objections: always-hold with known onset, burst-unaware decoder, distance/bank confound, two-point amplitude dependence. A search of waveguide-please and the December archive found no prior run of these designs at p=1e-3 (S12-B has a Z-only informed-decoder reference and a quiet arm at p=3e-4; det_curve.json has a detection-count curve at 3e-4 without logical outcomes).",
+  "study_id": "PACER-P4-QC-01",
+  "purpose": "Cost of a false alarm: logical failures added by the 50-round hold on burst-free shots at p=1e-3.",
+  "circuit": {
+    "distances": [
+      9,
+      15
+    ],
+    "schedules": "normal and hold50 as in DSC",
+    "background_probability": 0.001,
+    "decoder": "D0C"
+  },
+  "design": {
+    "cells": [
+      {
+        "distance": 9,
+        "shots_per_basis_action": 2000000
+      },
+      {
+        "distance": 15,
+        "shots_per_basis_action": 500000
+      }
+    ],
+    "chunk": 10000,
+    "burst_benefit_per_shot": {
+      "9": 0.007753125,
+      "15": 0.00038984375
+    },
+    "burst_benefit_source": "(normal - hold failures)/(2*64*shots) from R2 plateau_bg1e3 (d=9) and DSC d15s (d=15), both published"
+  },
+  "logical_sampling": {
+    "trajectory_seed_base": 2026120941,
+    "randomness": "same seed per chunk/basis for normal and hold (common random numbers)"
+  },
+  "analysis": {
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2026120942,
+    "resampling_unit": "paired event identity (same draws for every arm and both bases)",
+    "decision_rule": "Excess = hold minus normal quiet failure rate (Z+X), 95% interval by chunk bootstrap. CHEAP at a distance if the upper bound of the excess is at most 1/100 of the burst benefit per shot at that distance (so at least 100 false triggers per true burst before the hold stops paying). Report break-even false alarms per burst = benefit/excess."
+  },
+  "prediction": "Signed: excess >= 0 at both distances; CHEAP at both (S12 at 3e-4 saw 0/800k quiet failures for every schedule).",
+  "limits": [
+    "Quiet cost of the hold alone; trigger false-alarm rates come from P4-TI9.",
+    "Simulator study."
+  ],
+  "amendment_v2": {
+    "date": "2026-12-09",
+    "before_any_outcome": true,
+    "change": "Driver v2 fixes quiet_channels only: v1 took channel shapes from an all-ones dose, outside the readout adapter table, and the smoke check raised 'rate above the adapter table range'. v2 takes the shapes from one real smoke-template impact (seed 9999999) and zeroes every value. No design, seed, shot count, threshold rule or decision rule changed. No calibration, selection or study outcome had run.",
+    "superseded_freeze_sha256": "026c16d7b5c2d66d9d3113e8d2c9431052f01b91c0d3226bcc7f9a276c602292",
+    "superseded_driver_sha256": "b2611726afe0fad0a8222c316fc9917b41a414bc31781b0309521328cb6f4a40"
+  }
+}

@@ -1,0 +1,138 @@
+{
+    "study_id": "PACER-R2-PIPELINE-CLOSURE-01",
+    "status": "frozen_before_prediction_and_outcome_sampling",
+    "frozen_date": "2026-12-08",
+    "purpose": "Pipeline closure after B1. Test whether the current pinned runner reproduces S20 (d=9, tau 30, q_phi 0.02, original banks) once its two identified contract differences from the December s20_run.py are removed, and attribute the B1 discrepancy to each.",
+    "selection_history": "Designed on 2026-12-08 after B1 outcomes and a code comparison with the December archive (sha 9a78a3dc...). Events are S20's and B1's; only trajectories are new.",
+    "grid_rationale": "tau=30 crossed with q_phi 0 and 0.02, the two S20 cells being bridged.",
+    "source_archive_sha256": "9a78a3dc77d342d77dd4abf9877730082fc1c944d3559c875e3c47e010c9c114",
+    "waveguide_commit": "9848047eda0ca0ae0d68038f6f0a87bd367ebd30",
+    "source_hashes": {
+        "grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+        "upstream_runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+        "upstream_freeze": "4e1d4191656c26ac5930a907007cba5d8f48078c390b69cf4163de13946b98ac",
+        "upstream_source_hashes": {
+            "runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+            "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+            "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+            "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+            "waveguide_cnot": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+            "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+            "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+            "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+            "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+            "waveguide_readout_model": "420987caacfa8e036a8751d121ea9498348f4d28517eca79f3ece6eaa2cd96b9"
+        },
+        "study_driver": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee"
+    },
+    "circuit": {
+        "distance": 9,
+        "operation": "S20 lattice-surgery CNOT",
+        "base_schedule": {
+            "pre": 10,
+            "zz": 9,
+            "gap": 0,
+            "xx": 9,
+            "post": 9
+        },
+        "hold_schedule": {
+            "pre": 10,
+            "zz": 59,
+            "gap": 0,
+            "xx": 9,
+            "post": 9
+        },
+        "background_probability": 0.001,
+        "allocation": "all data strong and all ancillas weak under the frozen P1 channel model",
+        "onset_round": 8,
+        "decoder": "D0C background-correlated matching, rebuilt from each schedule's background circuit; no event identity or dose is supplied to the decoder"
+    },
+    "burst_model": {
+        "t1_tau_rounds_grid": [
+            30
+        ],
+        "q_phi_grid": [
+            0.02
+        ],
+        "relaxation": "per arm: onset-round or plateau (row 10 from onset 0) P1 channel amplitude, decayed exp(-elapsed/tau) from round 8",
+        "phase": "independent per-round Z probability q_phi*sqrt(x0/max(x0))*exp(-elapsed_rounds/1000), composed with the P1 Z channel",
+        "note": "q_phi is a declared simulator parameter, not inferred from a measured frequency shift"
+    },
+    "grid": {
+        "tau_rounds": [
+            30
+        ],
+        "q_phi": [
+            0.02
+        ]
+    },
+    "event_banks": [
+        {
+            "events": 32,
+            "seed": 5000501
+        },
+        {
+            "events": 32,
+            "seed": 6000601
+        }
+    ],
+    "expected_events": 64,
+    "pre_run_note": "Same pinned grid runner as F1, B1 and BQ1; the driver sets per-arm background, amplitude read and arm-specific cache/output paths.",
+    "event_generation": "p1core.sample_events(distance=9, onset_window=(0,0)); onset is fixed separately at round 8",
+    "logical_sampling": {
+        "shots_per_event_basis_action_cell": 5000,
+        "bases": [
+            "Z",
+            "X"
+        ],
+        "actions": [
+            "base",
+            "hold50"
+        ],
+        "trajectory_seed_base": 2026120851,
+        "randomness": "Same per-event/per-basis trajectory seed across base/hold and across the three new arms.",
+        "primary_event": "any-output D0C logical failure, i.e. at least one of the two output observables is wrong",
+        "total_logical_trajectories": 3840000,
+        "shots_per_event_basis_action": 5000
+    },
+    "prediction": {
+        "primary_metric": "per-cell sum Q_any over both bases and all 64 events; predict hold benefit iff Q_hold/Q_base < 1",
+        "estimator": "finite-circuit D0 boundary-chain intensity from the frozen no-fit Q proxy; no fitting to logical outcomes",
+        "prediction_file": "results/r2_<arm>_prediction.json",
+        "sampling_gate": "Each arm's Q prediction is written and hash-bound before that arm's outcomes."
+    },
+    "analysis": {
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 2026120852,
+        "resampling_unit": "paired event identity; the same event resamples are used across actions, bases, and grid cells",
+        "direction_rule": "For each cell, label direction resolved only if its paired 95% D0C ratio interval is wholly on the Q-predicted side of 1; label a contradiction only if wholly on the other side; otherwise unresolved.",
+        "magnitude_rule": "Report the paired event-bootstrap interval of observed aggregate hold/base divided by Q aggregate hold/base. Also flag whether the point ratio-of-ratios lies within [0.5,2]. The factor-two flag is descriptive and does not establish calibration.",
+        "primary_summary": "Per-cell aggregate and basis ratios, directional decisions, observed/Q ratio intervals, and the two-cell result; no post-hoc pooling to rescue a missed cell.",
+        "closure_rule": "Closure arm plateau_bg3e4 REPRODUCES S20 if its paired 95% hold/base interval includes S20's 0.276 AND its base failure rate is within a factor 1.5 of S20's 0.00748 (23,940 failures / 3.2M shots). Otherwise NOT REPRODUCED: a further unidentified difference exists, and no S20-S22 number may be cited until it is found.",
+        "attribution_rule": "Report all four corners (B1 included). Amplitude effect = plateau vs onset at fixed background; background effect = 3e-4 vs 1e-3 at fixed amplitude. The scientifically primary cell for the paper is plateau_bg1e3 (S20's burst at the field-standard background): only a resolved interval below 1 there supports a hold benefit at p = 1e-3."
+    },
+    "limits": [
+        "Post-hoc diagnostic designed after B1 outcomes.",
+        "Background for S20 is inferred from sibling scripts.",
+        "Simulator study; not hardware validation."
+    ],
+    "identified_differences": {
+        "amplitude": "Current runner: P1 channel value in the onset round (first round of the ~5-round ramp). S20 freeze and December S11-C/S12/S16 code: plateau excess read 10 rounds after an onset at round 0. Measured on bank 5000501: ancilla Pauli ~2.4x, reset ~3x, report ~3x, Pauli-Z ~13x larger at plateau.",
+        "background": "Current runner: p = 1e-3. December s12_run.py, s15_run.py, s16_run.py hard-code P_BG = 3e-4; s20_run.py (sha 6c4ea4ac...) is not in the archive, so its value is inferred."
+    },
+    "arms": {
+        "onset_bg1e3": "B1 (results commit 21e55df); not re-run",
+        "plateau_bg1e3": "plateau amplitude, background 1e-3",
+        "onset_bg3e4": "onset amplitude, background 3e-4",
+        "plateau_bg3e4": "plateau amplitude, background 3e-4 (closure arm)"
+    },
+    "s20_reference": {
+        "hold_over_base": 0.276,
+        "ci": [
+            0.126,
+            0.594
+        ],
+        "base_failure_rate": 0.00748125,
+        "source": "pacer_december/s20_scan.json key P"
+    }
+}

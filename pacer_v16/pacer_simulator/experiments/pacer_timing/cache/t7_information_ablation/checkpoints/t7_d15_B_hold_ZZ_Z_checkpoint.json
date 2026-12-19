@@ -1,0 +1,3698 @@
+{
+  "identity": {
+    "study_id": "PACER-T7-M1-TEMPORAL-INFORMATION-ABLATION-01",
+    "freeze_sha256": "e8cafc4b10ab408297bfdcc29d6c5bb7835ef334b62590297a528c099ecf253a",
+    "m1_freeze_sha256": "e66cd9145a2d435f10580f073f9b84179ef379068d3c2cb6f4084f9b74b0eabf",
+    "m1_selection_sha256": "e1efbf765b57a0d5af6b265887c559b6c785f4aeafeb36f5485734c76599997a",
+    "distance": 15,
+    "arm": "B_hold_ZZ",
+    "basis": "Z",
+    "selected_bank_sha256": "5b407412f823523dc02533c7dc5dda91e569a07b086092624f38c32fe5ea2a10",
+    "shots_per_event_condition": 10000
+  },
+  "rows_by_condition": {
+    "burst": [
+      {
+        "event_index": 0,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 784031466,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 1,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1015704579,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9957,
+            0,
+            43,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9957,
+            0,
+            43,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 2,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 297088476,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9949,
+            0,
+            51,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9949,
+            0,
+            51,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 793473031,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9941,
+            0,
+            59,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9941,
+            0,
+            59,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 4,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 389254866,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9948,
+            0,
+            52,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9948,
+            0,
+            52,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 5,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 530263846,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 6,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 413800677,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9955,
+            0,
+            45,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9955,
+            0,
+            45,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 7,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 339034451,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9961,
+            0,
+            39,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9961,
+            0,
+            39,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 8,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 179379627,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9959,
+            0,
+            41,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9959,
+            0,
+            41,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 9,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 747885545,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9950,
+            0,
+            50,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9950,
+            0,
+            50,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 10,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 383871230,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9955,
+            0,
+            45,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9955,
+            0,
+            45,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 11,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 92063586,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9951,
+            0,
+            49,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9951,
+            0,
+            49,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 12,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 169652189,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9968,
+            0,
+            32,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9968,
+            0,
+            32,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 13,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 160389199,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9946,
+            0,
+            54,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9946,
+            0,
+            54,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 14,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 871254889,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9955,
+            0,
+            45,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9955,
+            0,
+            45,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 15,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 909370795,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9962,
+            0,
+            38,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9962,
+            0,
+            38,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 16,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1026293379,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9975,
+            0,
+            25,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9975,
+            0,
+            25,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 17,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 1057638842,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9961,
+            0,
+            39,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9961,
+            0,
+            39,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 18,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 173528414,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9951,
+            0,
+            49,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9951,
+            0,
+            49,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 19,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 547766168,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 20,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 532103169,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9966,
+            0,
+            34,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9966,
+            0,
+            34,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 21,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 651628751,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9959,
+            0,
+            41,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9959,
+            0,
+            41,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 22,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 69326001,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9954,
+            0,
+            46,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9954,
+            0,
+            46,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 23,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 515730592,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9963,
+            0,
+            37,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9963,
+            0,
+            37,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 24,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 365935269,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9951,
+            0,
+            49,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9951,
+            0,
+            49,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 25,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 544830368,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9957,
+            0,
+            43,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9957,
+            0,
+            43,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 26,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 953677753,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9959,
+            0,
+            41,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9959,
+            0,
+            41,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 27,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 261155641,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9969,
+            0,
+            31,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9969,
+            0,
+            31,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 28,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 772999417,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9947,
+            0,
+            53,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9947,
+            0,
+            53,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 29,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1066155782,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9958,
+            0,
+            42,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9958,
+            0,
+            42,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 30,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1053774048,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9956,
+            0,
+            44,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9956,
+            0,
+            44,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 31,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 303671184,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 32,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 726057427,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9950,
+            0,
+            50,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9950,
+            0,
+            50,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 33,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 421141132,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9976,
+            0,
+            24,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9976,
+            0,
+            24,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 34,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 944264227,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9955,
+            0,
+            45,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9955,
+            0,
+            45,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 35,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 183473664,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 36,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 782815525,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9954,
+            0,
+            46,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9954,
+            0,
+            46,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 37,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 154653781,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9970,
+            0,
+            30,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9970,
+            0,
+            30,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 38,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 377073382,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9946,
+            0,
+            54,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9946,
+            0,
+            54,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 39,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 642108761,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 40,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1026189239,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9939,
+            0,
+            61,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9939,
+            0,
+            61,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 41,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 697750153,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9950,
+            0,
+            50,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9950,
+            0,
+            50,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 42,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 434030943,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9949,
+            0,
+            51,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9949,
+            0,
+            51,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 43,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 991738348,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 44,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 361493102,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9966,
+            0,
+            34,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9966,
+            0,
+            34,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 45,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 146585303,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 46,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 595013184,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 47,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 158017958,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9966,
+            0,
+            34,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9966,
+            0,
+            34,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 48,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 263322117,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 49,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 79964487,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9952,
+            0,
+            48,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9952,
+            0,
+            48,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 50,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 318143561,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9949,
+            0,
+            51,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9949,
+            0,
+            51,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 51,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 900094534,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9975,
+            0,
+            25,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9975,
+            0,
+            25,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 52,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 446511197,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 53,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 728208755,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9970,
+            0,
+            30,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9970,
+            0,
+            30,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 54,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1007714113,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9932,
+            0,
+            68,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9932,
+            0,
+            68,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 55,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 924561867,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 56,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 149271150,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9970,
+            0,
+            30,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9970,
+            0,
+            30,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 57,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 243679985,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9967,
+            0,
+            33,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9967,
+            0,
+            33,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 58,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 640462956,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9967,
+            0,
+            33,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9967,
+            0,
+            33,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 59,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 971970352,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9959,
+            0,
+            41,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9959,
+            0,
+            41,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 60,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 785894094,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9973,
+            0,
+            27,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9973,
+            0,
+            27,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 61,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 1040272673,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 62,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 498647331,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9966,
+            0,
+            34,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9966,
+            0,
+            34,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 63,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 453415626,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9968,
+            0,
+            32,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9968,
+            0,
+            32,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 64,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 529426720,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9972,
+            0,
+            28,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9972,
+            0,
+            28,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 65,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 959929454,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 66,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 555439737,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9954,
+            0,
+            46,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9954,
+            0,
+            46,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 67,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 762875876,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9957,
+            0,
+            43,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9957,
+            0,
+            43,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 68,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 187406118,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9973,
+            0,
+            27,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9973,
+            0,
+            27,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 69,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 343308464,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9977,
+            0,
+            23,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9977,
+            0,
+            23,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 70,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 219188088,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9949,
+            0,
+            51,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9949,
+            0,
+            51,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 71,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 765726503,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9964,
+            0,
+            36,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 72,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 1049703847,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9940,
+            0,
+            60,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9940,
+            0,
+            60,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 73,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 756989100,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9976,
+            0,
+            24,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9976,
+            0,
+            24,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 74,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1024883180,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9967,
+            0,
+            33,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9967,
+            0,
+            33,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 75,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 167577531,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9937,
+            0,
+            63,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9937,
+            0,
+            63,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 76,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 986924450,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9960,
+            0,
+            40,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 77,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 46430011,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9975,
+            0,
+            25,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9975,
+            0,
+            25,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 78,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 506743170,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9928,
+            0,
+            72,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9928,
+            0,
+            72,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 79,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 698876758,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9969,
+            0,
+            31,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9969,
+            0,
+            31,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 80,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 415248320,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 81,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 504183394,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9961,
+            0,
+            39,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9961,
+            0,
+            39,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 82,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 684937101,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9974,
+            0,
+            26,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9974,
+            0,
+            26,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 83,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 946367615,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9956,
+            0,
+            44,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9956,
+            0,
+            44,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 84,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 822453271,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 85,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 429841961,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9963,
+            0,
+            37,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9963,
+            0,
+            37,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 86,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 875654268,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9957,
+            0,
+            43,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9957,
+            0,
+            43,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 87,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 315893038,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9971,
+            0,
+            29,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 88,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 1047142994,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9967,
+            0,
+            33,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9967,
+            0,
+            33,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 89,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 67121496,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9970,
+            0,
+            30,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9970,
+            0,
+            30,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 90,
+        "event_bank_seed": 2026121218,
+        "trajectory_seed": 575473274,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9969,
+            0,
+            31,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9969,
+            0,
+            31,
+            0
+          ]
+        }
+      },
+      {
+        "event_index": 91,
+        "event_bank_seed": 2026121217,
+        "trajectory_seed": 107261008,
+        "shots": 10000,
+        "decoder_counts": {
+          "full": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        },
+        "paired_any_vs_full": {
+          "zz_cut": [
+            10000,
+            0,
+            0,
+            0
+          ],
+          "matched_control": [
+            9965,
+            0,
+            35,
+            0
+          ]
+        }
+      }
+    ],
+    "quiet": []
+  }
+}

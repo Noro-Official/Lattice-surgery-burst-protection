@@ -1,0 +1,160 @@
+{
+    "study_id": "PACER-F1-SEVERITY-STRATIFIED-REPLICATION-01",
+    "status": "frozen_before_prediction_strata_and_outcome_sampling",
+    "frozen_date": "2026-12-07",
+    "purpose": "Decide whether the d=9 hold benefit at q_phi=0.02 reported by S20 (tau 30 and 100) or the harm seen on the Dec 7 fresh bank (tau 20 and 50) is the general result, by testing on a 256-event fresh bank stratified by a pre-outcome dose measure. Hypothesis: hold harms typical (low-dose) impacts and helps severe (high-dose) ones.",
+    "selection_history": "Conditions chosen after inspecting S20 and the Dec 7 low-phase follow-up, including an outcome-ranked per-event split of the Dec 7 bank. Only the event bank, trajectories, and the dose-strata rule are new and held out. Not blind condition selection.",
+    "grid_rationale": "q_phi=0.02 crossed with tau_T1=20, 30, 50 rounds; tau=30 reproduces the S20 condition and is primary.",
+    "source_archive_sha256": "9a78a3dc77d342d77dd4abf9877730082fc1c944d3559c875e3c47e010c9c114",
+    "waveguide_commit": "9848047eda0ca0ae0d68038f6f0a87bd367ebd30",
+    "source_hashes": {
+        "grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+        "upstream_runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+        "upstream_freeze": "4e1d4191656c26ac5930a907007cba5d8f48078c390b69cf4163de13946b98ac",
+        "upstream_source_hashes": {
+            "runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+            "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+            "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+            "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+            "waveguide_cnot": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+            "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+            "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+            "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+            "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+            "waveguide_readout_model": "420987caacfa8e036a8751d121ea9498348f4d28517eca79f3ece6eaa2cd96b9"
+        },
+        "study_driver": "b7b6f27fd475345a9d484241774e3f3dc05f2b8d732e5e18a5be6c7cd51734a3",
+        "stratified_analysis": "227d2f1d50c67df12e97df9a61c10e131b65a3ab6b9726013220b5b2b76c5ff4"
+    },
+    "circuit": {
+        "distance": 9,
+        "operation": "S20 lattice-surgery CNOT",
+        "base_schedule": {
+            "pre": 10,
+            "zz": 9,
+            "gap": 0,
+            "xx": 9,
+            "post": 9
+        },
+        "hold_schedule": {
+            "pre": 10,
+            "zz": 59,
+            "gap": 0,
+            "xx": 9,
+            "post": 9
+        },
+        "background_probability": 0.001,
+        "allocation": "all data strong and all ancillas weak under the frozen P1 channel model",
+        "onset_round": 8,
+        "decoder": "D0C background-correlated matching, rebuilt from each schedule's background circuit; no event identity or dose is supplied to the decoder"
+    },
+    "burst_model": {
+        "t1_tau_rounds_grid": [
+            20,
+            30,
+            50
+        ],
+        "q_phi_grid": [
+            0.02
+        ],
+        "relaxation": "frozen P1 event channels evaluated at round 8 and decayed exponentially with the cell-specific tau rounds",
+        "phase": "independent per-round Z probability q_phi*sqrt(x0/max(x0))*exp(-elapsed_rounds/1000), composed with the P1 Z channel",
+        "note": "q_phi is a declared simulator parameter, not inferred from a measured frequency shift"
+    },
+    "grid": {
+        "tau_rounds": [
+            20,
+            30,
+            50
+        ],
+        "q_phi": [
+            0.02
+        ]
+    },
+    "event_banks": [
+        {
+            "events": 32,
+            "seed": 2026120801
+        },
+        {
+            "events": 32,
+            "seed": 2026120802
+        },
+        {
+            "events": 32,
+            "seed": 2026120803
+        },
+        {
+            "events": 32,
+            "seed": 2026120804
+        },
+        {
+            "events": 32,
+            "seed": 2026120805
+        },
+        {
+            "events": 32,
+            "seed": 2026120806
+        },
+        {
+            "events": 32,
+            "seed": 2026120807
+        },
+        {
+            "events": 32,
+            "seed": 2026120808
+        }
+    ],
+    "expected_events": 256,
+    "pre_run_note": "F1 reuses the unchanged hash-pinned grid runner. Order: predict (Q, hash-bound), strata (dose terciles written before outcomes), outcomes, then the frozen stratified analysis.",
+    "event_generation": "p1core.sample_events(distance=9, onset_window=(0,0)); onset is fixed separately at round 8",
+    "logical_sampling": {
+        "shots_per_event_basis_action_cell": 2500,
+        "bases": [
+            "Z",
+            "X"
+        ],
+        "actions": [
+            "base",
+            "hold50"
+        ],
+        "trajectory_seed_base": 2026120811,
+        "randomness": "Same per-event/per-basis trajectory seed across base/hold schedules and both low-phase duration cells.",
+        "primary_event": "any-output D0C logical failure, i.e. at least one of the two output observables is wrong",
+        "total_logical_trajectories": 7680000,
+        "shots_per_event_basis_action": 2500
+    },
+    "prediction": {
+        "primary_metric": "per-cell sum Q_any over both bases and all 64 events; predict hold benefit iff Q_hold/Q_base < 1",
+        "estimator": "finite-circuit D0 boundary-chain intensity from the frozen no-fit Q proxy; no fitting to logical outcomes",
+        "prediction_file": "results/f1_severity_replication_prediction.json",
+        "sampling_gate": "Both low-phase predictions are written and hash-bound before --mode outcomes is permitted."
+    },
+    "analysis": {
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 2026120813,
+        "resampling_unit": "paired event identity; the same event resamples are used across actions, bases, and grid cells",
+        "direction_rule": "For each cell, label direction resolved only if its paired 95% D0C ratio interval is wholly on the Q-predicted side of 1; label a contradiction only if wholly on the other side; otherwise unresolved.",
+        "magnitude_rule": "Report the paired event-bootstrap interval of observed aggregate hold/base divided by Q aggregate hold/base. Also flag whether the point ratio-of-ratios lies within [0.5,2]. The factor-two flag is descriptive and does not establish calibration.",
+        "primary_summary": "Per-cell aggregate and basis ratios, directional decisions, observed/Q ratio intervals, and the two-cell result; no post-hoc pooling to rescue a missed cell.",
+        "stratified_bootstrap_seed": 2026120812,
+        "primary_cell": "tau30_q020",
+        "primary_estimand": "per-stratum hold-minus-base any-output failure risk, both bases pooled with equal shots, paired event bootstrap within stratum (20,000 draws)",
+        "hypotheses": {
+            "H1": "low-dose tercile at tau30: hold harms (95% risk-difference interval wholly above 0)",
+            "H2": "high-dose tercile at tau30: hold helps (95% risk-difference interval wholly below 0)"
+        },
+        "consequence_rule": "If H2 fails at tau30, remove the S20 low-dephasing hold benefit from the manuscript claims. If H1 and H2 both pass, state the hold as severity-conditional and require a severity gate. tau20/tau50 and all-event ratios are secondary and reported in full."
+    },
+    "limits": [
+        "The q_phi=0.02 conditions were selected after inspecting prior outcomes; only the new event bank and logical trajectories are held out.",
+        "A single distance, operation, P1 channel family, and D0C decoder do not establish a general crossover law.",
+        "This is a simulator study, not hardware validation or a measured q_phi calibration.",
+        "Dose x0.max() is simulator-known, not a hardware witness; F2 tests a syndrome-visible substitute."
+    ],
+    "stratification": {
+        "dose": "x0.max() of each regenerated event channel vector (the S22 severity statistic), computed from event inputs only",
+        "rule": "terciles by rank of dose over the 256 events (ties broken by event index): low 85, middle 85, high 86",
+        "file": "results/f1_dose_strata.json, written by --mode strata before any outcome sampling; --mode outcomes refuses to run without it"
+    }
+}

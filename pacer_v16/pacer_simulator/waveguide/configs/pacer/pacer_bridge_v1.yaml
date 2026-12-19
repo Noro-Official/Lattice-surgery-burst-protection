@@ -1,0 +1,325 @@
+schema_name: pacer_bridge_v1_config.schema.json
+protocol_id: PACER_PHYSICAL_BRIDGE_V1_PROGRAM
+id: pacer_bridge_v1_20260918
+
+# ---------------------------------------------------------------------------
+# Literature registry.  Every uncalibrated coefficient carries a prior range
+# and a source.  "calibrated" entries are solved against the named target.
+# ---------------------------------------------------------------------------
+sources:
+  iaia2022: "Iaia et al., Phonon downconversion to suppress correlated errors in superconducting qubits, Nat. Commun. 13, 6425 (2022); arXiv:2203.06586"
+  mcewen2021: "McEwen et al., Resolving catastrophic error bursts from cosmic rays in large arrays of superconducting qubits, Nat. Phys. 18, 107 (2022); arXiv:2104.05219"
+  mcewen2024: "McEwen et al., Resisting high-energy impact events through gap engineering in superconducting qubit arrays, PRL 133, 240601 (2024); arXiv:2402.15644"
+  harrington2024: "Harrington et al., Synchronous detection of cosmic rays and correlated errors in superconducting qubit arrays, Nat. Commun. (2025); arXiv:2402.03208"
+  kurilovich2025: "Kurilovich et al., Correlated error bursts in a gap-engineered superconducting qubit array, PRX (2025); arXiv:2506.18228"
+  catelani2011: "Catelani et al., Relaxation and frequency shifts induced by quasiparticles in superconducting qubits, PRB 84, 064517 (2011)"
+
+priors:
+  substrate_sound_speed_mm_s: {fixed: 6.0e6, source: iaia2022, note: "c_s in Si used for boundary-limited diffusion D=c_s d"}
+  substrate_thickness_mm: {range: [0.35, 0.725], scale: linear, source: "iaia2022 (0.525 mm); harrington2024 (0.35 mm)"}
+  cu_transmission: {range: [0.1, 0.6], scale: linear, source: "declared acoustic-mismatch prior; lower-bounded by iaia2022 check"}
+  recombination_hz: {range: [7.0e6, 1.6e7], scale: log, source: "kurilovich2025 r = 1/(88+-12 ns); mcewen2024 r ~ 1e7 s^-1"}
+  trapping_hz: {range: [30.0, 1500.0], scale: log, source: "mcewen2024 s ~ 700 s^-1, literature 10-1e3; harrington2024 recovery 0.7-6 ms"}
+  qubit_frequency_hz: {range: [5.9e9, 6.5e9], scale: linear, source: kurilovich2025}
+  gap_mean_hz: {range: [45.0e9, 55.0e9], scale: linear, source: "kurilovich2025 Delta/h = 52 GHz"}
+  broadening_hz: {range: [1.0e6, 5.0e7], scale: log, source: "mcewen2024 Eq. 1 regulariser; restricted to above-threshold branch"}
+  tunnelling_prefactor: {range: [1.0, 2.0], scale: linear, source: "mcewen2024 Eq. 1 neglects reverse-lead tunnelling; catelani2011 closed form is 2x"}
+  cold_qp_energy_hz: {range: [0.4e9, 1.2e9], scale: linear, source: "declared cold-QP energy scale 19-58 mK; checked against mcewen2024 no-T1-burst observation"}
+  hot_energy_fraction: {range: [0.15, 0.4], scale: linear, source: "declared; kurilovich2025 App. F t^(-2/9) cooling"}
+  weak_gap_shift_coefficient: {range: [0.25, 1.0], scale: linear, source: "catelani2011 order-unity coefficient; Eq. G1 invalid for dDelta < hf"}
+  rep_code_baseline_detection: {range: [0.05, 0.15], scale: linear, source: "declared Willow repetition-code baseline"}
+  cycle_time_s: {fixed: 1.1e-6, source: "kurilovich2025 QEC cycle ~1 us (944 ns interleaved)"}
+  # Bridge V2 only (cooling_model: cutoff_distribution)
+  excitation_threshold_note: {fixed: 0, source: "kurilovich2025 App. F / Fig. 11 place the excitation threshold at dDelta; the energy-conserving alternative dDelta + hf is carried as a declared model variant"}
+  spectral_index: {range: [0.0, 0.45], scale: linear, source: "declared injected-QP spectral index; normalisable with the BCS density of states"}
+  initial_cutoff_hz: {range: [15.0e9, 120.0e9], scale: log, source: "declared initial hot-QP energy scale, below the pair-breaking energy 2*Delta ~ 104 GHz"}
+  hot_fraction: {range: [0.02, 0.5], scale: linear, source: "declared fraction of the impact-generated population that is initially above the gap-engineering barrier"}
+
+calibration_targets:
+  decoupling:
+    source: kurilovich2025
+    circuit_ii_detection_maximum_shift_hz: 2.9e6
+    injection_shift_hz: 1.0e6
+    circuit_i_rise: 0.17
+    circuit_iii_rise: 0.02
+    # V1.1 amendment only (echo_model: power_law)
+    second_injection_shift_hz: 2.0e6
+    circuit_iii_second_rise: 0.05
+  frequency_shift_peak:
+    source: "kurilovich2025 Fig. 8"
+    median_peak_abs_shift_hz: 2.0e6
+  burst_footprint:
+    source: "kurilovich2025 Fig. 8"
+    shift_threshold_hz: 2.0e5
+    median_burst_size_qubits: 15
+  strong_gap_t1_burst:
+    source: "kurilovich2025 App. D"
+    duration_s: 35.0e-6
+
+reproduction_checks:
+  # Tolerances declared before the joint prior sweep.  The echo injection
+  # nominal value (0.075 at 2 MHz) was observed while implementing the bridge,
+  # before this tolerance was written; it is disclosed in the receipt.
+  injection_2mhz_standard: {source: kurilovich2025, observed_rise: 0.35, relative_tolerance: 0.3, kind: predictive}
+  injection_2mhz_echo: {source: kurilovich2025, observed_rise: 0.05, relative_tolerance: 0.3, kind: predictive}
+  shift_recovery_time: {source: kurilovich2025, observed_s: 1.0e-3, band_s: [0.3e-3, 3.0e-3], kind: predictive, definition: "median over events of time for epicentral |df| to fall below 10% of its peak"}
+  strong_gap_no_t1_at_100us: {source: mcewen2024, max_excess_decay_probability: 0.01, sampling_idle_s: 1.0e-6, sample_time_s: 100.0e-6, kind: predictive, definition: "array-mean excess 1-us decay probability at t=100 us, strong gap engineering, median event"}
+  weak_gap_t1_degraded_at_100us: {source: mcewen2024, min_excess_decay_probability: 0.05, sampling_idle_s: 1.0e-6, sample_time_s: 100.0e-6, kind: predictive, definition: "epicentral excess 1-us decay probability at t=100 us, weak gap engineering (5 GHz), median event"}
+  # v1_2 amendment checks (declared after v1/v1_1 sweep failure; see model_versions)
+  strong_gap_no_t1_at_1ms: {source: mcewen2024, max_excess_decay_probability: 0.01, sampling_idle_s: 1.0e-6, sample_time_s: 1.0e-3, kind: predictive, definition: "array-mean excess 1-us decay probability at t=1 ms, strong gap engineering, median event; ms scale resolved by 100-us sampling"}
+  strong_gap_t1_tail_shape: {source: kurilovich2025, probe_time_s: 100.0e-6, max_exponential_duration_s: 50.0e-6, kind: predictive, definition: "hot-QP T1 excess at 100 us relative to its peak must not exceed exp(-100/50), the upper end of t_T1 = 35 +- 15 us"}
+  # Observable-level excitation constraints (replaces the earlier invented
+  # one-sided duration-ratio test, which the experiment cannot bound above).
+  relaxation_burst_duration: {source: kurilovich2025, band_s: [20.0e-6, 50.0e-6], kind: predictive, definition: "hot-QP T1 burst 1/e duration; Kurilovich t_T1 = 35 +- 15 us"}
+  excitation_burst_duration_censored: {source: kurilovich2025, max_duration_s: 5.0e-6, kind: predictive, definition: "hot-QP P1 burst 1/e duration; Kurilovich report t_P1 <= 5 us at their time resolution (censored upper bound)"}
+  excitation_relaxation_amplitude_ratio: {source: kurilovich2025, band: [0.25, 1.0], kind: predictive, definition: "peak excitation error count over peak relaxation error count; Kurilovich report a factor of about 2 fewer excitation errors"}
+  recovery_classes_within_trap_prior: {source: harrington2024, fast_s: 0.7e-3, slow_s: 6.0e-3, kind: consistency}
+  # Held-out observable: declared before evaluation, never used in calibration.
+  heldout_t1_to_phase_burst_size_ratio: {source: kurilovich2025, band: [0.35, 0.95], probe_time_s: 2.0e-6, sampling_idle_s: 1.0e-6, phase_threshold_hz: 2.0e5, kind: predictive_heldout, definition: "median over events of (expected simultaneous T1 errors in a 1 us sample at the burst peak) / (number of qubits with |df| >= 200 kHz); Kurilovich report median T1 burst 9 qubits versus median Ramsey burst 15, a ratio near 0.6"}
+  backside_cu_flux_reduction: {source: iaia2022, min_factor: 20.0, delay_s: 30.0e-6, distance_mm: [4.0, 6.0], bare_exit_time_s: 60.0e-6, chip_size_mm: 8.0, island_coverage: 0.64, kind: predictive_lower_bound, note: "(200 um)^2 islands on 250 um lattice homogenised; injector at perimeter mid-edge"}
+
+calibration_geometry:
+  chip_size_mm: 14.0
+  cell_mm: 0.2
+  grid_columns: 10
+  grid_rows: 6
+  pitch_mm: 1.15
+  event_count: 96
+  energy_keV: [50.0, 1000.0]
+  energy_scale: log
+  seed: 20260918
+
+model_versions:
+  - id: v1_declared
+    echo_model: phase_exposure
+    excluded_checks: [strong_gap_no_t1_at_1ms, strong_gap_t1_tail_shape]
+    note: "as declared before the prior sweep"
+  - id: v1_1_echo_power_law
+    echo_model: power_law
+    excluded_checks: [strong_gap_no_t1_at_1ms, strong_gap_t1_tail_shape]
+    note: "amendment after v1 nominal echo injection check failed (0.075 vs 0.05): Kurilovich attribute the echo residual to shift-induced gate errors, so it is replaced by an empirical power law calibrated on both injection points; the echo check becomes a calibration, not a prediction"
+
+  - id: v1_2_reconciled_mcewen_observable
+    echo_model: power_law
+    excluded_checks: [strong_gap_no_t1_at_100us]
+    note: "amendment after v1_1 failed on all 48 draws solely on the McEwen 100-us proxy. Kurilovich et al. (App. D) state that 100-us sampling was insufficient to capture ~10-us strong-gap T1 bursts, so the McEwen observable is moved to 1 ms and a Kurilovich tail-shape bound is added. Declared before the v1_2 sweep; post hoc relative to v1/v1_1."
+
+  - id: v2_energy_resolved_cutoff
+    echo_model: power_law
+    cooling_model: cutoff_distribution
+    excitation_threshold: paper
+    note: "Bridge V2 minimal extension: the single effective temperature is replaced by an energy-resolved hot population with a cooling upper cutoff (Kurilovich App. F t^(-2/9)). Every reproduction check applies, including the retired McEwen 100-us proxy; the P1/T1 separation is never used in calibration, so it is a pure prediction."
+  - id: v2_energy_resolved_cutoff_energy_conserving
+    echo_model: power_law
+    cooling_model: cutoff_distribution
+    excitation_threshold: energy_conserving
+    note: "declared sensitivity: excitation threshold dDelta + hf from energy conservation rather than the dDelta stated by Kurilovich et al."
+  - id: v1_3_exponential_cooling_bracket
+    echo_model: power_law
+    cooling_model: exponential
+    excluded_checks: [strong_gap_no_t1_at_100us]
+    note: "bracketing variant after v1_2 failed the declared tail-shape bound on all draws; hot-QP energy relaxes exponentially. Primary for the design study only if admissible; v1_2 is carried as the heavy-tail sensitivity."
+
+prior_sweep:
+  draws: 48
+  method: latin_hypercube
+  seed: 20260919
+  carried_forward_draws: 6
+  carry_rule: "first admissible draws in Latin-hypercube order, plus the nominal draw"
+
+nominal_draw:
+  substrate_thickness_mm: 0.525
+  cu_transmission: 0.3
+  recombination_hz: 1.1363636e7
+  trapping_hz: 300.0
+  qubit_frequency_hz: 6.0e9
+  gap_mean_hz: 52.0e9
+  broadening_hz: 1.0e7
+  tunnelling_prefactor: 1.0
+  cold_qp_energy_hz: 0.8e9
+  hot_energy_fraction: 0.25
+  weak_gap_shift_coefficient: 0.5
+  rep_code_baseline_detection: 0.10
+  spectral_index: 0.25
+  initial_cutoff_hz: 60.0e9
+  hot_fraction: 0.15
+
+# ---------------------------------------------------------------------------
+# Design study.
+# ---------------------------------------------------------------------------
+platforms:
+  - {id: strong_ge_dd_standard, gap_difference_hz: 12.0e9, decoupling: standard, source: "kurilovich2025 Willow circuit (i)"}
+  - {id: strong_ge_dd_echo, gap_difference_hz: 12.0e9, decoupling: echo, source: "kurilovich2025 circuit (iii)"}
+  - {id: weak_ge_dd_standard, gap_difference_hz: 5.0e9, decoupling: standard, source: "mcewen2024 weak gap engineering"}
+
+feasibility:
+  samples: 4096
+  seed: 20260925
+  refine_starts: 8
+  refine_iterations: 400
+  cooling_models: [power_law, exponential]
+  scenarios:
+    - {id: declared_box, widen: 1.0}
+    - {id: widened_box_10x, widen: 10.0}
+  targets:
+    duration_us: 35.0
+    duration_band_s: [20.0e-6, 50.0e-6]
+    tail_probe_s: 100.0e-6
+    tail_scale_s: 50.0e-6
+    max_excitation_duration_s: 5.0e-6
+
+design_study:
+  chip_size_mm: 16.0
+  cell_mm: 0.2
+  pitch_mm: 1.15
+  distance: 5
+  absorber_area_fraction: 0.20
+  design_ids: [uniform_lattice, patch_underlay, perimeter_ring, stripes_x, stripes_y, patch_moat, center_cross, corner_blocks, patch_checker]
+  reference_design: no_absorber
+  energy_keV: [50.0, 1000.0]
+  energy_scale: log
+  impact_region: full_chip
+  cycle_time_s: 1.1e-6
+  max_cycles: 65536
+  background_probability: 0.001
+  background_semantics: per_declared_operation_or_tick
+  services: [css_rotated, xzzx_rotated]
+  bases: [X, Z]
+  exposure_metric: "patch-sum time-integrated excess x_qp over max_cycles; decoder-blind"
+  endpoint: "burst-attributable logical failures L = sum_bins n_k (eps_k - eps_bg), primary fixed background-calibrated matcher"
+  secondary_decoder: snapshot_informed_matcher
+  snapshot_rounds_factor: 2
+  sampling_mass_threshold: 0.001
+  tail_slope_mass_window: [0.001, 0.03]
+  sampling_mass_threshold_note: "bins whose per-round transport Pauli mass is below this for every design are not sampled; their coupling bound cycles*mass is reported as truncation"
+  root_seed: 20260920
+  seeds: {development: 20260921, holdout: 20260922, boundary: 20260923, mechanism: 20260924}
+  mechanism: {events: 24}
+  development_events: 24
+  pilot_platforms: [strong_ge_dd_standard, strong_ge_dd_echo, weak_ge_dd_standard]
+  sampling: {batch_shots: 4096, max_shots: 32768, min_failures: 200, background_shots: 1048576}
+  draw_selection:
+    # Primary: exponential-cooling bracket; sensitivity: t^(-2/9) heavy-tail bracket.
+    # Both fail only the hot-QP kinetics checks (see calibration receipt).
+    pilot:
+      - {version_id: v1_3_exponential_cooling_bracket, role: primary, draw_ids: [nominal]}
+      - {version_id: v1_2_reconciled_mcewen_observable, role: heavy_tail_sensitivity, draw_ids: [nominal]}
+    evaluate:
+      - {version_id: v1_3_exponential_cooling_bracket, role: primary, draw_ids: [nominal]}
+      - {version_id: v1_2_reconciled_mcewen_observable, role: heavy_tail_sensitivity, draw_ids: [nominal]}
+      - {version_id: v1_3_exponential_cooling_bracket, role: prior_sensitivity, draw_ids: [lhs_000]}
+  holdout:
+    # Re-specified after the pilot (m_Q = m_E in every row; Delta holdout degenerate), before holdout data.
+    events: 48
+    alpha: 0.05
+    bootstrap: 2000
+  power:
+    relative_margin: 0.10
+    power: 0.80
+    alpha_two_sided: 0.05
+    min_holdout_events: 48
+    max_holdout_events: 192
+    rule: "N = ceil(((z_0.975 + z_0.80) * sd_dev(Delta) / (0.10 * R_dev(m_E)))^2) over primary rows with m_Q != m_E; capped"
+  screen:
+    platform_id: strong_ge_dd_standard
+    version_id: v2_energy_resolved_cutoff
+    draw_id: lhs_000
+    seed: 20260927
+    events: 48
+    exposure_match_tolerance: 0.02
+    shape_distance_target: 0.25
+    shortlist_size: 12
+  gaptrap:
+    # Gap/trap actuator screen (bridge only, no QEC). Gap engineering sets the
+    # tunnelling thresholds; traps set the local QP decay, so the two act on
+    # different parts of the chain.
+    version_id: v2_energy_resolved_cutoff
+    draw_id: lhs_000
+    seed: 20260928
+    events: 32
+    weak_gap_hz: 5.0e9
+    strong_gap_hz: 12.0e9
+    patterns: [uniform, checker, centre, edge, half]
+    strong_gap_fractions: [0.0, 0.25, 0.5, 0.75, 1.0]
+    trap_multipliers: [1.0, 3.0, 10.0, 30.0]
+    max_cycles: 30000
+    cycle_stride: 25
+    saturation_cap: 0.4
+    exposure_match_tolerance: 0.05
+    mass_match_tolerance: 0.15
+    mechanism_rotation_target: 0.15
+    spatial_rotation_target: 0.50
+    shortlist_size: 12
+  rotation_campaign:
+    # Sealed in docs/PACER_ROTATION_PAIR_PREREG.md before the prediction ran.
+    prereg_document: docs/PACER_ROTATION_PAIR_PREREG.md
+    version_id: v2_energy_resolved_cutoff
+    draw_id: lhs_000
+    primary_service: css_rotated
+    primary_basis: Z
+    protected_fraction: 0.5
+    trap_multiplier: 30.0
+    prediction_seed: 20260944
+    prediction_events: 32
+    campaign_seed: 20260945
+    campaign_events: 256
+    max_cycles: 30000
+    cycle_stride: 25
+    relative_margin: 0.10
+    attribution_bound_relative: 0.02
+    amplitude_exponent: 2.15
+  spatial_campaign:
+    # Sealed in docs/PACER_SPATIAL_CODESIGN_PREREG.md before any QEC data exist.
+    prereg_document: docs/PACER_SPATIAL_CODESIGN_PREREG.md
+    pair: [centre_g050_t30, edge_g050_t30]
+    version_id: v2_energy_resolved_cutoff
+    draw_id: lhs_000
+    primary_service: css_rotated
+    seed: 20260929
+    events: 32
+    campaign_seed: 20260931
+    campaign_events: 256
+    max_cycles: 30000
+    cycle_stride: 25
+    relative_margin: 0.10
+    attribution_bound_relative: 0.0116
+  susceptibility:
+    # Frozen decoder vulnerability map: code + decoder + background only.
+    service: css_rotated
+    basis: Z
+    bases: [X, Z]
+    shots: 60000
+    pair_shots: 60000
+    baseline_shots: 400000
+    target_round: 5
+  shaped_pair_test:
+    # Sealed in docs/PACER_BRIDGE_V2_SHAPED_PAIR_PREREG.md before the screen ran.
+    prereg_document: docs/PACER_BRIDGE_V2_SHAPED_PAIR_PREREG.md
+    events: 256
+    seed: 20260930
+    alpha: 0.05
+    relative_margin: 0.10
+  boundary:
+    events: 32
+    background_shots: 262144
+    alpha: 0.05
+    bootstrap: 2000
+    design_ids: [patch_underlay, patch_checker, center_cross, uniform_lattice, stripes_x, stripes_y]
+    axes:
+      - {name: background_probability, values: [0.0005, 0.002]}
+      - {name: distance, values: [3, 7]}
+      - {name: energy_scale, values: [0.3, 3.0]}
+      - {name: recombination_scale, values: [0.5, 2.0]}
+      - {name: cycle_time_s, values: [0.55e-6, 2.2e-6]}
+
+signal_budget_gate:
+  practical_margin_logical_failures: 0.01
+  safety_factor: 3.0
+  rule: "a platform is eligible for QEC sampling only if the median over dev events of the design-effect ceiling (max pairwise sum of per-round transport Pauli mass times cycles) exceeds safety_factor * practical_margin"
+
+claim_firewall:
+  physical_material_claim: false
+  hardware_advantage: false
+  device_calibration_claim: false
+  optimal_decoder_claim: false
+  confirmation: false

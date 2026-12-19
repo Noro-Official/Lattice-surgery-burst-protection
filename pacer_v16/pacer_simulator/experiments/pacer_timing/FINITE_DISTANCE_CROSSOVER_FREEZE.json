@@ -1,0 +1,54 @@
+{
+  "study_id": "PACER-THEORY-FINITE-DISTANCE-CROSSOVER-01",
+  "frozen_date": "2026-12-06",
+  "status": "frozen_before_model_calculation",
+  "purpose": "Test whether finite-circuit fault-path calculations predict the sign of the merge-hold tradeoff across the existing S20 q_phi crossover, without fitting to logical outcomes.",
+  "reference": {
+    "waveguide_repository": "C:/Users/admin/pacer_m1_vm/breakwater_m3/waveguide-please",
+    "waveguide_commit": "9848047eda0ca0ae0d68038f6f0a87bd367ebd30"
+  },
+  "source_archive": {
+    "path": "C:/Users/admin/Downloads/pacer_december.zip",
+    "sha256": "9a78a3dc77d342d77dd4abf9877730082fc1c944d3559c875e3c47e010c9c114",
+    "inputs": ["pacer_december/s20_scan.json", "pacer_december/s20_d13.json", "pacer_december/S20_FREEZE.json", "pacer_december/jf/p6_chain.py"]
+  },
+  "circuit": {
+    "distances": [9, 13],
+    "operation": "CNOT lattice surgery; base schedule MZ=d and MX=d; held schedule MZ=d+50 and MX=d",
+    "preparation_rounds": "d+1",
+    "gap_rounds": 0,
+    "post_rounds": "d",
+    "background_p": 0.001,
+    "allocation": "all ancillas weak, all data strong",
+    "decoder_metric": "fixed background D0 metric for the boundary-chain intensity; lower bound is decoder-independent"
+  },
+  "finite_channel_model": {
+    "t1_component": "P1 event channels evaluated at the event onset, then each of the seven channel arrays decays as exp(-elapsed_rounds/tau_rounds), starting at the frozen onset d-1",
+    "t1_duration_rounds": [30, 100],
+    "phase_component": "independent per-round Z probability q_phi*sqrt(x0/max(x0))*exp(-elapsed_rounds/1000) on data and ancilla qubits; compose with P1 Z channel by q_total=q+q_phi-2*q*q_phi",
+    "q_phi_grid": [0.0, 0.02, 0.05, 0.1],
+    "injection_note": "This reproduces the S20 declared phenomenological channel form; it does not convert measured frequency shifts into q_phi."
+  },
+  "event_banks": {
+    "distance_9": [{"seed": 5000501, "events": 32}, {"seed": 6000601, "events": 32}],
+    "distance_13": [{"seed": 5000501, "events": 32}, {"seed": 6000601, "events": 32}],
+    "selection": "reuse the two frozen 32-event S20 scan banks; no outcome-dependent filtering"
+  },
+  "prediction": {
+    "primary_proxy": "For each distance, tau, q_phi and input basis, calculate the sum of finite-circuit D0 boundary-chain intensities Q over observables and events. Predict hold benefit when Q_hold/Q_base < 1.",
+    "secondary_floor": "For each event and logical observable, find the most likely odd-parity detector-boundary chain in the approximate independent-mechanism DEM and compute the exact split-pair Bayes-risk lower bound. For any-output failure use the maximum observable-specific bound within an event, then average over events.",
+    "no_fit": "No parameter is fitted to the S20 logical outcomes. A monotone crossover may only be reported as a bracket between tested q_phi points; no interpolation is allowed.",
+    "outcome_comparison": "Compare predicted basis-specific signs to frozen S20 per-basis risk ratios and compare the d=9 q_phi=0.02 sign at d=13 as the distance-transfer check."
+  },
+  "uncertainty": {
+    "event_cluster_bootstrap_replicates": 20000,
+    "seed": 3000701,
+    "report": "paired event bootstrap for Q_hold/Q_base and mean lower-bound differences; the lower bound itself remains conditional on the approximate DEM contract"
+  },
+  "limits": [
+    "The boundary-chain intensity is a leading-order proxy, not a logical-error probability or a certified bound.",
+    "The secondary chain lower bound does not estimate the full risk ratio.",
+    "Only the frozen P1 physical model, SI1000 background, S20 schedule family, and declared q_phi sweep are covered.",
+    "A sign match is a finite-model check, not an independent hardware validation; the S20 logical outcomes are already public in the December packet."
+  ]
+}

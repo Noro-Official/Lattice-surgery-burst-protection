@@ -1,0 +1,109 @@
+{
+  "source_archive_sha256": "9a78a3dc77d342d77dd4abf9877730082fc1c944d3559c875e3c47e010c9c114",
+  "waveguide_commit": "9848047eda0ca0ae0d68038f6f0a87bd367ebd30",
+  "source_hashes": {
+    "grid_runner": "64b44fb44177397d5524fbf170021d7bc3ae9043f04bfcfca842e19a9ae20a90",
+    "upstream_runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+    "upstream_freeze": "4e1d4191656c26ac5930a907007cba5d8f48078c390b69cf4163de13946b98ac",
+    "upstream_source_hashes": {
+      "runner": "dba0917522a354c020d9868fa335cc73b6fba28a91d400f05bda5df866a8ef18",
+      "finite_distance_runner": "ee3d93aaf15678196888576ecf00b91f7fa7cc20f8ce237d12b821d0bde49893",
+      "p1core": "74474cb2050e76463bdee47135cbbca25c0c7637c96fda32875b9e426713be87",
+      "p1_calc": "feabce22b77a8af9dc4cf626138e4711b467677aec20eb0c8359dfca94d0f54c",
+      "waveguide_cnot": "7ea63f684ef4410b9e6798f1fca96cc1065b1703acd77ca9cab119ac4a606a2f",
+      "waveguide_continuous": "7dbab7a80851e93bb4a3a556927eaf29e80e0780b542d87c12340cbc78b2e9ea",
+      "waveguide_fast_calibrated": "5ab97525c57f2a680a35138b8108c7e809e4638d3a907e9b0744a8cfbcf34a52",
+      "waveguide_fast_runtime": "2d4a652a4ed52344f37c6346bef102f638e717ddc14fbcdcb5046663a0a4f638",
+      "waveguide_surgery_continuous": "7ba4c97ad8deff2c5d9eee837e074b54dec85967614ba1611668de0d64ba498b",
+      "waveguide_readout_model": "420987caacfa8e036a8751d121ea9498348f4d28517eca79f3ece6eaa2cd96b9"
+    },
+    "study_driver": "aa05b5c54a10aa116b552cfaadcf98a7a7c58414d7ca7ff9a20bb05a40c4f714",
+    "plateau_channels_module": "a11c8e601fa6ca8f30978a4c53549c9630bd659a907a0e559049453e0e36c5ee"
+  },
+  "frozen_date": "2026-12-09",
+  "status": "frozen_before_any_calibration_selection_or_outcome_sampling",
+  "driver": "p4_flagship_studies.py (sampling primitive is p1core.run_trajectories, re-implemented to return per-shot outcomes and detector counts; circuits, channels, decoders and background unchanged from DSC)",
+  "selection_history": "Designed 2026-12-09 after DSC (results commit 59ed58b) and the Paper 2 v2 draft, to answer the main referee objections: always-hold with known onset, burst-unaware decoder, distance/bank confound, two-point amplitude dependence. A search of waveguide-please and the December archive found no prior run of these designs at p=1e-3 (S12-B has a Z-only informed-decoder reference and a quiet arm at p=3e-4; det_curve.json has a detection-count curve at 3e-4 without logical outcomes).",
+  "study_id": "PACER-P4-TI9-01",
+  "purpose": "(a) Does a syndrome detection-count trigger, with no knowledge of the burst, keep the hold benefit? (b) Does the hold with a blind decoder beat the normal schedule with an impact-informed decoder?",
+  "circuit": {
+    "distance": 9,
+    "operation": "S20 lattice-surgery CNOT at d=9",
+    "base_schedule": {
+      "pre": 10,
+      "zz": 9,
+      "gap": 0,
+      "xx": 9,
+      "post": 9
+    },
+    "hold_schedule": {
+      "pre": 10,
+      "zz": 59,
+      "gap": 0,
+      "xx": 9,
+      "post": 9
+    },
+    "background_probability": 0.001,
+    "allocation": "all data strong and all ancillas weak under the frozen P1 channel model",
+    "onset_round": 8,
+    "decoder": "D0C background-correlated matching rebuilt from each schedule's background circuit"
+  },
+  "burst_model": {
+    "tau_rounds": 30,
+    "q_phi": 0.02,
+    "relaxation": "plateau excess (row 10 for onset 0), decayed exp(-elapsed/30) from round d-1",
+    "phase": "q_phi*sqrt(x0/max(x0))*exp(-elapsed/1000), composed with the P1 Z channel"
+  },
+  "event_banks": [
+    {
+      "events": 32,
+      "seed": 2026120901
+    },
+    {
+      "events": 32,
+      "seed": 2026120902
+    }
+  ],
+  "expected_events": 64,
+  "trigger": {
+    "statistic": "per shot, the largest number of detection events (syndrome detectors only, final data-measurement detectors excluded) in any window of 2 consecutive rounds ending at or before the decision round",
+    "decision_round": "first ZZ round + d - 3, i.e. 2 rounds of latency before the normal ZZ merge's last round; the hold and normal circuits are identical up to this round",
+    "calibration": {
+      "shots_per_basis": 200000,
+      "chunk": 10000,
+      "seed_base": 2026120905,
+      "max_false_trigger_per_gate": 0.01,
+      "rule": "per basis, the smallest threshold T with P(statistic >= T) <= 1% on burst-free normal-schedule shots; written to results/p4_ti9_calibration.json and hash-bound before outcomes"
+    },
+    "policy": "hold if fired, otherwise normal; estimator F_trig = hold failures on fired shots + normal failures on non-fired shots (equal shots per arm)"
+  },
+  "logical_sampling": {
+    "shots_per_event_basis_action": 5000,
+    "trajectory_seed_base": 2026120903,
+    "decoders": [
+      "D0C",
+      "FC"
+    ],
+    "FC": "p1core event_dem_matcher: correlated matching on the realised event's error model (oracle, not deployable)",
+    "randomness": "same per-event/basis seed for normal and hold"
+  },
+  "analysis": {
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 2026120904,
+    "resampling_unit": "paired event identity (same draws for every arm and both bases)",
+    "decision_rule": "H_T (trigger): BENEFIT if the 95% interval of triggered/normal (D0C, Z+X) lies wholly below 1. Also report benefit retained = (normal - triggered)/(normal - always-hold) with interval. H_I (informed): BENEFIT if the 95% interval of hold(D0C)/normal(FC) lies wholly below 1, i.e. holding with a blind decoder beats an impact-informed decoder on the normal schedule. Always-hold/normal is reported as a replication of R2's cell on a fresh bank."
+  },
+  "prediction": "Signed: always-hold ratio < 1; triggered ratio < 1 with at least half the benefit retained (det_curve at 3e-4 caught 84% of failure-weighted bursts at 0.06% false alarms per round); hold(D0C)/normal(FC) < 1 (S12-B at 3e-4, Z only: 65 vs 212 failures).",
+  "limits": [
+    "Onset fixed at d-1 for every impact; the trigger removes knowledge of whether and where a burst occurred, not its timing distribution.",
+    "FC is an oracle reference, not a deployable decoder.",
+    "Simulator study."
+  ],
+  "amendment_v2": {
+    "date": "2026-12-09",
+    "before_any_outcome": true,
+    "change": "Driver v2 fixes quiet_channels only: v1 took channel shapes from an all-ones dose, outside the readout adapter table, and the smoke check raised 'rate above the adapter table range'. v2 takes the shapes from one real smoke-template impact (seed 9999999) and zeroes every value. No design, seed, shot count, threshold rule or decision rule changed. No calibration, selection or study outcome had run.",
+    "superseded_freeze_sha256": "6f33036ba5b90e0bc801f153b5e72b3f205c5f39c5b1a5136156a5c78c2bcfaf",
+    "superseded_driver_sha256": "b2611726afe0fad0a8222c316fc9917b41a414bc31781b0309521328cb6f4a40"
+  }
+}

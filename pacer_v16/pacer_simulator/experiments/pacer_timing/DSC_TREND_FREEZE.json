@@ -1,0 +1,47 @@
+{
+    "study_id": "PACER-DSC-TREND-01",
+    "status": "frozen_before_d11s_and_d15s_outcome_sampling",
+    "frozen_date": "2026-12-08",
+    "purpose": "Test whether the plateau-burst hold benefit at p=1e-3, tau 30, q_phi 0.02 grows with code distance across d=9, 11, 13, 15.",
+    "selection_history": "d=9 (R2, commit 6106869c) and d=13 (D13P, commit 39302b5) outcomes were already known when this was designed: 0.41 and 0.245. d=11 and d=15 are unsampled. The trend therefore includes two known points; the two new points are what can move it.",
+    "inputs": [
+        {
+            "distance": 9,
+            "path": "results/r2_plateau_bg1e3.json",
+            "status": "known (R2)"
+        },
+        {
+            "distance": 11,
+            "path": "results/d11s.json",
+            "status": "new"
+        },
+        {
+            "distance": 13,
+            "path": "results/d13p.json",
+            "status": "known (D13P)"
+        },
+        {
+            "distance": 15,
+            "path": "results/d15s.json",
+            "status": "new"
+        }
+    ],
+    "source_hashes": {
+        "study_driver": "5cb59b983f6be37dd0e94233edea86c2256d7cae058b12b88ca548bbec881989",
+        "d11_freeze": "16d0eae2fc8c98a48595f16e71ce3618a3754237fe8a7cf2a535d5c38c00bdd8",
+        "d15_freeze": "c6eb8656fa34eac8e962342d24258393b24367d03e5a702c483fdfaa6f99e47e"
+    },
+    "analysis": {
+        "cell": "tau30_q020",
+        "statistic": "per distance, aggregate hold/base any-output failure ratio summed over Z and X and all events; least-squares slope of log(ratio) against d over the four distances",
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 2026120891,
+        "resampling": "events resampled independently within each distance (banks are independent); replicates with a zero base or hold count at any distance are dropped and the number reported",
+        "decision_rule": "GROWS if the 95% bootstrap interval of the log-ratio slope lies wholly below 0 (benefit increases with distance); SHRINKS if wholly above 0; otherwise UNRESOLVED. The paper and outreach may say the benefit grows with distance only under GROWS. Per-distance labels follow each study freeze."
+    },
+    "limits": [
+        "Two of four points were known when the trend test was designed.",
+        "Different event banks per distance; distance and bank are confounded.",
+        "Simulator study with oracle onset."
+    ]
+}
